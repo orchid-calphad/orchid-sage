@@ -1,7 +1,7 @@
 {
  "by": "protocols/tools/public_sanitize.py export",
  "rule": "every file that held local information is its sanitized copy (rules in protocols/tools/public_sanitize.py); original_sha256 identifies the original kept in the private repository; records that pin an original's sha256 are satisfied by its copy here (protocols/tools/validate.py reads this file)",
- "n_files": 1209,
+ "n_files": 1215,
  "n_changed": 439,
  "files": [
   {
@@ -2557,14 +2557,14 @@
   {
    "path": "protocols/tools/build_crate.py",
    "original": "protocols/tools/build_crate.py",
-   "original_sha256": "90467cded5e9665569edcc5dac986dcc6f5c3b32e0d4136f0d882da49d0025df",
-   "sanitized_sha256": "817146da9105454bdad4b9ed762d5862b42664e38709ddd575b2dfcde05f56ab"
+   "original_sha256": "f27c7033567e6e11a2192b42350990a72f045c1fe4a2c6e75f531bb4bd28ff41",
+   "sanitized_sha256": "0c902d3c04fd5a3df56d0afdcd976931397a81485b2857521d26c21dc0d254aa"
   },
   {
    "path": "protocols/tools/build_evidence_bundle.py",
    "original": "protocols/tools/build_evidence_bundle.py",
-   "original_sha256": "fc00f8cd0a40b1fec3fae6279064dcdc66a1d58107db5ba2c3dc62c7d3f571d9",
-   "sanitized_sha256": "684263ee171ff307d2079b7e64e83eadbe63cd549133c91a8b1a48975019bc2a"
+   "original_sha256": "89518b7dc8f3c1824bb4870c13bbd8053223a626d7cb068323484165e052fa83",
+   "sanitized_sha256": "01d7fd30c2fc970a264bb972a632cfe1131bb4e37694e6dfe269b3880c9ae9bf"
   },
   {
    "path": "protocols/tools/extract_dashboard_data.py",
@@ -2587,20 +2587,20 @@
   {
    "path": "protocols/tools/localpaths.py",
    "original": "protocols/tools/localpaths.py",
-   "original_sha256": "c33388dfbe1851f76908ac6cfec6975005c9460ceba167fc2b8d12cd98c51870",
-   "sanitized_sha256": "1620a491469d3ebd4e1049bbe2af3ecd15c59b6be5d4f1996da96deb943d0634"
+   "original_sha256": "17dbca462d654e2481eaf736e1ec71a1d8c730626bbc2776692907afc80e451f",
+   "sanitized_sha256": "91a2ec7594d47c3c1fce1c8794bb71bfa51ef51181f481e7eef935a8e2e4e619"
   },
   {
    "path": "protocols/tools/orchid_reproduce.py",
    "original": "protocols/tools/orchid_reproduce.py",
-   "original_sha256": "eb2e9ca387f59941cb7c954abc9759b7442546f9527a90ed72f9290c1638b727",
-   "sanitized_sha256": "cf625eee1cfb49b06ea1f2f5958cc8605ffe03a05c8328a10828c7934eedf4ae"
+   "original_sha256": "8384cff32558e4d3884ab41b2c8ed1674ae30f1a1dbcd778b4629c595600cbde",
+   "sanitized_sha256": "0c095a1c89841af94304d11f6426dc3ed11e6de84dde0142e1d04e912ca7e5b7"
   },
   {
    "path": "protocols/tools/orchidproto.py",
    "original": "protocols/tools/orchidproto.py",
-   "original_sha256": "d1dc138dae5143b36e1c535b0c422c332effa339441ade59f7504b9fd669552b",
-   "sanitized_sha256": "b6738bee80ffad94c81db290d6545d0372740bf0cbcac4cfe67a1bb6f19d9721"
+   "original_sha256": "3fb9cfa2622e29b07887d00adc614c26f4fc8bb0329bd59d1faca016913f118c",
+   "sanitized_sha256": "728c6213ce3552640d02ac2a465c9ae7e1a7002dce7efb6ee4e705d30b83529f"
   },
   {
    "path": "protocols/tools/palette.json",
@@ -2611,8 +2611,8 @@
   {
    "path": "protocols/tools/public_sanitize.py",
    "original": "protocols/tools/public_sanitize.py",
-   "original_sha256": "38b9e63b6c4f688a50f5006c440946ddc16ec81423f83a9076baa594ee676a0b",
-   "sanitized_sha256": "14bfbeffedd2f67046dd3425e0f3f315bce61969300397cf17821841ca778991"
+   "original_sha256": "75f2ae356e1b5b5d99f878c62b62a9ec81d2f1f1a6b1cc8d2a5db802a01c71d7",
+   "sanitized_sha256": "6d8f317d1a9ecba8c3353f9ac2a33ebe4713ed893e2ad2d447570e2c923baa77"
   },
   {
    "path": "protocols/tools/snapshot_code.py",
