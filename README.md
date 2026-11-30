@@ -175,6 +175,14 @@ python3 -m calphad_model_guide plan examples/sigma.json --limit 8
 See [the literature review](docs/LITERATURE_REVIEW.md), [the recipe catalog](docs/RECIPE_CATALOG.md) and
 [the implementation notes](docs/IMPLEMENTATION_V02.md).
 
+## Contributors
+
+- **James Saal** (Citrine Informatics): the glass-forming-liquid rules of the fit protocol (liquid convexity down to
+  the glass transition, the Kauzmann check, the reported-phase-separation exception), first released in
+  `orchid-calphad-fit@2.2.0` (orchid-sage PR #4) and carried into later versions.
+- **M. E. Bustamante**: the source-tracing idea behind the trace and package-report tools and the equilibrium-sampling
+  and density-check items of `orchid-calphad-fit@2.2.0` (orchid-sage issue #2).
+
 ## Licence and citation
 
 Code is under the MIT licence ([LICENSE](LICENSE)). Protocols, the schema, documentation and data (evidence bundles,
