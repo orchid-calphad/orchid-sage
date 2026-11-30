@@ -9,16 +9,12 @@ the four NVIDIA DGX Spark nodes, aarch64 Linux; studio for the Mac Studio, arm64
 
   setting(key)       env var > local config > default (a path setting is returned as a Path, '~' expanded)
   host(label)        the host name for a machine label (local config 'hosts'), else the label itself
-  expand(p)          a path as written in a record or given by a user: '<orchid-sage>/...' (this repository, wherever it
-                     was checked out when the record was written) -> this checkout; other '<home>/...' -> record_home();
-                     '~' or a tilde-slash path given by a user -> that user's home; a relative path -> relative to the repository root
-  tilde(p)           the inverse for writing records: this checkout as '<orchid-sage>', the home directory as '<home>'
-  record_home()      the directory that '<home>' means in the records: ORCHID_RECORD_HOME, config 'record_home', else the
+  expand(p)          a path as written in a record or given by a user: '<orchid-sage>/...' (the repository's
+                     location when the records were written) -> this checkout; other '<home>/...' -> record_home(); a relative
+                     path -> relative to the repository root
+  tilde(p)           the inverse for writing records: the home directory written as '~'
+  record_home()      the directory that '~' means in frozen records: ORCHID_RECORD_HOME, config 'record_home', else the
                      current user's home directory (the one place the home directory is looked up)
-
-The public records name machine-specific locations by placeholder only (protocols/tools/public_sanitize.py):
-<orchid-sage> this repository, <home> the home directory of the machine that wrote the record, <fit-python> the fit
-interpreter (given by the operator) and <fit-env> its virtual environment.
 """
 import json
 import os
@@ -26,12 +22,15 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-REPO_ALIASES = ("<orchid-sage>",)                 # how the records name this repository
-RECORD_HOME = "<home>"                              # how the records name the home directory of the machine that wrote them
-# how the records name campaign directories, restricted material and the fit interpreter; these are strings to recognise
-# in records, not locations to use (those come from setting())
+REPO_ALIASES = ("<orchid-sage>",)        # how the frozen records name this repository
+# how the frozen records (written before this module) name campaign directories, restricted material and the fit interpreter;
+# these are strings to recognise in records, not locations to use (those come from setting())
 RECORD_CAMPAIGN_PREFIXES = ("<home>/ScientificRuns", "<home>/data/private")
 RECORD_FIT_PYTHON = "<fit-python>"
+# the home directory in a record: the tilde (records written before 8 Nov 2026) or the placeholder <home> (public copies,
+# protocols/tools/public_sanitize.py, which also writes the strings above as <orchid-sage>, <home>/... and <fit-python>)
+RECORD_HOME = "<home>"
+HOME_FORMS = ("~", RECORD_HOME)
 
 # key -> (environment variable, default; a str default is relative to the repository root, None = not available)
 SETTINGS = {
@@ -121,7 +120,7 @@ def record_home():
 
 
 def user_home():
-    """The current user's home directory: used only to read '<home>' in records, '~' in a user's path, and to refuse it as a run root."""
+    """The current user's home directory: used only to read '~' in records and to refuse it as a run root."""
     return Path(os.path.expanduser("~"))
 
 
@@ -130,19 +129,16 @@ def expand(p):
     for a in REPO_ALIASES:
         if s == a or s.startswith(a + "/"):
             return REPO / s[len(a) + 1:] if s != a else REPO
-    if s == RECORD_HOME or s.startswith(RECORD_HOME + "/"):
-        return record_home() / s[len(RECORD_HOME) + 1:] if s != RECORD_HOME else record_home()
-    if s == "~" or s.startswith("~/"):                        # a path a user gives: that user's home
-        return user_home() / s[2:] if s != "~" else user_home()
+    for hf in HOME_FORMS:
+        if s == hf or s.startswith(hf + "/"):
+            return record_home() / s[len(hf) + 1:] if s != hf else record_home()
     q = Path(s)
     return q if q.is_absolute() else REPO / q
 
 
 def tilde(p):
     s = str(p); h = str(record_home())
-    if s == str(REPO) or s.startswith(str(REPO) + os.sep):
-        return REPO_ALIASES[0] + s[len(str(REPO)):]
-    return RECORD_HOME + s[len(h):] if s == h or s.startswith(h + os.sep) else s
+    return "~" + s[len(h):] if s == h or s.startswith(h + os.sep) else s
 
 
 if __name__ == "__main__":      # python3 localpaths.py KEY  -> the setting (interpreters: the running one when not configured)

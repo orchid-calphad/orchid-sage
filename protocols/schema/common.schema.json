@@ -83,6 +83,9 @@
         "hash_source": {
           "description": "where the hash comes from when the file is not on this host (e.g. the run card that recorded it)",
           "type": "string"
+        },
+        "dependency": {
+          "$ref": "#/$defs/dependency"
         }
       },
       "additionalProperties": false
@@ -613,6 +616,65 @@
           }
         }
       ]
+    },
+    "dependency": {
+      "description": "Optional semantic identity for a pinned input; path, sha256 and storage class remain on the containing file_ref.",
+      "type": "object",
+      "required": [
+        "kind",
+        "id",
+        "version",
+        "relation"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "protocol",
+            "database",
+            "evidence",
+            "unary",
+            "parent_assessment",
+            "engine",
+            "patch",
+            "environment",
+            "run_card",
+            "file"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "enum": [
+            "extends",
+            "instantiates",
+            "built_with",
+            "fitted_to",
+            "uses_unaries",
+            "inherits_from",
+            "computed_with"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "resolved",
+            "unresolved",
+            "provenance_only"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

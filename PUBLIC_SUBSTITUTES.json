@@ -1,27 +1,20 @@
 {
  "by": "protocols/tools/public_sanitize.py export",
- "rule": "every file that held local information is its sanitized copy (rules in protocols/tools/public_sanitize.py: host and user names, scratch and session names, then the home-relative record paths as placeholders <fit-python>, <fit-env>, <orchid-sage>, <home>; second pass of 8 Nov 2026, PI rule of 7 Nov: no home path or machine-specific location in anything disseminated); original_sha256 identifies the original kept in the private repository; records that pin an original's sha256 are satisfied by its copy here (protocols/tools/validate.py reads this file)",
- "n_files": 1187,
- "n_changed": 437,
- "edited_in_public_copy": {
-  "files": [
-   "protocols/tools/public_sanitize.py",
-   "protocols/tools/check_public.py",
-   "protocols/tools/localpaths.py",
-   "protocols/tools/orchidproto.py",
-   "sage_mcp/repo.py",
-   "README.md",
-   ".public-allow",
-   "protocols/tools/orchid_reproduce.py"
-  ],
-  "note": "code and documentation of this copy changed by hand on 8 Nov 2026 so that the tools read and write the placeholders (localpaths.py, orchidproto.py: evidence digests read <home> back as the tilde form the records were hashed in; sage_mcp/repo.py; orchid_reproduce.py: a rerun output that records the sha256 of a staged public copy is compared with the sha256 read as the original's) and the scanner, the sanitizer, the allowlist and the README describe them; these rows are not recomputed by public_sanitize.py proof; no record, number or result is among them"
- },
+ "rule": "every file that held local information is its sanitized copy (rules in protocols/tools/public_sanitize.py); original_sha256 identifies the original kept in the private repository; records that pin an original's sha256 are satisfied by its copy here (protocols/tools/validate.py reads this file)",
+ "n_files": 1215,
+ "n_changed": 439,
  "files": [
   {
-   "path": "README.md",
-   "original": "README.md",
-   "original_sha256": "1565a2f5de68be2c6f36dbd6bee00eecd108a791bb1412b5ddaa88447463dba2",
-   "sanitized_sha256": "1565a2f5de68be2c6f36dbd6bee00eecd108a791bb1412b5ddaa88447463dba2"
+   "path": ".public-allow",
+   "original": ".public-allow",
+   "original_sha256": "ee55195a8ceaaa962625a987b856739fa6eb01bd46315fe4731eb8b0abeb169e",
+   "sanitized_sha256": "ab5a0575cdc10cd5a23ddc35ae9ae5c98b35bd3ef19f507e298bce52a4b4f035"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4-s1/code/MANIFEST.json",
+   "original": "assessments/crni-paper-fit-step4-s1/code/MANIFEST.json",
+   "original_sha256": "8ef651944c7f18fa6c221acaca065155d8a08ae6273ba7e30c2090fc14558eaf",
+   "sanitized_sha256": "cf703d69e7332a60e7963a308c70420304c01143597128367ed9ed6f173988e8"
   },
   {
    "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/analyze_liquid.py",
@@ -36,10 +29,28 @@
    "sanitized_sha256": "f580d2c5d88d2f985f165b9857b2c5e49d6604787e981c65f6b3daae93cc92ad"
   },
   {
+   "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/build_tdb.py",
+   "original": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/build_tdb.py",
+   "original_sha256": "79b9da97306aeba303cfd7ba5bbb93980684f28bf728451aee47b7d07c9abbc8",
+   "sanitized_sha256": "cffe7c0c9ccb0b1dbcf16bab4f448414f5950fb3b90e5a4634588ca55cdb0918"
+  },
+  {
    "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/collect.sh",
    "original": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/collect.sh",
    "original_sha256": "e3df4f5bae9e7ccc5ce2548f20be26aa68ec50873051a450184153e5e87020a6",
    "sanitized_sha256": "a24320195476ff236a2eaa0b9ea444ed8b9b11e8f6ee176cc4c27193d36b9086"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/gen_sqs.py",
+   "original": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/gen_sqs.py",
+   "original_sha256": "164c4da409be5ac446c90a245dd620e1a921b39248cde2b2a2798e4727f4f131",
+   "sanitized_sha256": "743ac8204b9da377b4bb14796059bb87f91f83261608e6c54470e985a61b2565"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/gen_sqs_fullrange.py",
+   "original": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/gen_sqs_fullrange.py",
+   "original_sha256": "74044addcf7efc1c400c5dba87a6875f429f0096719a6c96bc0893dfac0b9188",
+   "sanitized_sha256": "dc8620514d931144be63874dd45646757f433060073cc39041a2690d41c734c5"
   },
   {
    "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/launch_liquid.sh",
@@ -64,6 +75,12 @@
    "original": "assessments/crni-paper-fit-step4-s1/code/records/crni-paper-fit/PLAN.md",
    "original_sha256": "5bafd64614ffe567aeb732ec9fa39ddba615c6d80e0f17c943394558eb030bfb",
    "sanitized_sha256": "744184956a957161c86fbc105f8b78e532a439cdbb893bce77510bc4b96fd464"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4-s1/code/records/crni-paper-fit/REPORT.md",
+   "original": "assessments/crni-paper-fit-step4-s1/code/records/crni-paper-fit/REPORT.md",
+   "original_sha256": "4bb7427edf1b2b57ac7c3a28131fee6f01ab336c2d7ed076e17508b61af6540e",
+   "sanitized_sha256": "6ba87aa365f7d49b087f85143b66fc531f3cc456e4605b06265abf0c90fafe30"
   },
   {
    "path": "assessments/crni-paper-fit-step4-s1/code/records/crni-paper-fit/logs/step2.log",
@@ -96,10 +113,40 @@
    "sanitized_sha256": "89085408bc1594019ee9cb3211a73ca3b750d38d4c9c25633eeb2f6cf54f0214"
   },
   {
+   "path": "assessments/crni-paper-fit-step4-s1/code/scripts/fit.py",
+   "original": "assessments/crni-paper-fit-step4-s1/code/scripts/fit.py",
+   "original_sha256": "3a4e10dc76023d40a7a17d2e7809706c3a282fd4a4275a7c6b7972843936d674",
+   "sanitized_sha256": "83b675e95b8ccb415f815533f6e15cb660ed25691dd643121e606fe5e3067aff"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4-s1/evidence/MANIFEST.json",
+   "original": "assessments/crni-paper-fit-step4-s1/evidence/MANIFEST.json",
+   "original_sha256": "a261f8729f7760583c4b77e104929081ac9d24dbc8dc447daf0dcfffdf191598",
+   "sanitized_sha256": "11bb21384206b89b9e633dc19c15bf3e411fbbdc3c1f7c2fd4a8969976f2fb59"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4-s1/evidence/MANIFEST@2.0.0.json",
+   "original": "assessments/crni-paper-fit-step4-s1/evidence/MANIFEST@2.0.0.json",
+   "original_sha256": "fe3cbb16bdaf930e8dbf7ddf90ebd1cd91ab7e52b018936ad7dea5c54848d7e9",
+   "sanitized_sha256": "b257c4f5c2a7e6ffa1edbcae1872ed02c90021e72a70b38f26d90c35ad9bc651"
+  },
+  {
    "path": "assessments/crni-paper-fit-step4-s1/evidence/oneshot/oneshot_parameters.json",
    "original": "assessments/crni-paper-fit-step4-s1/evidence/oneshot/oneshot_parameters.json",
    "original_sha256": "49eb44a0bd3ee09f173ddff4e6b3d304fc30453f7d7a930963640a599c2857e2",
    "sanitized_sha256": "68e983621cc89a4a066df0389897f5cac7d085fbd58745ff1f164927719ac42f"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4-s1/evidence/states@2.0.0.json",
+   "original": "assessments/crni-paper-fit-step4-s1/evidence/states@2.0.0.json",
+   "original_sha256": "5de896f659d7cdfecd51045c0738d3d15306b8af5a8d62e77fd33150cd41ade1",
+   "sanitized_sha256": "3bed28cb572f04e6eb6a578ff45c0119a34f67e6eb7018411ad5171a4c3ed1c3"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4-s1/intake/intake_manifest.json",
+   "original": "assessments/crni-paper-fit-step4-s1/intake/intake_manifest.json",
+   "original_sha256": "cafec6f934b50e0dd22dfaa77bc4abe28dd8b87ccb07f48b4146c55d89409a5a",
+   "sanitized_sha256": "8bbb7e35ad605a68fc85172d1365e592ee3edd9eeca44ed985350064a58641a5"
   },
   {
    "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.0/code/MANIFEST.json",
@@ -120,10 +167,64 @@
    "sanitized_sha256": "2ab3bc9aee97913339d1e8de0475a55aaf2aecaf2090e9fcc8ef979fa1353431"
   },
   {
+   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.1/code/MANIFEST.json",
+   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.1/code/MANIFEST.json",
+   "original_sha256": "d9a3136c40c62d3cfcbb8a9e2e9715c6c61e0592f7e2ddc8ba692d46213cf84c",
+   "sanitized_sha256": "f5598ae48b0179417aef839dda736f1cba8a4ae21465e0f0a1f848557cf117f8"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.1/code/scripts/physics.py",
+   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.1/code/scripts/physics.py",
+   "original_sha256": "d9711402194a31df4d2ea5b127a63e127944dbf8e977651c305b103aa9848830",
+   "sanitized_sha256": "3a4d7dff4da3c5b4c3672ec5d0faa309595ff6f9fc5498973dd60f775b9ab96c"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.3/code/MANIFEST.json",
+   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.3/code/MANIFEST.json",
+   "original_sha256": "f28647b6ee489653bff2554b52ae25d8b5a098228bab74c35e8fae4cba91d471",
+   "sanitized_sha256": "7c56e478501e222ef7bc1fc403e9b3c0760825920bf4eabd4748034df0e8f3a9"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.3/code/scripts/fit3.py",
+   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.3/code/scripts/fit3.py",
+   "original_sha256": "c8c63705d8518f7b78080dcadcf4ba59e59f10de2d3ef47cfa5ce1da733e0274",
+   "sanitized_sha256": "1311f71166da8f343ad59817cf130d046f76867526e90e3f932f98807002f9d6"
+  },
+  {
    "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/MANIFEST.json",
    "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/MANIFEST.json",
    "original_sha256": "ab1ef7c335448c22d7dbe635abc93e156d83cd380ad251a38aa33e2d97e4033f",
    "sanitized_sha256": "dd19a5f3f5f391d55965fdc5104f6d4587ef41fc86e0c4c5444e8e541cda3514"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/records/crni-paper-fit/logs/step4c_b_hingefloor@1.1.0.log",
+   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/records/crni-paper-fit/logs/step4c_b_hingefloor@1.1.0.log",
+   "original_sha256": "e317a0e79a6adf88d1ad3b9f9e77b7abcef0295c116067677d33c0d66e1d5990",
+   "sanitized_sha256": "2044e68421ecdcef9a1640aca9fe48f184b255e5b9f9e7b2b182d1ad913e688a"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/record_modes_2_1_2.py",
+   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/record_modes_2_1_2.py",
+   "original_sha256": "e0b0b0626b9fb35bff076e53d81ef513f6dffb3185c9fa7ca974e7e6bcd344b0",
+   "sanitized_sha256": "1f5e6f844c52336e9d914b860bffc229399482d1857b08e5e99140391ece5637"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/redact_home_paths.py",
+   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/redact_home_paths.py",
+   "original_sha256": "e241be2f74d1b2b2c80d6334bbcb2a78a8dfcddb78fc52ffaf091e3b9ea4cd68",
+   "sanitized_sha256": "2a5419f863f7c8a535e60c6ee0c95119c7ef5f43eea7c41cdb62e09681ed5d0c"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/relabel_hinge_observed.py",
+   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/relabel_hinge_observed.py",
+   "original_sha256": "61fc0d49f5b51b435ebb41695f485be1a54c2c0b64d52ddedde17077c5bb13fb",
+   "sanitized_sha256": "cc954bfbe67d9f49c5f1ecca842516ebd119b36c24f60990cf83c472f7437d43"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/code/MANIFEST.json",
+   "original": "assessments/crni-paper-fit-step4c-b/code/MANIFEST.json",
+   "original_sha256": "c924795cf274ca0aba2e167d7e2e60e4844f1493a5569a1d0d24492604ab4b35",
+   "sanitized_sha256": "6f1874de9207da680529c3471cada473583cc42ee4da3971c27584c8d9b77ae3"
   },
   {
    "path": "assessments/crni-paper-fit-step4c-b/code/records/crni-paper-fit/logs/step4c_b_hingefloor.log",
@@ -132,9 +233,57 @@
    "sanitized_sha256": "2044e68421ecdcef9a1640aca9fe48f184b255e5b9f9e7b2b182d1ad913e688a"
   },
   {
+   "path": "assessments/crni-paper-fit-step4c-b/code/scripts/emit_run_cards_v5.py",
+   "original": "assessments/crni-paper-fit-step4c-b/code/scripts/emit_run_cards_v5.py",
+   "original_sha256": "9202ce08927888ce1d90c09ed8780348d199b82cd21c1e068bf7d6543c9218f0",
+   "sanitized_sha256": "a653456842cdba4e98a8bbe4239bc80c69bbbf548225cddb90da6a7d388c6df0"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/code/scripts/fit.py",
+   "original": "assessments/crni-paper-fit-step4c-b/code/scripts/fit.py",
+   "original_sha256": "3a4e10dc76023d40a7a17d2e7809706c3a282fd4a4275a7c6b7972843936d674",
+   "sanitized_sha256": "83b675e95b8ccb415f815533f6e15cb660ed25691dd643121e606fe5e3067aff"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/code/scripts/fit2.py",
+   "original": "assessments/crni-paper-fit-step4c-b/code/scripts/fit2.py",
+   "original_sha256": "829a58eb99cf6554d6c30eced5d82e084efe5860a48e3c1b26c1523255936cfd",
+   "sanitized_sha256": "077745e36542465c2dbe34752bc64a77d2080e796936ad4281492d22d9f6aae6"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.0.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.0.0.json",
+   "original_sha256": "60a4a11e771160c7f0eff9ccc0840af55337a9f71e9f22f25e8068ccb2d36d7a",
+   "sanitized_sha256": "768353a408b9c32f38578c3951c755a0709341792acf6516d5a89eaf69d084a4"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.1.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.1.0.json",
+   "original_sha256": "504058df6a29af030b4f5152fad2d80c2419193eb230c309b9a2b868e913b7ef",
+   "sanitized_sha256": "9d1ad4f24e549fb0c22640ae0053ac60921f6c27cf1c6d19b0bedd5914d000b1"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.2.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.2.0.json",
+   "original_sha256": "6dc2ba3713f38022682801d1dcfa808f70d2e47eae3c1e8afdcafe6cf4df12d0",
+   "sanitized_sha256": "5e9b30cff4428f64a7ccaea95d7d669522ed875981eebb2bbf1832caa92a199c"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/hinge_labels/step4c_hinge_floor@1.1.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/hinge_labels/step4c_hinge_floor@1.1.0.json",
+   "original_sha256": "0f7a220bbb5684d2e6b5b6b2a55e5b6be3b2e1dde408bddc60926d58ef543818",
+   "sanitized_sha256": "2c07905ed7aeb40e662e081b1f0ea64b588df04f7156c6b11c1840e579109cd9"
+  },
+  {
    "path": "assessments/crni-paper-fit-step4c-b/evidence/model_inputs/results/data_consistency.json",
    "original": "assessments/crni-paper-fit-step4c-b/evidence/model_inputs/results/data_consistency.json",
    "original_sha256": "6717ba9f456509d117b54056bcd6963722d48e07b20716b8986d9eea0780daf0",
+   "sanitized_sha256": "280554df7a1912f03db8333a5d38fd226cab8a8dfbb9903b5980323c67a2ff9b"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/model_inputs_redacted/results/data_consistency@1.1.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/model_inputs_redacted/results/data_consistency@1.1.0.json",
+   "original_sha256": "5283405743295162a27db11188fab6e06615cc042716f5238dfa45bbf7690539",
    "sanitized_sha256": "280554df7a1912f03db8333a5d38fd226cab8a8dfbb9903b5980323c67a2ff9b"
   },
   {
@@ -144,58 +293,118 @@
    "sanitized_sha256": "68e983621cc89a4a066df0389897f5cac7d085fbd58745ff1f164927719ac42f"
   },
   {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/oneshot_redacted/oneshot_parameters@1.1.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/oneshot_redacted/oneshot_parameters@1.1.0.json",
+   "original_sha256": "f52e38a9b87d6259f09c1956054c1603c8560f554ff3d721eeb921d0f81b7417",
+   "sanitized_sha256": "68e983621cc89a4a066df0389897f5cac7d085fbd58745ff1f164927719ac42f"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/reference_outputs/steps/step4c_b_hingefloor/trajectories_manifest.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/reference_outputs/steps/step4c_b_hingefloor/trajectories_manifest.json",
+   "original_sha256": "66c82a63713f926b7e36de8063c00aecc4a4f9591189c5784553d24e351159fa",
+   "sanitized_sha256": "ef27ca57c2fde65dea71e67b56dd96d017b140186d01105b20dc3f85adb36149"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/states@1.0.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/states@1.0.0.json",
+   "original_sha256": "7121c9a34d5315b6acacd2a1607f77f9ac69e9bd2cb5a1d9843cc8f3e9ea0205",
+   "sanitized_sha256": "1a822dea3224b223f04283fa374df3ea86ef591f4147495f9bb8c647e2e6462c"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/states@1.1.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/states@1.1.0.json",
+   "original_sha256": "b2a93c9de507ee9bae1e463df61dc4b7269a8eaa8017a45c0f710948012988a2",
+   "sanitized_sha256": "e5f6c88601213a563cd31d49656a136a7ef5dcf2994e08490d3e4f056555c632"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/evidence/states@1.2.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/evidence/states@1.2.0.json",
+   "original_sha256": "90c94274b933f8c9ac0ffbc6c4aa06cf4fbef139e151369947e2f6c200e98ab4",
+   "sanitized_sha256": "2f4ca1d3fcf79a1c3067ea80d269f1276d9c6ef038c9db6a4c68a05aacbd603a"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/intake/intake_manifest.json",
+   "original": "assessments/crni-paper-fit-step4c-b/intake/intake_manifest.json",
+   "original_sha256": "4f93ef9bd0809d733a28289997b012a8faed7b1568df6e3d3ec036a2357a6025",
+   "sanitized_sha256": "9a1f9939eefa61f58380ddc63a2216f03386b431a842caced2a9e542b8510c7d"
+  },
+  {
+   "path": "assessments/crni-paper-fit-step4c-b/intake/intake_manifest@1.1.0.json",
+   "original": "assessments/crni-paper-fit-step4c-b/intake/intake_manifest@1.1.0.json",
+   "original_sha256": "520b8e9ab2d2fe411a6acec88a0082c5b1514fc861ba4a4cc0d49fb3ff237cd9",
+   "sanitized_sha256": "e94a9ce58777aa1814c55bdabbd908093b7c259b4c798d863d7fbb35d89a9669"
+  },
+  {
+   "path": "docs/bina-mqm-fit-decisions-review.md",
+   "original": "docs/bina-mqm-fit-decisions-review.md",
+   "original_sha256": "43133de554ee79e2d4d0fdff2ecb153db9decaa3f1d09ee4868b50f0f0622997",
+   "sanitized_sha256": "e3856bb018d986bb54d476f5b5e66fa7145d56d40a592fba35fa4d73f7e342ff"
+  },
+  {
    "path": "docs/fit_protocol.md",
    "original": "docs/fit_protocol.md",
-   "original_sha256": "f347246f22b69b429de1ba8d72bc1e0956ec8357c1529b9957ff800758f62023",
-   "sanitized_sha256": "c5787810500e9905ca7fee825b5b64c22e8b6517198ff557c1b33f99db3d9758"
+   "original_sha256": "0a5d6b9b7885080917588e8bae7ad946d7e668aeeaf5a70449f59057546e68b5",
+   "sanitized_sha256": "9a8799245f7e85273ee8d280fe621dffca975bbd0564112a59fb0ef48ac6ef1e"
   },
   {
    "path": "docs/fit_protocol@2.0.0.md",
    "original": "docs/fit_protocol@2.0.0.md",
    "original_sha256": "d85b4dd42d4bf4fbfd342f386bbb6673fc3bb19a25989a665362aafc9fd66074",
-   "sanitized_sha256": "85a969a87e15948ba630ae8e4ef898bd8b1f80c91c26707784e44d865333fab1"
+   "sanitized_sha256": "c5d21204fd99a97e4b79ea259c24dcdec2ef4dc049c66d17b56490733d21c401"
   },
   {
    "path": "docs/fit_protocol@2.1.0.md",
    "original": "docs/fit_protocol@2.1.0.md",
    "original_sha256": "6049494ef94b0831a1f106667e7a8752e7e4cec3a3f0ab89e2e7cacdbf934ec9",
-   "sanitized_sha256": "76b65ab1cd6def601b04736a9e007c6415de791692fe6a59449e643f9ea67d1f"
+   "sanitized_sha256": "faba12cedadb3d5d47d86fa883a40c16b5371d3e75d3ecf228121b44261d4592"
   },
   {
    "path": "docs/fit_protocol@2.1.1.md",
    "original": "docs/fit_protocol@2.1.1.md",
    "original_sha256": "c2f0e42b5337c5e656805c89efa303bc3f59440ad628f357e0149c3382565207",
-   "sanitized_sha256": "2fd01974cfe440a90a2822cdf5935c0ca23e82f6ef6a4035481bde449bde8a08"
+   "sanitized_sha256": "4a9d454a53ac46508f727bd4a948a41a409fe8e4a07e9c8d189efd340a2d7b8e"
   },
   {
-   "path": "protocols/BRIEF_rerun_agents.md",
-   "original": "protocols/BRIEF_rerun_agents.md",
-   "original_sha256": "637306e5c2fb292c78b1bf0917000b4e108b48c0afc3dc3f475ae604cb6b99c5",
-   "sanitized_sha256": "64a077b7f1e135e19e0f36d02e8e66e474a5a3bcc78d240123f9a8e38c339dc7"
+   "path": "docs/fit_protocol@2.2.0.md",
+   "original": "docs/fit_protocol@2.2.0.md",
+   "original_sha256": "f347246f22b69b429de1ba8d72bc1e0956ec8357c1529b9957ff800758f62023",
+   "sanitized_sha256": "9bd66480601e57abe3c3bf6ba6e19707b5c1466fc2b5743a8a1bb8a024488774"
+  },
+  {
+   "path": "docs/fit_protocol@2.3.0.md",
+   "original": "docs/fit_protocol@2.3.0.md",
+   "original_sha256": "0a5d6b9b7885080917588e8bae7ad946d7e668aeeaf5a70449f59057546e68b5",
+   "sanitized_sha256": "9a8799245f7e85273ee8d280fe621dffca975bbd0564112a59fb0ef48ac6ef1e"
+  },
+  {
+   "path": "docs/fit_protocol_v1.9.md",
+   "original": "docs/fit_protocol_v1.9.md",
+   "original_sha256": "441620b271592039cf71d70c3a9a50365aa0f089c8d56aa960c1436c1be544bc",
+   "sanitized_sha256": "fcb3ae0bf0e7f08945d430ce529576a3720db53e74f262e12e4b573e8ddd840c"
   },
   {
    "path": "protocols/BRIEF_rerun_mcp_crni-paper-fit-step4c-b@1.0.0.md",
    "original": "protocols/BRIEF_rerun_mcp_crni-paper-fit-step4c-b@1.0.0.md",
-   "original_sha256": "48584676d994a08746585fbf39f07bddd6791ef0538559af7f284b636743b325",
-   "sanitized_sha256": "9eb39813fada475d7ca51d46a35e9c4e86d8216b6d7e7858f1210ccdd214c13f"
+   "original_sha256": "117e329170e236730deb366799991e1e45e96e91f07171032a2fc29a8a5133ad",
+   "sanitized_sha256": "aab0ac91f291e93f2a190f4ca53ea7492fa586c5d5f895c65ca7169037419de1"
   },
   {
    "path": "protocols/BRIEF_rerun_mcp_crni-paper-fit-step4c-b@1.0.1.md",
    "original": "protocols/BRIEF_rerun_mcp_crni-paper-fit-step4c-b@1.0.1.md",
-   "original_sha256": "347a680541c12c438219216deb51e5aad685d51d70bef071662f553fd1ff39d4",
-   "sanitized_sha256": "c61089379b43b22247ddda2444db072fd21d15c9ced67ab2304a1ce3dab078a2"
+   "original_sha256": "6d22b24179ea36f01369ddbe8c709a3e6f44c5a40caa27c3bcd0f186e17cb2d5",
+   "sanitized_sha256": "696cc2e4384defc706aca4e2fdcc307f6a51591e0fb86d02f3702e181988320b"
   },
   {
    "path": "protocols/OPEN_QUESTIONS.md",
    "original": "protocols/OPEN_QUESTIONS.md",
-   "original_sha256": "cbc72e4692bbf4e794f4e091d147951ab1f9c8c01f742901c16665988bd04e73",
-   "sanitized_sha256": "83de6e32acd8abea21065472f1a632136380da9224cb49e1c88a24ef9c51ae2f"
+   "original_sha256": "e13224ff22067ee3b72fe4d13a0f8b033d0cb14e532f63492d0d64f4b506d9b9",
+   "sanitized_sha256": "199c8d2d1b3ed4e6596b158b144589e764583572c470691db733555b919af0c5"
   },
   {
    "path": "protocols/REPRODUCE.md",
    "original": "protocols/REPRODUCE.md",
-   "original_sha256": "e91b8846219dd33c800857d23645aac61ab030fb2168a4a4e972cea6f1c041ae",
-   "sanitized_sha256": "437fb7cf230b60b989a6a2095c2e1602047f5103598feb0a14c3367aed3d81a4"
+   "original_sha256": "8d30679bc95c6f5e520cca58a82c0f03585ebbd0a226ff4f646ad6c7f9265dfc",
+   "sanitized_sha256": "482b126d0c263e12d6b0460e4a9db87967ee61c218b4c503dc0ce46fd108a2be"
   },
   {
    "path": "protocols/dashboards/crni-paper-fit-step4-s1/dashboard.html",
@@ -250,6 +459,12 @@
    "original": "protocols/environment/espei-pr268.lock.txt",
    "original_sha256": "e0138471ec8a9b1945b893c6547f212d955310491e534e89ed55e9172bdcafed",
    "sanitized_sha256": "a169211ab3c1b5b5f46bb0ea2ff97cd2c939d09686f0b99378afa90dbc1a0fda"
+  },
+  {
+   "path": "protocols/environment/phaseforge.lock.txt",
+   "original": "protocols/environment/phaseforge.lock.txt",
+   "original_sha256": "24230590f82a25b46f471a98c2a3d57be31f3ffa94dd27c0371fadfd78a9443f",
+   "sanitized_sha256": "29b768fa7d62e76f572f7d528a1d6246bf08e8efc388ae17d25a954762c5b01a"
   },
   {
    "path": "protocols/environment/pins/PINS.md",
@@ -336,6 +551,24 @@
    "sanitized_sha256": "a169211ab3c1b5b5f46bb0ea2ff97cd2c939d09686f0b99378afa90dbc1a0fda"
   },
   {
+   "path": "protocols/environment/pins/studio_phaseforge.lock.txt",
+   "original": "protocols/environment/pins/studio_phaseforge.lock.txt",
+   "original_sha256": "24230590f82a25b46f471a98c2a3d57be31f3ffa94dd27c0371fadfd78a9443f",
+   "sanitized_sha256": "29b768fa7d62e76f572f7d528a1d6246bf08e8efc388ae17d25a954762c5b01a"
+  },
+  {
+   "path": "protocols/figures/crni-paper-fit-step4-s1/figures_manifest.json",
+   "original": "protocols/figures/crni-paper-fit-step4-s1/figures_manifest.json",
+   "original_sha256": "bd9b006b8b2c34dd3b850e0b67389b138e6b07acea445e18abec659c4fdbe339",
+   "sanitized_sha256": "7846604fa4f6e2decb44b5ca6f26f9850cdacafcdeede358fc3adefb171c1975"
+  },
+  {
+   "path": "protocols/figures/crni-paper-fit-step4c-b/figures_manifest.json",
+   "original": "protocols/figures/crni-paper-fit-step4c-b/figures_manifest.json",
+   "original_sha256": "027a68f92e653dc794ed189655637cbc11b4357edc3e03dce58638b387592ad3",
+   "sanitized_sha256": "e429b0bc72d69e65708e2852bb9a22ffea5349689b5b3e86fff8b19daeb6e9ad"
+  },
+  {
    "path": "protocols/general/orchid-calphad-fit@2.0.0.html",
    "original": "protocols/general/orchid-calphad-fit@2.0.0.html",
    "original_sha256": "d3df3bd07103fccdb6528c33f9190df14d08d287b59b914bc077f2a5f77a75c3",
@@ -406,6 +639,36 @@
    "original": "protocols/general/orchid-calphad-fit@2.1.2.yaml",
    "original_sha256": "7e782887b184ecbfa6d7d67961dca9e0f4d1abeb5ec7b6dc751f7e9a11144179",
    "sanitized_sha256": "b951e76cdcd67c377a5ede759029f358e97639ae38cd741049e56488aae8b31b"
+  },
+  {
+   "path": "protocols/general/orchid-calphad-fit@2.2.0.html",
+   "original": "protocols/general/orchid-calphad-fit@2.2.0.html",
+   "original_sha256": "39a23aee9b98e5b784b07faf06438d9db0315c27c7912b9fcbecad84addccc6d",
+   "sanitized_sha256": "6e9517564269a1c3952f278c84447e53226e409d6754dba784b7523dd493bc74"
+  },
+  {
+   "path": "protocols/general/orchid-calphad-fit@2.2.0.md",
+   "original": "protocols/general/orchid-calphad-fit@2.2.0.md",
+   "original_sha256": "48f7459c5ddacdaac7f62574dab3f5d1515fcf67334103f66a8f10c2cb95f5a8",
+   "sanitized_sha256": "b617a6ab12f3a9c7f48ee6f04727a711c7dbd42528d61afb9ee3d2bcf21176c6"
+  },
+  {
+   "path": "protocols/general/orchid-calphad-fit@2.2.0.yaml",
+   "original": "protocols/general/orchid-calphad-fit@2.2.0.yaml",
+   "original_sha256": "deb51b0911f3a6879f41fc675358dbadaf3e8c59bc933583c412aa329b08146d",
+   "sanitized_sha256": "10311ddf9822ea5db829fe58532c5582cf521dfcd97ddd01459dd50d80fe182e"
+  },
+  {
+   "path": "protocols/general/orchid-calphad-fit@2.3.0.yaml",
+   "original": "protocols/general/orchid-calphad-fit@2.3.0.yaml",
+   "original_sha256": "1e9db70ead08f86c627ee9121324dc158155c300a0f038902c132b2f3681c233",
+   "sanitized_sha256": "e6cf5c12ef2955f0c553e5d420b2dd95b4769f11e90d9100df4b6f2e45e8b468"
+  },
+  {
+   "path": "protocols/general/orchid-mqm-liquid-fit@0.2.0-draft.yaml",
+   "original": "protocols/general/orchid-mqm-liquid-fit@0.2.0-draft.yaml",
+   "original_sha256": "531a02ff324400b521f32055af7c710a41ee0fe60d0c4840d021e87493ef64f7",
+   "sanitized_sha256": "699c4a5321c30c863bcab6adb135b41c3a40a9a6a6dbd9ca5e1fe1e8cb0b07b3"
   },
   {
    "path": "protocols/reproduce/crni-mlip-spotcheck-20261107-spark3/code/compare_spot2.py",
@@ -1764,6 +2027,18 @@
    "sanitized_sha256": "665d857c1c3bf94bfdd7bdd2697f98e8271315c37b22f27c2730a71615cd2092"
   },
   {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/comparison.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/comparison.json",
+   "original_sha256": "6ecec98adba8930895cc345d4c8f7aa6a0b3c08987429443b07c6fc95f8637bb",
+   "sanitized_sha256": "209494e16f3afda623082c279ecfb6f6f60ae7a6a8ed52689a75fa0ad3c19cd1"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/comparison.md",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/comparison.md",
+   "original_sha256": "3cf1722b6d8b6318eaaeba300af9526a8cb3936077f1a8264d5090c0f15bba3d",
+   "sanitized_sha256": "dc70185275377e024c1abb8c2c1909cd1305db5ff4aca3c52b50f0648c99d077"
+  },
+  {
    "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/plan_compare.json",
    "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/plan_compare.json",
    "original_sha256": "9ed4f4d13740a7aaa784968ddb37502dee55c1933ab2f2d265497d74496ddb61",
@@ -1780,6 +2055,72 @@
    "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/check10a_rerun.json",
    "original_sha256": "720bd7cbe8cad7906718898f1bbb2a79813ee3f923a7f609a38157cb93aafa9d",
    "sanitized_sha256": "82d31dbaa030b75ae8d08d1e79f1df045770deefd4896b667bcff2b0d6c96eb3"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/check10a.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/check10a.json",
+   "original_sha256": "92226b30eec5e6a867330edacb5b1704817453257de0a9174601206a45789250",
+   "sanitized_sha256": "6b618855b48668514e30b72b6d7d658758dbe500848bb18bee6ed8f4fa892335"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/check10a.recorded.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/check10a.recorded.json",
+   "original_sha256": "bb23de6349d8c7deff38909cd2ef0046233f8dfeab4019a0bb1e3ce7bb8ab68e",
+   "sanitized_sha256": "39dba6a92ed581a06957f9ff38daae65199d360ba687d89e0b8644e8f54123fb"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/global_10c.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/global_10c.json",
+   "original_sha256": "1c8e785b647e6a321a57ab1664339ea90c8f72a9d1b5487417ff33f3b4959ed5",
+   "sanitized_sha256": "50ae3d5b10cb91750c4540ad9f76c5b24ca96ad140a00cafa4c9ecb9ccf2bbe3"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/global_10c.recorded.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/global_10c.recorded.json",
+   "original_sha256": "90b25b83c69c377bd4a27096cc3fef8976f2f14d0f1da71541b6855fcfc84263",
+   "sanitized_sha256": "6abbd39ed6a4cfd1a1933c3d25e64395a4114c3eaf0dc9ba09e71b53ffd278dc"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/laplace_weights.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/laplace_weights.json",
+   "original_sha256": "c48f746c3879c037b9bed18a1c98d78db7d438f0dd0ce7e4838e5b73a06ac323",
+   "sanitized_sha256": "386f028299fa57a86ccd9a8eed87eaa1c04f29edcd0316b4d81a312ee05986b3"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/laplace_weights.recorded.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/laplace_weights.recorded.json",
+   "original_sha256": "3c40d037fc5f7557779ca77489a40f5e5916f66d57cb3c3968e98b00cc36b7a9",
+   "sanitized_sha256": "ae1657886cbaa492225e0d86fd4b85fc3abc16a355b2c82b1bbcef9e518b519b"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/step4c_b.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/step4c_b.json",
+   "original_sha256": "883e53058b9db5c1cb2465b1387ace56bf261edbf9b19fcba44df2bfe0033f83",
+   "sanitized_sha256": "e4e621f6072df7f81e39a6f44073367e8ac497bdd1eac23f65b46228f9a03d7f"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/step4c_b.recorded.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/step4c_b.recorded.json",
+   "original_sha256": "09897077d327dbb0d44841436f81cb8dc78acca0369a7728a8e53441983e018b",
+   "sanitized_sha256": "71e29c7b890ea6ecbb9d78f221bd037723883df468abbad02401bc563b81e339"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/thermochemistry.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/thermochemistry.json",
+   "original_sha256": "6f63bb607c456f05f384e9541475f8ff73678e9e74936d821aa2b4080375074d",
+   "sanitized_sha256": "5c45bcdc81798cefb79878e7764b4df169d17bf35f429cc1da5d2b44cc983c97"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/thermochemistry.recorded.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/thermochemistry.recorded.json",
+   "original_sha256": "ad5d656297e1e27785603d00b89df3d73261467364d8b6e620b39c5ff444c50b",
+   "sanitized_sha256": "973837afb60c5217615cf6d5fec50007d7cd83b92e51d8c80a03b954070e1e04"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/reproduce_logs/step4c_b.log",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/reproduce_logs/step4c_b.log",
+   "original_sha256": "e5e4b621db2afa34b4f538b947b4135f8746b5ba93296f107193038d0aa85681",
+   "sanitized_sha256": "db2b90e7aab22623e5f16aeb0c849f91865de07dce6ae35e83a968619a724295"
   },
   {
    "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/run_cards/crni-paper-fit-step4c-b-check10a.json",
@@ -1840,6 +2181,18 @@
    "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/run_cards/crni-paper-fit-step4c-b-thermochemistry.json",
    "original_sha256": "31c8c857b920cc33278b94f8b2e6e4a79a87b54d86caca09f37125fbb4bd68ad",
    "sanitized_sha256": "ecf059201a1b7e751898008b5e0e1b77678059497e4e46d975e23de175826602"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/PROMPT.txt",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/PROMPT.txt",
+   "original_sha256": "d656d22fab5ba6a49f0a6d3465a7407ed0f956eb662ab20d2b0a57e6141142c0",
+   "sanitized_sha256": "506435b01389545be880f60c654aee92a15655228a8bc274e33d6f561a0298d0"
+  },
+  {
+   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/mcp-only.json",
+   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/mcp-only.json",
+   "original_sha256": "4163d79a61aac9be6042cd8d21e9cae74e764cfef5ddccc80c5361034e1a3475",
+   "sanitized_sha256": "0aa0118027fcf7e05ec06cf79976a85b9beb163bebfcb600d1f3d1b6384abf32"
   },
   {
    "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/session_summary.json",
@@ -2064,6 +2417,12 @@
    "sanitized_sha256": "28d9610d3b71f641b5bc7da53c0e94df23674e373f80d389f2d34c3a605bd567"
   },
   {
+   "path": "protocols/schema/common.schema.json",
+   "original": "protocols/schema/common.schema.json",
+   "original_sha256": "cf91142b3ca551228489595859fc4d51afd2a15930050cd43dfdcaaa1184b9fc",
+   "sanitized_sha256": "7c3bb6b360d96cf9f62c94202b1a522d3cf4c30d5148c0853bcb00c1aa2f03f6"
+  },
+  {
    "path": "protocols/specific/crni-paper-fit-step4-s1@0.1.0-draft.html",
    "original": "protocols/specific/crni-paper-fit-step4-s1@0.1.0-draft.html",
    "original_sha256": "82052916908c7dc2f8a1fc077a3baaa89ae8823553fa6482c3c835197d67a97c",
@@ -2190,6 +2549,24 @@
    "sanitized_sha256": "2640b18d6b29cb42c7aeace7bf704c9065c7c665471c632927987b75bf42056a"
   },
   {
+   "path": "protocols/tools/backfill_run_cards.py",
+   "original": "protocols/tools/backfill_run_cards.py",
+   "original_sha256": "daaf5bbf7129c0b39f3c507d0cb359e571c3d7d0f9fa82a604ada14ff029291a",
+   "sanitized_sha256": "5bc2dfd1827d05d4e110d5b3eb05d046aadd2c3a5ce45b44b575447a4528f393"
+  },
+  {
+   "path": "protocols/tools/build_crate.py",
+   "original": "protocols/tools/build_crate.py",
+   "original_sha256": "f27c7033567e6e11a2192b42350990a72f045c1fe4a2c6e75f531bb4bd28ff41",
+   "sanitized_sha256": "0c902d3c04fd5a3df56d0afdcd976931397a81485b2857521d26c21dc0d254aa"
+  },
+  {
+   "path": "protocols/tools/build_evidence_bundle.py",
+   "original": "protocols/tools/build_evidence_bundle.py",
+   "original_sha256": "89518b7dc8f3c1824bb4870c13bbd8053223a626d7cb068323484165e052fa83",
+   "sanitized_sha256": "01d7fd30c2fc970a264bb972a632cfe1131bb4e37694e6dfe269b3880c9ae9bf"
+  },
+  {
    "path": "protocols/tools/extract_dashboard_data.py",
    "original": "protocols/tools/extract_dashboard_data.py",
    "original_sha256": "e726034aeaafae97ed7508c9af6bcdab5893ac6507c775acb27e792c9533c91e",
@@ -2208,376 +2585,22 @@
    "sanitized_sha256": "7a9e01a9967f5b00055e679ea1833acf4da4fc71a52eea5ef746d053b3d9fab9"
   },
   {
+   "path": "protocols/tools/localpaths.py",
+   "original": "protocols/tools/localpaths.py",
+   "original_sha256": "17dbca462d654e2481eaf736e1ec71a1d8c730626bbc2776692907afc80e451f",
+   "sanitized_sha256": "91a2ec7594d47c3c1fce1c8794bb71bfa51ef51181f481e7eef935a8e2e4e619"
+  },
+  {
    "path": "protocols/tools/orchid_reproduce.py",
    "original": "protocols/tools/orchid_reproduce.py",
-   "original_sha256": "fc2cefbab0fdbb927326a8346b349e3ae845c1bb274ed5c9252ef39fbf1658a2",
-   "sanitized_sha256": "cf625eee1cfb49b06ea1f2f5958cc8605ffe03a05c8328a10828c7934eedf4ae"
+   "original_sha256": "8384cff32558e4d3884ab41b2c8ed1674ae30f1a1dbcd778b4629c595600cbde",
+   "sanitized_sha256": "0c095a1c89841af94304d11f6426dc3ed11e6de84dde0142e1d04e912ca7e5b7"
   },
   {
-   "path": "protocols/tools/public_sanitize.py",
-   "original": "protocols/tools/public_sanitize.py",
-   "original_sha256": "b03c0351cb82305b9bf3abaf20efd8268d65a9ba9d349cc7cfd6d31b7de83aac",
-   "sanitized_sha256": "c51ec4697685db8b2a00c939278b4a67a884c4b09f719912dc66aa6ddfe16878"
-  },
-  {
-   "path": "sage_mcp/REPRODUCE_WITH_MCP.md",
-   "original": "sage_mcp/REPRODUCE_WITH_MCP.md",
-   "original_sha256": "302cb959e5e8b44e624d29fed0efadbc403b66d6f3e63ccb90e6dd46b678e6bb",
-   "sanitized_sha256": "a0512415d9b99d462a032675cff30bd565caf53569180552963b5d130dff5d6a"
-  },
-  {
-   "path": "sage_mcp/SCHEMA_GAPS.md",
-   "original": "sage_mcp/SCHEMA_GAPS.md",
-   "original_sha256": "eb6d162cab857a347e26cbbef9a38a0ebd1c604c25f251021a3522f36eec6283",
-   "sanitized_sha256": "77c77ec57d4f6b9fe76ae4eb547ceb43fb99935e5ecd32f4a149858971e56a5f"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/code/MANIFEST.json",
-   "original": "assessments/crni-paper-fit-step4-s1/code/MANIFEST.json",
-   "original_sha256": "8ef651944c7f18fa6c221acaca065155d8a08ae6273ba7e30c2090fc14558eaf",
-   "sanitized_sha256": "cf703d69e7332a60e7963a308c70420304c01143597128367ed9ed6f173988e8"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/build_tdb.py",
-   "original": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/build_tdb.py",
-   "original_sha256": "79b9da97306aeba303cfd7ba5bbb93980684f28bf728451aee47b7d07c9abbc8",
-   "sanitized_sha256": "cffe7c0c9ccb0b1dbcf16bab4f448414f5950fb3b90e5a4634588ca55cdb0918"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/gen_sqs.py",
-   "original": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/gen_sqs.py",
-   "original_sha256": "164c4da409be5ac446c90a245dd620e1a921b39248cde2b2a2798e4727f4f131",
-   "sanitized_sha256": "743ac8204b9da377b4bb14796059bb87f91f83261608e6c54470e985a61b2565"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/gen_sqs_fullrange.py",
-   "original": "assessments/crni-paper-fit-step4-s1/code/oneshot_code/gen_sqs_fullrange.py",
-   "original_sha256": "74044addcf7efc1c400c5dba87a6875f429f0096719a6c96bc0893dfac0b9188",
-   "sanitized_sha256": "dc8620514d931144be63874dd45646757f433060073cc39041a2690d41c734c5"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/code/records/crni-paper-fit/REPORT.md",
-   "original": "assessments/crni-paper-fit-step4-s1/code/records/crni-paper-fit/REPORT.md",
-   "original_sha256": "4bb7427edf1b2b57ac7c3a28131fee6f01ab336c2d7ed076e17508b61af6540e",
-   "sanitized_sha256": "6ba87aa365f7d49b087f85143b66fc531f3cc456e4605b06265abf0c90fafe30"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/code/scripts/fit.py",
-   "original": "assessments/crni-paper-fit-step4-s1/code/scripts/fit.py",
-   "original_sha256": "3a4e10dc76023d40a7a17d2e7809706c3a282fd4a4275a7c6b7972843936d674",
-   "sanitized_sha256": "83b675e95b8ccb415f815533f6e15cb660ed25691dd643121e606fe5e3067aff"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/evidence/MANIFEST.json",
-   "original": "assessments/crni-paper-fit-step4-s1/evidence/MANIFEST.json",
-   "original_sha256": "a261f8729f7760583c4b77e104929081ac9d24dbc8dc447daf0dcfffdf191598",
-   "sanitized_sha256": "11bb21384206b89b9e633dc19c15bf3e411fbbdc3c1f7c2fd4a8969976f2fb59"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/evidence/MANIFEST@2.0.0.json",
-   "original": "assessments/crni-paper-fit-step4-s1/evidence/MANIFEST@2.0.0.json",
-   "original_sha256": "fe3cbb16bdaf930e8dbf7ddf90ebd1cd91ab7e52b018936ad7dea5c54848d7e9",
-   "sanitized_sha256": "b257c4f5c2a7e6ffa1edbcae1872ed02c90021e72a70b38f26d90c35ad9bc651"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/evidence/states@2.0.0.json",
-   "original": "assessments/crni-paper-fit-step4-s1/evidence/states@2.0.0.json",
-   "original_sha256": "5de896f659d7cdfecd51045c0738d3d15306b8af5a8d62e77fd33150cd41ade1",
-   "sanitized_sha256": "3bed28cb572f04e6eb6a578ff45c0119a34f67e6eb7018411ad5171a4c3ed1c3"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4-s1/intake/intake_manifest.json",
-   "original": "assessments/crni-paper-fit-step4-s1/intake/intake_manifest.json",
-   "original_sha256": "cafec6f934b50e0dd22dfaa77bc4abe28dd8b87ccb07f48b4146c55d89409a5a",
-   "sanitized_sha256": "8bbb7e35ad605a68fc85172d1365e592ee3edd9eeca44ed985350064a58641a5"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.1/code/MANIFEST.json",
-   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.1/code/MANIFEST.json",
-   "original_sha256": "d9a3136c40c62d3cfcbb8a9e2e9715c6c61e0592f7e2ddc8ba692d46213cf84c",
-   "sanitized_sha256": "f5598ae48b0179417aef839dda736f1cba8a4ae21465e0f0a1f848557cf117f8"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.1/code/scripts/physics.py",
-   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.1/code/scripts/physics.py",
-   "original_sha256": "d9711402194a31df4d2ea5b127a63e127944dbf8e977651c305b103aa9848830",
-   "sanitized_sha256": "3a4d7dff4da3c5b4c3672ec5d0faa309595ff6f9fc5498973dd60f775b9ab96c"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.3/code/MANIFEST.json",
-   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.3/code/MANIFEST.json",
-   "original_sha256": "f28647b6ee489653bff2554b52ae25d8b5a098228bab74c35e8fae4cba91d471",
-   "sanitized_sha256": "7c56e478501e222ef7bc1fc403e9b3c0760825920bf4eabd4748034df0e8f3a9"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.3/code/scripts/fit3.py",
-   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.3/code/scripts/fit3.py",
-   "original_sha256": "c8c63705d8518f7b78080dcadcf4ba59e59f10de2d3ef47cfa5ce1da733e0274",
-   "sanitized_sha256": "1311f71166da8f343ad59817cf130d046f76867526e90e3f932f98807002f9d6"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/records/crni-paper-fit/logs/step4c_b_hingefloor@1.1.0.log",
-   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/records/crni-paper-fit/logs/step4c_b_hingefloor@1.1.0.log",
-   "original_sha256": "e317a0e79a6adf88d1ad3b9f9e77b7abcef0295c116067677d33c0d66e1d5990",
-   "sanitized_sha256": "2044e68421ecdcef9a1640aca9fe48f184b255e5b9f9e7b2b182d1ad913e688a"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/record_modes_2_1_2.py",
-   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/record_modes_2_1_2.py",
-   "original_sha256": "e0b0b0626b9fb35bff076e53d81ef513f6dffb3185c9fa7ca974e7e6bcd344b0",
-   "sanitized_sha256": "1f5e6f844c52336e9d914b860bffc229399482d1857b08e5e99140391ece5637"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/redact_home_paths.py",
-   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/redact_home_paths.py",
-   "original_sha256": "e241be2f74d1b2b2c80d6334bbcb2a78a8dfcddb78fc52ffaf091e3b9ea4cd68",
-   "sanitized_sha256": "2a5419f863f7c8a535e60c6ee0c95119c7ef5f43eea7c41cdb62e09681ed5d0c"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/relabel_hinge_observed.py",
-   "original": "assessments/crni-paper-fit-step4c-b/addendum-1.0.4/code/scripts/relabel_hinge_observed.py",
-   "original_sha256": "61fc0d49f5b51b435ebb41695f485be1a54c2c0b64d52ddedde17077c5bb13fb",
-   "sanitized_sha256": "cc954bfbe67d9f49c5f1ecca842516ebd119b36c24f60990cf83c472f7437d43"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/code/MANIFEST.json",
-   "original": "assessments/crni-paper-fit-step4c-b/code/MANIFEST.json",
-   "original_sha256": "c924795cf274ca0aba2e167d7e2e60e4844f1493a5569a1d0d24492604ab4b35",
-   "sanitized_sha256": "6f1874de9207da680529c3471cada473583cc42ee4da3971c27584c8d9b77ae3"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/code/scripts/emit_run_cards_v5.py",
-   "original": "assessments/crni-paper-fit-step4c-b/code/scripts/emit_run_cards_v5.py",
-   "original_sha256": "9202ce08927888ce1d90c09ed8780348d199b82cd21c1e068bf7d6543c9218f0",
-   "sanitized_sha256": "a653456842cdba4e98a8bbe4239bc80c69bbbf548225cddb90da6a7d388c6df0"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/code/scripts/fit.py",
-   "original": "assessments/crni-paper-fit-step4c-b/code/scripts/fit.py",
-   "original_sha256": "3a4e10dc76023d40a7a17d2e7809706c3a282fd4a4275a7c6b7972843936d674",
-   "sanitized_sha256": "83b675e95b8ccb415f815533f6e15cb660ed25691dd643121e606fe5e3067aff"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/code/scripts/fit2.py",
-   "original": "assessments/crni-paper-fit-step4c-b/code/scripts/fit2.py",
-   "original_sha256": "829a58eb99cf6554d6c30eced5d82e084efe5860a48e3c1b26c1523255936cfd",
-   "sanitized_sha256": "077745e36542465c2dbe34752bc64a77d2080e796936ad4281492d22d9f6aae6"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.0.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.0.0.json",
-   "original_sha256": "60a4a11e771160c7f0eff9ccc0840af55337a9f71e9f22f25e8068ccb2d36d7a",
-   "sanitized_sha256": "768353a408b9c32f38578c3951c755a0709341792acf6516d5a89eaf69d084a4"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.1.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.1.0.json",
-   "original_sha256": "504058df6a29af030b4f5152fad2d80c2419193eb230c309b9a2b868e913b7ef",
-   "sanitized_sha256": "9d1ad4f24e549fb0c22640ae0053ac60921f6c27cf1c6d19b0bedd5914d000b1"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.2.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/MANIFEST@1.2.0.json",
-   "original_sha256": "6dc2ba3713f38022682801d1dcfa808f70d2e47eae3c1e8afdcafe6cf4df12d0",
-   "sanitized_sha256": "5e9b30cff4428f64a7ccaea95d7d669522ed875981eebb2bbf1832caa92a199c"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/hinge_labels/step4c_hinge_floor@1.1.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/hinge_labels/step4c_hinge_floor@1.1.0.json",
-   "original_sha256": "0f7a220bbb5684d2e6b5b6b2a55e5b6be3b2e1dde408bddc60926d58ef543818",
-   "sanitized_sha256": "2c07905ed7aeb40e662e081b1f0ea64b588df04f7156c6b11c1840e579109cd9"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/model_inputs_redacted/results/data_consistency@1.1.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/model_inputs_redacted/results/data_consistency@1.1.0.json",
-   "original_sha256": "5283405743295162a27db11188fab6e06615cc042716f5238dfa45bbf7690539",
-   "sanitized_sha256": "280554df7a1912f03db8333a5d38fd226cab8a8dfbb9903b5980323c67a2ff9b"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/oneshot_redacted/oneshot_parameters@1.1.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/oneshot_redacted/oneshot_parameters@1.1.0.json",
-   "original_sha256": "f52e38a9b87d6259f09c1956054c1603c8560f554ff3d721eeb921d0f81b7417",
-   "sanitized_sha256": "68e983621cc89a4a066df0389897f5cac7d085fbd58745ff1f164927719ac42f"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/reference_outputs/steps/step4c_b_hingefloor/trajectories_manifest.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/reference_outputs/steps/step4c_b_hingefloor/trajectories_manifest.json",
-   "original_sha256": "66c82a63713f926b7e36de8063c00aecc4a4f9591189c5784553d24e351159fa",
-   "sanitized_sha256": "ef27ca57c2fde65dea71e67b56dd96d017b140186d01105b20dc3f85adb36149"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/states@1.0.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/states@1.0.0.json",
-   "original_sha256": "7121c9a34d5315b6acacd2a1607f77f9ac69e9bd2cb5a1d9843cc8f3e9ea0205",
-   "sanitized_sha256": "1a822dea3224b223f04283fa374df3ea86ef591f4147495f9bb8c647e2e6462c"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/states@1.1.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/states@1.1.0.json",
-   "original_sha256": "b2a93c9de507ee9bae1e463df61dc4b7269a8eaa8017a45c0f710948012988a2",
-   "sanitized_sha256": "e5f6c88601213a563cd31d49656a136a7ef5dcf2994e08490d3e4f056555c632"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/evidence/states@1.2.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/evidence/states@1.2.0.json",
-   "original_sha256": "90c94274b933f8c9ac0ffbc6c4aa06cf4fbef139e151369947e2f6c200e98ab4",
-   "sanitized_sha256": "2f4ca1d3fcf79a1c3067ea80d269f1276d9c6ef038c9db6a4c68a05aacbd603a"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/intake/intake_manifest.json",
-   "original": "assessments/crni-paper-fit-step4c-b/intake/intake_manifest.json",
-   "original_sha256": "4f93ef9bd0809d733a28289997b012a8faed7b1568df6e3d3ec036a2357a6025",
-   "sanitized_sha256": "9a1f9939eefa61f58380ddc63a2216f03386b431a842caced2a9e542b8510c7d"
-  },
-  {
-   "path": "assessments/crni-paper-fit-step4c-b/intake/intake_manifest@1.1.0.json",
-   "original": "assessments/crni-paper-fit-step4c-b/intake/intake_manifest@1.1.0.json",
-   "original_sha256": "520b8e9ab2d2fe411a6acec88a0082c5b1514fc861ba4a4cc0d49fb3ff237cd9",
-   "sanitized_sha256": "e94a9ce58777aa1814c55bdabbd908093b7c259b4c798d863d7fbb35d89a9669"
-  },
-  {
-   "path": "docs/fit_protocol_v1.9.md",
-   "original": "docs/fit_protocol_v1.9.md",
-   "original_sha256": "441620b271592039cf71d70c3a9a50365aa0f089c8d56aa960c1436c1be544bc",
-   "sanitized_sha256": "fcb3ae0bf0e7f08945d430ce529576a3720db53e74f262e12e4b573e8ddd840c"
-  },
-  {
-   "path": "protocols/environment/phaseforge.lock.txt",
-   "original": "protocols/environment/phaseforge.lock.txt",
-   "original_sha256": "24230590f82a25b46f471a98c2a3d57be31f3ffa94dd27c0371fadfd78a9443f",
-   "sanitized_sha256": "29b768fa7d62e76f572f7d528a1d6246bf08e8efc388ae17d25a954762c5b01a"
-  },
-  {
-   "path": "protocols/environment/pins/studio_phaseforge.lock.txt",
-   "original": "protocols/environment/pins/studio_phaseforge.lock.txt",
-   "original_sha256": "24230590f82a25b46f471a98c2a3d57be31f3ffa94dd27c0371fadfd78a9443f",
-   "sanitized_sha256": "29b768fa7d62e76f572f7d528a1d6246bf08e8efc388ae17d25a954762c5b01a"
-  },
-  {
-   "path": "protocols/figures/crni-paper-fit-step4-s1/figures_manifest.json",
-   "original": "protocols/figures/crni-paper-fit-step4-s1/figures_manifest.json",
-   "original_sha256": "bd9b006b8b2c34dd3b850e0b67389b138e6b07acea445e18abec659c4fdbe339",
-   "sanitized_sha256": "7846604fa4f6e2decb44b5ca6f26f9850cdacafcdeede358fc3adefb171c1975"
-  },
-  {
-   "path": "protocols/figures/crni-paper-fit-step4c-b/figures_manifest.json",
-   "original": "protocols/figures/crni-paper-fit-step4c-b/figures_manifest.json",
-   "original_sha256": "027a68f92e653dc794ed189655637cbc11b4357edc3e03dce58638b387592ad3",
-   "sanitized_sha256": "e429b0bc72d69e65708e2852bb9a22ffea5349689b5b3e86fff8b19daeb6e9ad"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/comparison.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/comparison.json",
-   "original_sha256": "6ecec98adba8930895cc345d4c8f7aa6a0b3c08987429443b07c6fc95f8637bb",
-   "sanitized_sha256": "209494e16f3afda623082c279ecfb6f6f60ae7a6a8ed52689a75fa0ad3c19cd1"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/comparison.md",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/comparison.md",
-   "original_sha256": "3cf1722b6d8b6318eaaeba300af9526a8cb3936077f1a8264d5090c0f15bba3d",
-   "sanitized_sha256": "dc70185275377e024c1abb8c2c1909cd1305db5ff4aca3c52b50f0648c99d077"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/check10a.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/check10a.json",
-   "original_sha256": "92226b30eec5e6a867330edacb5b1704817453257de0a9174601206a45789250",
-   "sanitized_sha256": "6b618855b48668514e30b72b6d7d658758dbe500848bb18bee6ed8f4fa892335"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/check10a.recorded.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/check10a.recorded.json",
-   "original_sha256": "bb23de6349d8c7deff38909cd2ef0046233f8dfeab4019a0bb1e3ce7bb8ab68e",
-   "sanitized_sha256": "39dba6a92ed581a06957f9ff38daae65199d360ba687d89e0b8644e8f54123fb"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/global_10c.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/global_10c.json",
-   "original_sha256": "1c8e785b647e6a321a57ab1664339ea90c8f72a9d1b5487417ff33f3b4959ed5",
-   "sanitized_sha256": "50ae3d5b10cb91750c4540ad9f76c5b24ca96ad140a00cafa4c9ecb9ccf2bbe3"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/global_10c.recorded.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/global_10c.recorded.json",
-   "original_sha256": "90b25b83c69c377bd4a27096cc3fef8976f2f14d0f1da71541b6855fcfc84263",
-   "sanitized_sha256": "6abbd39ed6a4cfd1a1933c3d25e64395a4114c3eaf0dc9ba09e71b53ffd278dc"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/laplace_weights.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/laplace_weights.json",
-   "original_sha256": "c48f746c3879c037b9bed18a1c98d78db7d438f0dd0ce7e4838e5b73a06ac323",
-   "sanitized_sha256": "386f028299fa57a86ccd9a8eed87eaa1c04f29edcd0316b4d81a312ee05986b3"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/laplace_weights.recorded.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/laplace_weights.recorded.json",
-   "original_sha256": "3c40d037fc5f7557779ca77489a40f5e5916f66d57cb3c3968e98b00cc36b7a9",
-   "sanitized_sha256": "ae1657886cbaa492225e0d86fd4b85fc3abc16a355b2c82b1bbcef9e518b519b"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/step4c_b.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/step4c_b.json",
-   "original_sha256": "883e53058b9db5c1cb2465b1387ace56bf261edbf9b19fcba44df2bfe0033f83",
-   "sanitized_sha256": "e4e621f6072df7f81e39a6f44073367e8ac497bdd1eac23f65b46228f9a03d7f"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/step4c_b.recorded.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/step4c_b.recorded.json",
-   "original_sha256": "09897077d327dbb0d44841436f81cb8dc78acca0369a7728a8e53441983e018b",
-   "sanitized_sha256": "71e29c7b890ea6ecbb9d78f221bd037723883df468abbad02401bc563b81e339"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/thermochemistry.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/thermochemistry.json",
-   "original_sha256": "6f63bb607c456f05f384e9541475f8ff73678e9e74936d821aa2b4080375074d",
-   "sanitized_sha256": "5c45bcdc81798cefb79878e7764b4df169d17bf35f429cc1da5d2b44cc983c97"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/thermochemistry.recorded.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/jobs/thermochemistry.recorded.json",
-   "original_sha256": "ad5d656297e1e27785603d00b89df3d73261467364d8b6e620b39c5ff444c50b",
-   "sanitized_sha256": "973837afb60c5217615cf6d5fec50007d7cd83b92e51d8c80a03b954070e1e04"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/reproduce_logs/step4c_b.log",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/rerun/reproduce_logs/step4c_b.log",
-   "original_sha256": "e5e4b621db2afa34b4f538b947b4135f8746b5ba93296f107193038d0aa85681",
-   "sanitized_sha256": "db2b90e7aab22623e5f16aeb0c849f91865de07dce6ae35e83a968619a724295"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/PROMPT.txt",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/PROMPT.txt",
-   "original_sha256": "d656d22fab5ba6a49f0a6d3465a7407ed0f956eb662ab20d2b0a57e6141142c0",
-   "sanitized_sha256": "506435b01389545be880f60c654aee92a15655228a8bc274e33d6f561a0298d0"
-  },
-  {
-   "path": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/mcp-only.json",
-   "original": "protocols/reproduce/crni-paper-fit-step4c-b-1.0.4-mcp-studio/session/mcp-only.json",
-   "original_sha256": "4163d79a61aac9be6042cd8d21e9cae74e764cfef5ddccc80c5361034e1a3475",
-   "sanitized_sha256": "0aa0118027fcf7e05ec06cf79976a85b9beb163bebfcb600d1f3d1b6384abf32"
-  },
-  {
-   "path": "protocols/schema/common.schema.json",
-   "original": "protocols/schema/common.schema.json",
-   "original_sha256": "ad36520891c930ec2bd13fdf103b881242ed077582bc2c575c8191e6eb90ae81",
-   "sanitized_sha256": "76b3959f53886a8a0b52f4e6c04f1906eafdb5f10536ea18beac7724991a122a"
-  },
-  {
-   "path": "protocols/tools/backfill_run_cards.py",
-   "original": "protocols/tools/backfill_run_cards.py",
-   "original_sha256": "daaf5bbf7129c0b39f3c507d0cb359e571c3d7d0f9fa82a604ada14ff029291a",
-   "sanitized_sha256": "5bc2dfd1827d05d4e110d5b3eb05d046aadd2c3a5ce45b44b575447a4528f393"
-  },
-  {
-   "path": "protocols/tools/build_crate.py",
-   "original": "protocols/tools/build_crate.py",
-   "original_sha256": "90467cded5e9665569edcc5dac986dcc6f5c3b32e0d4136f0d882da49d0025df",
-   "sanitized_sha256": "817146da9105454bdad4b9ed762d5862b42664e38709ddd575b2dfcde05f56ab"
-  },
-  {
-   "path": "protocols/tools/build_evidence_bundle.py",
-   "original": "protocols/tools/build_evidence_bundle.py",
-   "original_sha256": "fc00f8cd0a40b1fec3fae6279064dcdc66a1d58107db5ba2c3dc62c7d3f571d9",
-   "sanitized_sha256": "684263ee171ff307d2079b7e64e83eadbe63cd549133c91a8b1a48975019bc2a"
+   "path": "protocols/tools/orchidproto.py",
+   "original": "protocols/tools/orchidproto.py",
+   "original_sha256": "3fb9cfa2622e29b07887d00adc614c26f4fc8bb0329bd59d1faca016913f118c",
+   "sanitized_sha256": "728c6213ce3552640d02ac2a465c9ae7e1a7002dce7efb6ee4e705d30b83529f"
   },
   {
    "path": "protocols/tools/palette.json",
@@ -2586,58 +2609,34 @@
    "sanitized_sha256": "5dd68a2db62fef7996d6e974a306dbd67f0a2c81029530fb8420ea3f68e14b65"
   },
   {
+   "path": "protocols/tools/public_sanitize.py",
+   "original": "protocols/tools/public_sanitize.py",
+   "original_sha256": "75f2ae356e1b5b5d99f878c62b62a9ec81d2f1f1a6b1cc8d2a5db802a01c71d7",
+   "sanitized_sha256": "6d8f317d1a9ecba8c3353f9ac2a33ebe4713ed893e2ad2d447570e2c923baa77"
+  },
+  {
    "path": "protocols/tools/snapshot_code.py",
    "original": "protocols/tools/snapshot_code.py",
    "original_sha256": "df48522a8b9c7e73d3b2c47c0212f5d6c7442d076d917df6827026455e4cd6d1",
    "sanitized_sha256": "53b51c726edbfbfc7800913a1cc5f93cacf6c41ff49cc4ffbc1191c9187bbea6"
   },
   {
-   "path": "protocols/tools/check_public.py",
-   "original": "protocols/tools/check_public.py",
-   "original_sha256": "36e6cbf669b1125918d26662397eb9e33d4cf3f1ed200696b98e353886bde5a7",
-   "sanitized_sha256": "8f986d8e3758487c41e987f7292258f516447b36bd81f2d1fec5311d5390cfa2"
-  },
-  {
-   "path": "protocols/tools/localpaths.py",
-   "original": "protocols/tools/localpaths.py",
-   "original_sha256": "7dd2feb5b1224732840eb533a87b4e458ab39b3b1b7334d8e8c513a22d4879c9",
-   "sanitized_sha256": "b384a1618508509876088b609ba8abfa414ebcddfcf61e3ccde2b7ee36f162f7"
-  },
-  {
-   "path": "protocols/tools/orchidproto.py",
-   "original": "protocols/tools/orchidproto.py",
-   "original_sha256": "0ff6487ec6449e0cd665a7ba260f43138ab7c2160e16616e5abb1bba1f48c148",
-   "sanitized_sha256": "a350035504e1e891827bc5d479dd0474b88e5f7b74b15a5201d45e289bdf129a"
+   "path": "sage_mcp/REPRODUCE_WITH_MCP.md",
+   "original": "sage_mcp/REPRODUCE_WITH_MCP.md",
+   "original_sha256": "dc5085c809ed99cca3dcb2f080aa4c25a7969ad77cc72ee0e13fc9e0043a7f63",
+   "sanitized_sha256": "0a8a5de22d10682b3833a846173b40b888451bdffb1302f7e1e67589a826ae70"
   },
   {
    "path": "sage_mcp/repo.py",
    "original": "sage_mcp/repo.py",
-   "original_sha256": "d398a91b96e0ff16ce11865635e61b6bc6a5898a981590a5f8059c5e62dc0bc3",
-   "sanitized_sha256": "662daea9470f9388974511ad36ec72f72e4cb090cb96e55d72449af2d54184b3"
+   "original_sha256": "a44b789440a38727fd67d0f4697b4b93eaa49baa8f00a019d2e2aca014188a3c",
+   "sanitized_sha256": "a5ad28e30a796e90c4b93d7b7e667de161b5aa4b0802449a3a26025d8fd94476"
   },
   {
-   "path": ".public-allow",
-   "original": ".public-allow",
-   "original_sha256": "ddfc409c7691fec809166b7bd00a13a0cb6e25243751100b8bb30b7cf17d9ad8",
-   "sanitized_sha256": "a859f5466148f5c824136c25e6d8125fd3f2f60d57a75a59509901289e7a85da"
-  },
-  {
-   "path": "protocols/general/orchid-calphad-fit@2.2.0.yaml",
-   "original": "protocols/general/orchid-calphad-fit@2.2.0.yaml",
-   "original_sha256": "deb51b0911f3a6879f41fc675358dbadaf3e8c59bc933583c412aa329b08146d",
-   "sanitized_sha256": "3f81392bc4ef7a555e287cb0b45d7eddb8cf75fcc0d2c4693b877522edd6cbd2"
-  },
-  {
-   "path": "protocols/general/orchid-calphad-fit@2.2.0.md",
-   "original": "protocols/general/orchid-calphad-fit@2.2.0.md",
-   "original_sha256": "48f7459c5ddacdaac7f62574dab3f5d1515fcf67334103f66a8f10c2cb95f5a8",
-   "sanitized_sha256": "4f74053d8edb07faee8c2d70aed44937accd82e3aec5acac66172f5e6d2e912f"
-  },
-  {
-   "path": "protocols/general/orchid-calphad-fit@2.2.0.html",
-   "original": "protocols/general/orchid-calphad-fit@2.2.0.html",
-   "original_sha256": "39a23aee9b98e5b784b07faf06438d9db0315c27c7912b9fcbecad84addccc6d",
-   "sanitized_sha256": "9c26a04ffdc65a399b62c202ee81692b9c427feea2e66faa40cfd0194ed05d44"
+   "path": "tests/test_public_decisions.py",
+   "original": "tests/test_public_decisions.py",
+   "original_sha256": "5056eb92f2ca7355ced926c420eeacbc8ab056b0caa4a9aeda347f749418a9b2",
+   "sanitized_sha256": "3d3e534117d0c813b77069eb7c7f3a607a33a8ce4c0527c8274d6f23c0cd6381"
   }
  ]
 }

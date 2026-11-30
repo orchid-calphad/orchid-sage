@@ -23,6 +23,10 @@ reruns the protocol and compares the result with the published one within declar
 It accompanies the paper *ORCHID-SAGE: Fully Reproducible CALPHAD Assessment from Evidence to Phase Diagram*
 (R. Arróyave; DOI pending). The workflow RO-Crate of the Cr–Ni assessment is archived separately on Zenodo.
 
+## MQM liquid refinement drafts
+
+The [general MQM protocol](protocols/general/orchid-mqm-liquid-fit@0.1.0-draft.md) references the applicable steps of `orchid-calphad-fit@2.1.2`. The [Bi–Na instance](protocols/specific/bina-mqm-fit@0.1.0-draft.md) records the Cao 2014 refinement and 15 historical run cards, including limited searches and compound alternatives. [Scope and open issues](docs/mqm-liquid-fit.md) describe the engine, objective, DAT write-back and [tested SAGE registration limits](docs/mqm-sage-findings.md). These drafts have not been independently reproduced or approved for release. External files are pinned by SHA-256 and are outside this public copy.
+
 ## Requirements
 
 Python 3.11 or newer and git. The protocol tools, the validator, the reproduction tool and the MCP server use only the
@@ -136,6 +140,19 @@ checkouts, interpreters, campaign directories) comes from an environment variabl
 (gitignored; template `local.example/config.json`), and otherwise from a default inside the checkout, so a clean clone
 runs without one (`protocols/tools/localpaths.py`).
 
+## Private records and public export
+
+The private scanner uses `.public-allow` to retain released protocol versions and their renderings,
+frozen crates and records, logs, environment pins, and operational scripts exactly as recorded.
+The attempt-2 entries identify individual files and give a reason and the reviewed sha256.
+Narrative documents describe machines by class; citations keep the existing historical filenames.
+
+Use `protocols/tools/public_sanitize.py export` to prepare a public copy and verify that copy
+without the private historical exemptions. The exporter sanitizes file contents and names together,
+records the original and exported hashes in `PUBLIC_SUBSTITUTES.json`, and applies `.public-exclude`.
+Private exemptions authorize retention of the original bytes only. Validation of missing external
+campaign inputs remains a separate requirement of private CI.
+
 ## Frozen records
 
 A record is never edited once a protocol, run card, dashboard or crate pins its sha256, and an approved protocol is
@@ -157,6 +174,14 @@ python3 -m calphad_model_guide plan examples/sigma.json --limit 8
 
 See [the literature review](docs/LITERATURE_REVIEW.md), [the recipe catalog](docs/RECIPE_CATALOG.md) and
 [the implementation notes](docs/IMPLEMENTATION_V02.md).
+
+## Contributors
+
+- **James Saal** (Citrine Informatics): the glass-forming-liquid rules of the fit protocol (liquid convexity down to
+  the glass transition, the Kauzmann check, the reported-phase-separation exception), first released in
+  `orchid-calphad-fit@2.2.0` (orchid-sage PR #4) and carried into later versions.
+- **M. E. Bustamante**: the source-tracing idea behind the trace and package-report tools and the equilibrium-sampling
+  and density-check items of `orchid-calphad-fit@2.2.0` (orchid-sage issue #2).
 
 ## Licence and citation
 

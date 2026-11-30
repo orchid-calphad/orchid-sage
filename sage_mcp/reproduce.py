@@ -75,12 +75,11 @@ def _summary(d: dict) -> dict:
 
 def _resolve_any(protocol: str) -> tuple[Path, dict, Path | None]:
     """A repo protocol ref, or a fresh assessment id/run root. Returns (path, document, run_root or None)."""
-    from . import fresh, state  # noqa: PLC0415
+    from . import state  # noqa: PLC0415
 
-    if protocol in state.registry() or (Path(os.path.expanduser(protocol)) / "sage_state.json").is_file():
-        root = state.resolve(protocol)
-        p, d = fresh.current_spec(root)
-        return p, d, root
+    selected = state.protocol(protocol)
+    if selected:
+        return selected
     p, d = find_protocol(protocol)
     return p, d, None
 
@@ -96,7 +95,7 @@ def get_protocol(protocol: str, fields: str = "summary") -> dict:
         out["summary"] = _summary(d)
     md = p.with_suffix(".md")
     if md.is_file():
-        out["rendered_markdown"] = tilde(md) if root else str(md.relative_to(repo_root()))
+        out["rendered_markdown"] = str(md.relative_to(repo_root())) if md.is_relative_to(repo_root()) else tilde(md)
     return out
 
 
@@ -108,12 +107,12 @@ def _step_brief(sid: str, ent: dict) -> dict:
 
 
 def get_steps(protocol: str, section: str | None = None) -> dict:
-    _, d, _ = _resolve_any(protocol)
+    p, d, _ = _resolve_any(protocol)
     tab = step_table(d)
     steps = [_step_brief(k, v) for k, v in tab.items() if section in (None, "", v["section"])]
     out: dict[str, Any] = {"protocol": f"{d['id']}@{d['version']}", "steps": steps, "count": len(steps)}
     if d.get("type") == "specific_protocol" and d.get("reproduce") and not section:
-        out["reproduce_items"] = [{k: it.get(k) for k in ("id", "step", "kind", "source")} for it in repro_items(d)]
+        out["reproduce_items"] = [{k: it.get(k) for k in ("id", "step", "kind", "source")} for it in repro_items(d, p)]
     if section and not steps:
         out["sections"] = sorted({v["section"] for v in tab.values()})
     return out
@@ -131,9 +130,9 @@ def compute_class(st: dict) -> dict:
 
 
 def get_step(protocol: str, step_id: str) -> dict:
-    _, d, root = _resolve_any(protocol)
+    p, d, root = _resolve_any(protocol)
     tab = step_table(d)
-    items = {it["id"]: it for it in repro_items(d)} if d.get("reproduce") and d["reproduce"].get("plan") else {}
+    items = {it["id"]: it for it in repro_items(d, p)} if d.get("reproduce") and d["reproduce"].get("plan") else {}
     if step_id not in tab and step_id not in items:
         raise SageError(f"unknown step {step_id!r}; steps: {sorted(tab)}; reproduce items: {sorted(items)}")
     out: dict[str, Any] = {"protocol": f"{d['id']}@{d['version']}"}
@@ -210,6 +209,11 @@ def get_decisions(protocol: str) -> dict:
 
 
 def _assessment_of(name: str) -> Path:
+    from . import state
+
+    selected = state.protocol(name)
+    if selected:
+        return selected[2]
     a = repo_root() / "assessments" / name
     if a.is_dir():
         return a
@@ -289,8 +293,9 @@ def get_evidence_links(assessment: str, link: str | None = None, reason: str | N
 def get_dashboard_data(assessment: str, section: str | None = None, max_items: int = 50) -> dict:
     from . import state  # noqa: PLC0415
 
-    if assessment in state.registry():
-        p = state.resolve(assessment) / "dashboard" / "dashboard_data.json"
+    selected = state.protocol(assessment)
+    if selected:
+        p = selected[2] / "dashboard" / "dashboard_data.json"
     else:
         name = _assessment_of(assessment).name
         p = repo_root() / "protocols" / "dashboards" / name / "dashboard_data.json"
@@ -347,8 +352,16 @@ def validate(document: str | None = None) -> dict:
     checked against the schema directly (validate.py only reads protocols/)."""
     from . import fresh, state  # noqa: PLC0415
 
-    if document and (document in state.registry() or (Path(os.path.expanduser(document)) / "sage_state.json").is_file()):
+    if document and state.protocol(document):
         return fresh.validate_assessment(document)
+    if document and document != "all":
+        p, d = find_protocol(document)
+        if not p.resolve().is_relative_to(repo_root()):
+            from .repo import schema_errors
+
+            errs = schema_errors(d)
+            return {"document": document, "errors": errs, "ok": not errs,
+                    "validator": "orchidproto.SchemaValidator (external protocol; references checked by verify_inputs)"}
     r = subprocess.run([sys.executable, str(tools_dir() / "validate.py"), "--quiet"], capture_output=True, text=True, cwd=repo_root())
     lines = r.stdout.splitlines()
     errs = [ln.strip()[len("ERROR "):] for ln in lines if ln.strip().startswith("ERROR")]
@@ -437,10 +450,10 @@ def _measured_wall(d: dict) -> dict:
     return out
 
 
-def repro_items(d: dict) -> list[dict]:
+def repro_items(d: dict, spec_path: Path | None = None) -> list[dict]:
     if d.get("type") != "specific_protocol" or not d.get("reproduce"):
         return []
-    spec_path = find_protocol(f"{d['id']}@{d['version']}")[0]
+    spec_path = spec_path or find_protocol(f"{d['id']}@{d['version']}")[0]
     rp = d["reproduce"]
     adir = assessment_dir(d)
     items: list[dict] = [{
@@ -454,9 +467,15 @@ def repro_items(d: dict) -> list[dict]:
         "expected_stdout": rp.get("environment_check", {}).get("expected"),
         "compute": {"class": "CPU", "estimate_s": 5, "long": False}, "expect": [], "internal": "env",
     }]
+    external = not spec_path.resolve().is_relative_to(repo_root())
+    if external:
+        # Fresh drafts have neither a staging recipe nor an environment check yet.
+        # Do not advertise a stage that crashes or an empty environment command.
+        items = [it for it in items if (it["id"] == "stage" and rp.get("stage"))
+                 or (it["id"] == "environment_check" and rp.get("environment_check", {}).get("code"))]
     spec_ids = {it["id"] for it in rp.get("plan", [])}   # an item the specific protocol declares wins over a binding
     man_p = adir / "evidence" / "MANIFEST.json"
-    if man_p.is_file() and "evaluate_states" not in spec_ids:
+    if not external and man_p.is_file() and "evaluate_states" not in spec_ids:
         man = {f["path"]: f["sha256"] for f in json.loads(man_p.read_text(encoding="utf-8"))["files"]}
         art = [p for p in man if p.startswith("artifact/") and p.endswith(".tdb")]
         if art and "states.json" in man and "states_evaluated.json" in man:
@@ -476,7 +495,7 @@ def repro_items(d: dict) -> list[dict]:
     rel_dir = adir / "release"
     rels = sorted(rel_dir.glob("*.tdb")) if rel_dir.is_dir() else []
     snap = next((c for c in d.get("code", []) if c.get("id") == "snapshot"), {})
-    if rels and "tdb_header" not in spec_ids:
+    if not external and rels and "tdb_header" not in spec_ids:
         ref = rels[0]
         m = re.search(r"^\$ orchid release:\s+(.*)$", ref.read_text(errors="replace", encoding="utf-8"), flags=re.M)
         release = m.group(1).strip() if m else "unreleased"
@@ -569,14 +588,14 @@ def _bind(cmd: str, root: Path, py: str, nproc: int, pfp: str) -> str:
 
 
 def plan_reproduction(protocol: str, run_root: str | None = None, python: str | None = None, pfp: str | None = None, nproc: int = 4) -> dict:
-    p, d = find_protocol(protocol)
+    p, d, fresh_root = _resolve_any(protocol)
     if d.get("type") != "specific_protocol":
         raise SageError(f"{protocol} is a {d.get('type')}; plan_reproduction needs a specific protocol (or use next_step for a fresh assessment)")
     py = python or default_python(d) or "<interpreter matching the lock>"
     pfp = pfp or _pfp_default()
     root = Path(run_root) if run_root else Path("<run_root>")
     items = []
-    for it in repro_items(d):
+    for it in repro_items(d, p):
         e = {k: v for k, v in it.items() if k not in ("internal",)}
         e["command"] = _bind(it["command"] or "", root, py, nproc, pfp)
         e["env"] = {k: _bind(str(v), root, py, nproc, pfp) for k, v in (it.get("env") or {}).items()}
@@ -585,7 +604,7 @@ def plan_reproduction(protocol: str, run_root: str | None = None, python: str | 
         items.append(e)
     jud = [{"step": sid, "recorded_decision": recorded_decision(d, sid)} for sid, ent in step_table(d).items()
            if ent["step"]["kind"] == "judgement" and any(r.get("step") in [s.split(".")[0] for s in ent["step"].get("supply", [])] for r in d.get("run_sequence", []))]
-    return {"protocol": f"{d['id']}@{d['version']}", "spec": str(p.relative_to(repo_root())), "run_root": str(root),
+    out = {"protocol": f"{d['id']}@{d['version']}", "spec": str(p.relative_to(repo_root())) if p.is_relative_to(repo_root()) else tilde(p), "run_root": str(root),
             "python": py, "pfp": pfp, "nproc": nproc, "items": items, "order": [i["id"] for i in items],
             "judgement_steps_not_executed": jud,
             "acceptance_target": d.get("acceptance_target"), "not_reproducible": d["reproduce"].get("not_reproducible"),
@@ -593,6 +612,12 @@ def plan_reproduction(protocol: str, run_root: str | None = None, python: str | 
                       f"items with an estimate above {int(LONG_S)} s, or without a measured estimate, need allow_long=true",
                       "judgement steps are never executed: their recorded decisions are returned"],
             "nothing_was_run": True}
+    if fresh_root or not p.resolve().is_relative_to(repo_root()):
+        rp = d.get("reproduce") or {}
+        out["missing_replay_bindings"] = [key for key in ("stage", "environment_check", "plan") if not rp.get(key)]
+        out["note"] = ("Resolution and planning do not establish replay readiness. Missing replay bindings must be supplied "
+                       "in the specific protocol; next_step describes ongoing fresh-assessment work.")
+    return out
 
 
 def _write_item_card(root: Path, d: dict, it: dict, rec: dict, py: str, outputs: list[Path], inputs: list[Path],
@@ -636,13 +661,13 @@ def run_step(protocol: str, step_id: str, run_root: str, confirm: bool = False, 
              detach: bool | None = None) -> dict:
     from . import fresh, state  # noqa: PLC0415
 
-    if protocol in state.registry() or (Path(os.path.expanduser(protocol)) / "sage_state.json").is_file():
+    if state.protocol(protocol):
         if detach:
             raise SageError("detached runs (start_step / step_status) are implemented for reproduce items only; fresh-assessment steps run synchronously")
         return fresh.run_fresh_step(protocol, step_id, confirm=confirm, allow_long=allow_long, python=python, nproc=nproc, backend=backend,
                                     run_root=run_root)
     p, d = find_protocol(protocol)
-    items = {it["id"]: it for it in repro_items(d)}
+    items = {it["id"]: it for it in (repro_items(d) if p.is_relative_to(repo_root()) else repro_items(d, p))}
     tab = step_table(d)
     if step_id not in items:
         if step_id in tab and tab[step_id]["step"]["kind"] == "judgement":
@@ -784,7 +809,7 @@ def step_status(protocol: str, run_root: str, step_id: str | None = None, wait_s
     r, marker = safety.require_marked_root(run_root)
     if marker.get("protocol_or_assessment") != f"{d['id']}@{d['version']}":
         raise SageError(f"refused: run root {r} was staged for {marker.get('protocol_or_assessment')}, not {d['id']}@{d['version']}")
-    items = {it["id"]: it for it in repro_items(d)}
+    items = {it["id"]: it for it in (repro_items(d) if p.is_relative_to(repo_root()) else repro_items(d, p))}
     if step_id is None:
         jobs = []
         for i in _job_items(r):
@@ -826,11 +851,11 @@ def step_status(protocol: str, run_root: str, step_id: str | None = None, wait_s
 def compare_outputs(protocol: str, run_root: str, python: str | None = None) -> dict:
     from . import fresh, state  # noqa: PLC0415
 
-    if protocol in state.registry():
+    if state.protocol(protocol):
         return fresh.compare_fresh(protocol)
     p, d = find_protocol(protocol)
     r, _ = safety.require_marked_root(run_root)
-    items = repro_items(d)
+    items = repro_items(d) if p.is_relative_to(repo_root()) else repro_items(d, p)
     ran = {json.loads(c.read_text(encoding="utf-8"))["run_id"].split(f"{d['id']}-", 1)[-1] for c in (r / "run_cards").glob("*.json")}
     checks = []
     plan_ids = []

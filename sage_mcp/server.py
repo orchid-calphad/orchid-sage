@@ -17,7 +17,7 @@ import typing
 from pathlib import Path
 from typing import Any, Callable, Literal
 
-from . import __version__, backends, fresh, ids, prompts, reproduce
+from . import __version__, backends, dependencies, fresh, ids, prompts, reproduce
 from .repo import SageError, repo_protocols, repo_root
 
 SERVER_NAME = "orchid-sage"
@@ -233,7 +233,10 @@ def propose_general_change(change: dict, who: str, why: str, bump: str | None = 
     """Write a NEW version of the general protocol (never edits a version in place) with a changelog entry in its
     decisions. change.type: parameter_default {parameter, value} (minor; major if frozen) | add_parameter {parameter,
     definition} | step_command {step, command} | add_step {after, step} (minor) | step_text {step, text} (patch) |
-    remove_step {step} | step_kind {step, kind} (major). Saved under the server state dir, not protocols/general."""
+    remove_step {step} | step_kind {step, kind} (major). create_family {document: complete general_protocol object,
+    id?, version?, base_sha256?} proposes a new family at the document's explicit version (no bump). Its base is pinned
+    by sha256 and who/why recorded; status is always draft, never approved. A family proposal requires an external
+    SAGE_MCP_STATE_DIR. Saved under server state, never merged into protocols/general."""
     return _call(fresh.propose_general_change, change=change, who=who, why=why, bump_kind=bump, base=base)
 
 
@@ -280,11 +283,44 @@ def compute_ids(pid: str | None = None, locator: dict | None = None, state: dict
                  rule=rule)
 
 
+# ---------------------------------------------------------- dependency projection
+def get_dependencies(node: str, transitive: bool = True, layer: str | None = None) -> dict:
+    """Pinned upstream inputs of a graph node. layer optionally selects sage or literature."""
+    return _call(dependencies.get_dependencies, node=node, transitive=transitive, layer=layer)
+
+def get_dependents(node: str, transitive: bool = True, layer: str | None = None) -> dict:
+    """Downstream consumers of a pinned dependency node; read-only."""
+    return _call(dependencies.get_dependents, node=node, transitive=transitive, layer=layer)
+
+def check_closure(node: str) -> dict:
+    """Check all recorded prerequisites, exact pins, availability and cycles; not scientific validity."""
+    return _call(dependencies.check_closure, node=node)
+
+def find_stale(changes: list[dict] | None = None) -> dict:
+    """Databases affected by explicit supersession or supplied replacement events; no latest inference."""
+    return _call(dependencies.find_stale, changes=changes)
+
+def impact_of_change(change: dict) -> dict:
+    """Generate proposed board refit requests for old -> new {kind,id,version,sha256}, with reason.
+    Does not post, fit, approve a replacement or overwrite any file."""
+    return _call(dependencies.impact_of_change, change=change)
+
+def check_dependency_cycles() -> dict:
+    """Cycles in numerical dependency edges; provenance-only literature citations are excluded."""
+    return _call(dependencies.check_dependency_cycles)
+
+def export_dependencies(format: Literal["json", "html"] = "json") -> dict:
+    """Return the generated graph as JSON or an escaped standalone HTML adjacency view. Local data."""
+    return _call(dependencies.export_dependencies, format=format)
+
+
 TOOLS: list[Callable[..., dict]] = [
     list_protocols, get_protocol, get_steps, get_step, get_run_cards, get_decisions, get_evidence_manifest, get_evidence_links, get_dashboard_data,
     get_open_questions, validate, verify_inputs, plan_reproduction, run_step, start_step, step_status, compare_outputs,
     new_assessment, gather_evidence, next_step, record_decision, record_external_run, modify_protocol, propose_general_change,
     migrate, get_history, package, list_backends, compute_ids, traceability, record_trace,
+    get_dependencies, get_dependents, check_closure, find_stale, impact_of_change,
+    check_dependency_cycles, export_dependencies,
 ]
 
 

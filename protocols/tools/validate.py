@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate every ORCHID protocol document under protocols/ (standard library only).
 
-  python3 tools/validate.py [--quiet] [--crosscheck PYTHON]
+  python3 tools/validate.py [--quiet] [--crosscheck PYTHON] [--checkout-only]
 
 Checks, per document type:
   all        schema (protocol.schema.json or assessment-results.schema.json); every file reference
@@ -17,6 +17,9 @@ Checks, per document type:
              run cards exist; the evidence digest recomputes
   run_card   `executes` names a specific and a general protocol that exist and a step of the general protocol
   results    trajectory vectors have the declared length; projection basis is d x 2
+--checkout-only: allow absent references outside this checkout (reported by their existing sha256 pins).
+Present external files and every in-checkout reference are still verified; the default remains strict.
+Use this in CI, which has no campaign directories or restricted inputs.
 --crosscheck PYTHON: re-parse every YAML with PyYAML and re-validate every document with the `jsonschema`
 package from another interpreter that already has them (no install), and compare.
 Exit code 0 when no errors (warnings allowed)."""
@@ -101,8 +104,8 @@ def check_refs(doc, rel, errs, warns, stats):
             errs.append(f"{rel} {p}: sha256 missing for {r['path']}")
             continue
         f = op.expand(r["path"])
-        if not f.exists() and public_copies() and not inside_checkout(f):
-            # a public copy holds this repository only: campaign directories, other checkouts and restricted material
+        if not f.exists() and (public_copies() or "--checkout-only" in sys.argv) and not inside_checkout(f):
+            # public exports and checkout-only CI hold this repository only: campaign directories and restricted material
             # stay on the machines that ran the records, so their files are pinned by sha256 only here (counted, not errors)
             stats["outside_copy"] = stats.get("outside_copy", 0) + 1
             continue
@@ -370,7 +373,7 @@ print(json.dumps(out))
     print("documents: %(docs)d | file references: %(refs)d (sha256 verified %(hash_ok)d, remote-record only %(remote)d, restricted by hash %(restricted)d) | steps: %(steps)d" % stats
           + (f" | pinned text resolved to a frozen version: {stats['frozen_version']}" if stats.get("frozen_version") else "")
           + (f" | public copies of pinned originals: {stats['public_copy']}" if stats.get("public_copy") else "")
-          + (f" | outside this public copy (pinned by sha256 only): {stats['outside_copy']}" if stats.get("outside_copy") else "")
+          + (f" | outside this checkout (pinned by sha256 only): {stats['outside_copy']}" if stats.get("outside_copy") else "")
           + (f" | cross-checked with PyYAML + jsonschema: {stats.get('crosschecked', 0)}" if cross else ""))
     for rel, d in docs.items():
         print(f"  {rel}: {d.get('type')} {d.get('id', '')}@{d.get('version', '')}" if d.get("type") != "assessment_results" else f"  {rel}: assessment_results {d.get('id')}")

@@ -9,6 +9,8 @@ from sage_mcp import server
 from sage_mcp.tests.helpers import CRNI, REPO, SageTestCase
 
 EXPECTED = {
+    "get_dependencies", "get_dependents", "check_closure", "find_stale",
+    "impact_of_change", "check_dependency_cycles", "export_dependencies",
     "list_protocols", "get_protocol", "get_steps", "get_step", "get_run_cards", "get_decisions", "get_evidence_manifest", "get_evidence_links",
     "get_dashboard_data", "get_open_questions", "validate", "verify_inputs", "plan_reproduction", "run_step", "start_step", "step_status", "compare_outputs",
     "new_assessment", "gather_evidence", "next_step", "record_decision", "record_external_run", "modify_protocol",

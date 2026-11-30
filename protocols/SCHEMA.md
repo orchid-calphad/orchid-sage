@@ -158,3 +158,14 @@ Anyone can therefore recompute the projected points from `theta`, `scale`, `cent
 | `tools/snapshot_code.py`, `tools/prepare_intake.py`, `tools/gradient_check.py`, `tools/check_plan.py`, `tools/check_trajectory.py` | code snapshot with manifest; ORCHID intake preparation (not delivery); gradient vs finite-difference check; plan and trajectory checks |
 
 The YAML is written in a small subset (block mappings and sequences, flow collections on one line, quoted scalars, `|` and `>` blocks; no anchors or tags), so the tools need only the standard library. `validate.py --crosscheck` confirms that PyYAML reads every file identically.
+
+## Dependency projection prototype
+
+Optional `artifact.lineage` and `artifact.version` identify an immutable database
+version separately from the specific protocol version. Both must be supplied
+together. Existing artifacts without them remain legacy, provisional lineages.
+An optional `dependency` on an existing `file_ref` supplies `kind`, `id`, `version`
+and `relation`; the file's existing `sha256` pins its bytes. Optional `scope`,
+`status` (`resolved`, `unresolved`, `provenance_only`) and `note` retain qualification.
+These additions are a proposal, not a migration of approved historical records.
+See `docs/dependencies.md` for the schema reuse audit and read-only operations.

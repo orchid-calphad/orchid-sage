@@ -27,6 +27,7 @@ of this machine (host names, user names, address prefixes) are not written here:
   configured address prefixes          -> <ip>
   configured compute accounts          -> <hpc-account>
   Claude session ids                   -> <session>
+  internal decision numbers (<decision>)    -> <decision>   (the decision log is never released)
 then, in text files, the home-relative paths of the records become named placeholders (PI, 7 Nov 2026: nothing
 disseminated carries a home path or a machine-specific location):
   <home>/.venvs/espei-pr268/bin/python   -> <fit-python>   (the fit interpreter, given by the operator: --python)
@@ -54,7 +55,10 @@ GENERIC = [
     (re.compile(r"/home/(?!runner\b)[A-Za-z0-9._-]+"), "~"),
     (re.compile(r"\bclaude-\d{3,}\b"), "claude-<uid>"),
 ]
-TAIL = [(re.compile(r"\bsession_[A-Za-z0-9]{16,}\b"), "<session>")]
+TAIL = [(re.compile(r"\bsession_[A-Za-z0-9]{16,}\b"), "<session>"),
+        # internal decision numbers (<decision>, <decision>): the decision log is never released (PI, 29 Nov 2026); public copies
+        # state the rules in words, so a reference to an internal decision becomes the placeholder <decision>
+        (re.compile(r"(?<![\w-])D-\d{3}[a-z]?(?!\w)"), "<decision>")]
 _T = r"(?<![\w<])~"                                      # the home directory as the records write it (tilde)
 PLACEHOLDERS = [
     (re.compile(_T + r"/\.venvs/espei-pr268/bin/python(?![\w-]|\.\w)"), "fit-python"),

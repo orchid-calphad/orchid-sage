@@ -3,7 +3,7 @@
 The PI launches this rerun. It follows `protocols/BRIEF_rerun_agents.md` (run cards, trajectories, no in-place edits) and the
 cold-start prompt of `sage_mcp/REPRODUCE_WITH_MCP.md`, updated for version 1.0.1 of the Cr–Ni specific protocol. Version 1.0.1 has
 the same science as 1.0.0 (same data, objective, starts, seeds, settings and artifact). It fixes only the plan defects that the
-scripted 1.0.0 rerun on spark1 found:
+scripted 1.0.0 rerun on DGX Spark found:
 
 - the 10a and 10c items no longer depend on a start label;
 - `pure_elements` reads a staged input;
@@ -37,12 +37,12 @@ The brief for 1.0.0 (`BRIEF_rerun_mcp_crni-paper-fit-step4c-b@1.0.0.md`) is kept
 >    Parameters (results/pick10a_rerun.json; flat directions undetermined), start and mode labels, cache files, timestamps,
 >    the environment check and the PhaseForge+ pin are notes, never failures.
 
-## Expected results (from the scripted 1.0.1 rerun on spark1 and the original run)
+## Expected results (from the scripted 1.0.1 rerun on DGX Spark and the original run)
 
 | item | expected | reference |
 |---|---|---|
 | step4c_b | the multistart and evaluate.py run (exit code 0). This item has no expectations of its own: its predictions are judged at the 10a pick (check10a) | run card crni-step4c_b_hingefloor |
-| check10a | 10a pick (by rule) logpost within 0.01 of −5657.2886369; eligible; eutectic 1614 K and CrNi2 top 860 K within 2 K. Notes: the 10b parameter comparison (determined VV0000–VV0003, VV0012; the other nine undetermined) and the TDB text. The start label may differ by machine (s4 on the Studio, s1 in the 1.0.0 spark1 rerun) | run card crni-step4c_b-check10a; `results/pick10a_rerun.json` |
+| check10a | 10a pick (by rule) logpost within 0.01 of −5657.2886369; eligible; eutectic 1614 K and CrNi2 top 860 K within 2 K. Notes: the 10b parameter comparison (determined VV0000–VV0003, VV0012; the other nine undetermined) and the TDB text. The start label may differ by machine (s4 on the Studio, s1 in the 1.0.0 DGX Spark rerun) | run card crni-step4c_b-check10a; `results/pick10a_rerun.json` |
 | global_10c | from the 10a pick: best logpost of each method within 0.01 of −5657.2886369 (no better optimum) | run cards crni-step4c_b-10c-{basin,anneal} |
 | evaluate_states | `states_evaluated@1.0.0.json` byte-identical | evidence bundle 1.0.0 |
 | phase_sequence | at the 10a pick: identical phase order at every x of a 0.01 grid, transitions within 10 K | acceptance target |
@@ -51,19 +51,19 @@ The brief for 1.0.0 (`BRIEF_rerun_mcp_crni-paper-fit-step4c-b@1.0.0.md`) is kept
 | laplace_weights | main-mode weight 0.766 within 0.01 (uses the recorded modes) | run card crni-uq-laplace-step4c_b |
 | PhaseForge+ pin (note) | the 10 files of `environment/pins/spark1_phaseforgeplus_src_files.sha256` match (the protocol names it: code `phaseforgeplus`, file `source_pin`) | PINS.md |
 
-The scripted rerun of the same document on spark1 and its outcome are in `protocols/reproduce/crni-paper-fit-step4c-b-1.0.1-spark1/`.
+The scripted rerun of the same document on DGX Spark and its outcome are in `protocols/reproduce/crni-paper-fit-step4c-b-1.0.1-spark1/`.
 
 ## What an agent driving sage_mcp needs (and what the tools do not give it)
 
 1. **Host and interpreter.** A host with the locked fitting environment: `<fit-env>` (Studio) or
-   `spark1:<home>/orchid-crni-mcmc-20261105/env/grad/bin/python` (pass `python=`; open point 3 of REPRODUCE_WITH_MCP.md). espei
+   the locked fitting interpreter on the DGX Spark (pass `python=`; open point 3 of REPRODUCE_WITH_MCP.md). espei
    0.8.11.dev82+g9039ea215, pycalphad 0.11.3.dev35+g9a6939dd2, scipy 1.18.1 (10c uses scipy's `seed=` stream).
 2. **PhaseForge+ source** for the hinge (`{PFP}`), hash-checked against the source pin the protocol declares
    (`environment/pins/spark1_phaseforgeplus_src_files.sha256`: the 9 files under `src/` and `pyproject.toml` of c66656f). The Studio
    checkout `<home>/src/PhaseForgePlus` is now at a later commit (6698473; `hinge.py` and `objective.py` unchanged, other files may
-   differ). Give the agent a c66656f copy, or the spark1 copy `<home>/orchid-crni-mcmc-20261105/src/PhaseForgePlus/src`. Note that
+   differ). Give the agent a c66656f copy, or the DGX Spark copy `<home>/orchid-crni-mcmc-20261105/src/PhaseForgePlus/src`. Note that
    `model.py` puts `<home>/src/PhaseForgePlus/src` ahead of `PYTHONPATH` when that directory exists (snapshot code, unchanged).
-3. **Wall time and CPU.** On spark1 with 4 workers in the 1.0.0 rerun:
+3. **Wall time and CPU.** On DGX Spark with 4 workers in the 1.0.0 rerun:
 
    | item | wall time |
    |---|---|
@@ -76,7 +76,7 @@ The scripted rerun of the same document on spark1 and its outcome are in `protoc
    8: no background-job mode), so the agent's client must allow calls of about 2 h. Otherwise the PI runs the long items with
    `orchid_reproduce.py --only`, and the agent records them with `record_external_run` and compares.
 4. **A new run root** outside the repository, `<home>/ScientificRuns` and `<home>/data/private`, with ~200 MB free (traces of 10c ≈ 20 MB).
-5. **Load discipline.** Check the host load first; other agents' Cu–Zr chains may be running on the Studio and spark1: never touch them.
+5. **Load discipline.** Check the host load first; other agents' Cu–Zr chains may be running on the Studio and DGX Spark: never touch them.
 6. **No restricted files are needed.** The evidence bundle carries the derived facts; the two private exports are hashed only.
 7. **Known limits the agent should report, not fix.**
    - The 10a "within its own uncertainty" test is the agent reading |r| ≤ σ (labelled).

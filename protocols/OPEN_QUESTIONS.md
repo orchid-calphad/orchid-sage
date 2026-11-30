@@ -78,9 +78,9 @@ Are b-terms the model never introduced (L1 b of bcc/hcp in Cu–Zr) "held", or s
 ## B. Specific protocols: gaps the cold read could not close
 
 ### Q22
-> **Status 6 Nov (reproducibility pass): CLOSED: image id sha256:ac223e2cfa3e… recorded; Dockerfile recorded; the image is archived on spark1 (cuzr-phaseforge-grace-gpu_20261104.tar.gz, sha256 74e140ed…); GRACE weights hashed in all three run roots and traced to their Hugging Face sources and tags (protocols/environment/pins/PINS.md). spark2 and spark3 hold an independent build of the same Dockerfile (image id 8eae0b91…) with an identical pip freeze.**
+> **Status 6 Nov (reproducibility pass): CLOSED: image id sha256:ac223e2cfa3e… recorded; Dockerfile recorded; the image is archived on DGX Spark (cuzr-phaseforge-grace-gpu_20261104.tar.gz, sha256 74e140ed…); GRACE weights hashed in all three run roots and traced to their Hugging Face sources and tags (protocols/environment/pins/PINS.md). independent DGX Spark and spark3 hold an independent build of the same Dockerfile (image id 8eae0b91…) with an identical pip freeze.**
 
-**Cu–Zr container and weights.** No digest or Dockerfile for `cuzr-phaseforge-grace-gpu:20261104`. The GRACE model files are hashed (`potential_sha256.txt`) but have no stable public location (Y32 asks for Zenodo, R2 or git). A third party cannot rebuild the MLIP steps. Can we record the digest on spark1 (`docker image inspect`) and deposit the image recipe and the weights' source?
+**Cu–Zr container and weights.** No digest or Dockerfile for `cuzr-phaseforge-grace-gpu:20261104`. The GRACE model files are hashed (`potential_sha256.txt`) but have no stable public location (Y32 asks for Zenodo, R2 or git). A third party cannot rebuild the MLIP steps. Can we record the digest on DGX Spark (`docker image inspect`) and deposit the image recipe and the weights' source?
 
 ### Q23
 > **Status 6 Nov (reproducibility pass): PARTLY CLOSED: interpreter locks for every environment and the per-cell raw relaxation results are referenced through the run cards; the run-1 SQS POSCARs and collected_solids result.json files are not yet hashed one by one (they sit unchanged in the campaign directories).**
@@ -88,9 +88,9 @@ Are b-terms the model never introduced (L1 b of bcc/hcp in Cu–Zr) "held", or s
 **Cu–Zr raw MLIP outputs.** `collected_solids/<model>/<lattice>/<cell>/result.json` (the input of the one-shot builder) and the 60 SQS POSCARs are not hashed one by one in the specific protocol; only the summaries are. Run 2 reads the same files. Should they be hashed now (cheap), before anything moves?
 
 ### Q24
-> **Status 6 Nov (reproducibility pass): CLOSED: the spark1 copy is file-by-file identical to the Studio's PhaseForgePlus checkout @ c66656f (406 files).**
+> **Status 6 Nov (reproducibility pass): CLOSED: the DGX Spark copy is file-by-file identical to the Studio's PhaseForgePlus checkout @ c66656f (406 files).**
 
-**Cu–Zr PhaseForgePlus copy on spark1.** The hinge code ran from the campaign's own PhaseForgePlus copy on spark1 (`runs/cuzr-protocol-oneshot-20261106/src/PhaseForgePlus` in its home directory), and its commit is not in the run cards. c66656f is assumed. Can the rerun agent record it?
+**Cu–Zr PhaseForgePlus copy on DGX Spark.** The hinge code ran from the campaign's own PhaseForgePlus copy on DGX Spark (`runs/cuzr-protocol-oneshot-20261106/src/PhaseForgePlus` in its home directory), and its commit is not in the run cards. c66656f is assumed. Can the rerun agent record it?
 
 ### Q25
 > **Status 6 Nov (reproducibility pass): PARTLY CLOSED: the Cr–Ni evidence is frozen as a hashed bundle in the repo (assessments/crni-paper-fit-step4-s1/evidence/, derived facts only), and the ORCHID intake for v2027.01 is prepared (intake/intake_manifest.json: 29 ORC ids absent from the Y25 registry, 59 set-E files without ORC ids, 318 campaign-added exclusions, the one-shot observations). It becomes citable by release only after delivery and the January release (PI go). ORC-SV7H3CNRYS is already in the released registry.**
@@ -132,21 +132,21 @@ Is this the intended reading?
 ### Q34
 > **Status 6 Nov: RESOLVED (fit_protocol 10b). Both specific protocols state absolute per-parameter tolerances in acceptance_target and in every tdb_abs check (Cr–Ni 50 J/mol, 0.03 J/mol/K; Cu–Zr 0.05 kJ/mol, 0.03 J/mol/K); no relative tolerance remains.**
 
-**Tolerance for refitted parameters.** The independent rerun of Cr–Ni step 2 on spark1 reproduced the objective to 4e-7, but one soft parameter (fcc L1 a) moved by 17 J/mol (5.6 % relative). Per-parameter relative tolerances are therefore the wrong rule. The specific protocols now use absolute tolerances in each parameter's unit, set from the observed spread with margin (Cr–Ni 50 J/mol on a-terms and 0.03 J/mol/K on b-terms; Cu–Zr 0.05 kJ and 0.03 J/K), plus the diagram checks of the acceptance target (eutectic, CrNi2 top within 2 K). Please confirm.
+**Tolerance for refitted parameters.** The independent rerun of Cr–Ni step 2 on DGX Spark reproduced the objective to 4e-7, but one soft parameter (fcc L1 a) moved by 17 J/mol (5.6 % relative). Per-parameter relative tolerances are therefore the wrong rule. The specific protocols now use absolute tolerances in each parameter's unit, set from the observed spread with margin (Cr–Ni 50 J/mol on a-terms and 0.03 J/mol/K on b-terms; Cu–Zr 0.05 kJ and 0.03 J/K), plus the diagram checks of the acceptance target (eutectic, CrNi2 top within 2 K). Please confirm.
 
 ### Q35
 **Cr–Ni step-4 code not retained.** `fit.py` and `model.py` were edited in place at 06:55 (trajectory recording) after the step-4 fit, so the exact code of the pick is lost. The snapshot holds the edited versions, and the independent rerun tests that they reproduce the pick. The brief to the rerun agents now forbids in-place edits after a run.
 
 ### Q36
 > **Status, 6 Nov evening (polish_starts and the 10a rule, run on both machines): there is still NO eligible step-3b start. The threshold is not loosened.**
-> - **Before polish:** 0 of 8 starts are below 1e-3 on either machine (spark1 |g| 0.079–0.22; Studio 0.066–0.22). The best objective is s1 −3941.8008 on spark1 and s7 −3941.8009 on the Studio.
-> - **After polish:** L-BFGS-B was continued with the verified gradient (activity term by FD). It ended with 0 of 8 converged on spark1 and 0 of 8 on the Studio. Every start stalls at |g| 0.07–1.34 with an unchanged objective.
+> - **Before polish:** 0 of 8 starts are below 1e-3 on either machine (DGX Spark |g| 0.079–0.22; Studio 0.066–0.22). The best objective is s1 −3941.8008 on DGX Spark and s7 −3941.8009 on the Studio.
+> - **After polish:** L-BFGS-B was continued with the verified gradient (activity term by FD). It ended with 0 of 8 converged on DGX Spark and 0 of 8 on the Studio. Every start stalls at |g| 0.07–1.34 with an unchanged objective.
 > - **Cause:** the endpoints sit on a kink of the activity term (Q39), where no gradient norm can be small.
 > - **Consequence:** under 10a the step-3b pick is empty. The chains stopped before step 4, so the step-4 artifact is unchanged; under 10a it no longer has a valid lineage.
 > - **Decision for the PI:** DR-convergence-nonsmooth in the Cr–Ni protocol.
 > - **Records:** reproduce/crni-step3b-polish-{spark1,studio}/.
 
-**Intermediate picks are not reproducible when the mode is flat.** In the independent Cr–Ni rerun on spark1, the final artifact (step 4) reproduces: logpost within 3e-9, every parameter within 0.2 % of its tolerance, eutectic 1620 K and CrNi2 top 780 K identical. The intermediate step-3b pick does not.
+**Intermediate picks are not reproducible when the mode is flat.** In the independent Cr–Ni rerun on DGX Spark, the final artifact (step 4) reproduces: logpost within 3e-9, every parameter within 0.2 % of its tolerance, eutectic 1620 K and CrNi2 top 780 K identical. The intermediate step-3b pick does not.
 
 - **What happens.** The step-3b mode is flat in the bcc interaction terms and the CrNi2 a,b terms, and the starts converge only loosely (|g| 0.06–0.2). `evaluate.py` breaks near-ties between starts by grid quantities (topology, CrNi2 window). It therefore chose s1 (logpost −3941.819, CrNi2 top 1038 K) in the rerun, against s1 (−3941.801, 1074 K) originally. The rerun's best start, s6 at −3941.8008, matches the original pick's objective.
 - **Why the step-4 pick still holds.** Step 4 starts from either step-3b pick and returns the same optimum.
@@ -159,22 +159,22 @@ Is this the intended reading?
 
 ### Q37
 > **Status, 6 Nov evening (polish_starts, run 1's three H1 starts rerun on both machines):**
-> - **H1 polish:** only s0 converges, on both machines (|g| 9.1e-4 on spark1, 7.3e-4 on the Studio). Its lnL is −2011.67491 on spark1 and −2011.67477 on the Studio, a difference of 1.4e-4. Starts s1 (run 1's pick) and s2 stall (|g| 0.15–91).
+> - **H1 polish:** only s0 converges, on both machines (|g| 9.1e-4 on DGX Spark, 7.3e-4 on the Studio). Its lnL is −2011.67491 on DGX Spark and −2011.67477 on the Studio, a difference of 1.4e-4. Starts s1 (run 1's pick) and s2 stall (|g| 0.15–91).
 > - **The 10a H1 pick is s0 on both machines.** s0 fails topology check T3 (compounds at 300 K). Run 1 picked s1, which has the right topology but is unconverged. s0 is the pick only because it is the sole eligible start.
 > - **Across machines:** after polish the two s0 points agree in objective. 10 of their 19 parameters are still outside the 10b tolerances (worst VV0033: 0.50 kJ, 16.8× the tolerance). Before polish the worst was 783×. The objective is nearly flat along those directions, so |g| < 1e-3 does not pin the parameters to 10b tolerances.
 > - **H2:** started from the polished s0 on both machines.
->   - On spark1, before polish, the best H2 start is s0 at lnL −5336.46, 2.2 better than run 1's pick (H2 s7, −5338.67). The H2 polish is running at about 5 min per evaluation; after 37 evaluations the leading starts are at |g| ≈ 0.1.
+>   - On DGX Spark, before polish, the best H2 start is s0 at lnL −5336.46, 2.2 better than run 1's pick (H2 s7, −5338.67). The H2 polish is running at about 5 min per evaluation; after 37 evaluations the leading starts are at |g| ≈ 0.1.
 >   - On the Studio, the H2 fits are running.
 >   - The final 10a H2 pick and its cross-machine comparison are pending, so whether the final artifact changes is not yet established.
-> - **Also observed:** run 1's own H2 s7, started from the identical reference H1 TDB, ends 1.29 lnL apart across machines (Studio −5337.378, spark1 −5338.671). The reproduce of 6 Nov is in reproduce/cuzr-oneshot-h2-s7-studio/.
+> - **Also observed:** run 1's own H2 s7, started from the identical reference H1 TDB, ends 1.29 lnL apart across machines (Studio −5337.378, DGX Spark −5338.671). The reproduce of 6 Nov is in reproduce/cuzr-oneshot-h2-s7-studio/.
 > - **Records:** reproduce/cuzr-h1-polish-{spark1,studio}/, including cross_machine_h1_s0.json.
-> - **H2 on spark1, finished 7 Nov:** 0 of 8 starts eligible, so the 10a H2 pick is empty.
+> - **H2 on DGX Spark, finished 7 Nov:** 0 of 8 starts eligible, so the 10a H2 pick is empty.
 >   - s0, s4 and s6 reached the 400-evaluation cap at |g| 0.03–0.04, all at lnL ≈ −5336.43 to −5336.44. That is one mode, better than run 1's pick by 2.2.
 >   - The other five starts stalled (|g| 400–1800).
 >   - The final artifact is therefore not replaced under 10a. A higher cap might reach 1e-3 for the three capped starts; that is a compute decision.
 >   - Records: reproduce/cuzr-h2-polish-spark1/. The Studio H2 chain is still running.
 
-**Cu–Zr H1 does not reproduce across machines (same cause as Q36).** On the Studio (6 Nov) step 2 s1 reproduces within tolerance: not byte-identical, worst parameter at 2e-4 of its tolerance. H1 s1 starts from an identical lnL (−27487.7237, agreeing to 1e-12) but ends elsewhere: lnL −2011.94 against −2012.26 on spark1, with VV0009 at 22.9 against 13.4. The start is not converged on either machine (|g| 0.058 and 0.16, against the 10a threshold of 1e-3). On spark1, the machine of run 1, H1 and H2 are byte-identical.
+**Cu–Zr H1 does not reproduce across machines (same cause as Q36).** On the Studio (6 Nov) step 2 s1 reproduces within tolerance: not byte-identical, worst parameter at 2e-4 of its tolerance. H1 s1 starts from an identical lnL (−27487.7237, agreeing to 1e-12) but ends elsewhere: lnL −2011.94 against −2012.26 on DGX Spark, with VV0009 at 22.9 against 13.4. The start is not converged on either machine (|g| 0.058 and 0.16, against the 10a threshold of 1e-3). On DGX Spark, the machine of run 1, H1 and H2 are byte-identical.
 - Under 10a no H1 start of run 1 is eligible, so the H1 → H2 lineage of run 1 is not reproducible by rule.
 - The run-2 campaign (cuzr-oneshot-run2) states the 10a threshold before fitting.
 - The specific protocol marks h1_s1 and h2_s7 `expected: partial`.
@@ -198,8 +198,8 @@ Is this the intended reading?
 >   - excluding activity points that sit on a model phase boundary.
 
 **The analytic gradient of two ESPEI term classes is wrong at the fit endpoints. This is the cause behind Q36 and Q37.** I compared each term's analytic gradient (gradient ESPEI 9039ea2) with central finite differences, at the endpoints, in the optimiser coordinates:
-- **Cr–Ni step 3b, s1 endpoint (spark1).** ActivityResidual: |analytic − FD| = 1.35, against |FD| = 3.48. Every other term agrees to < 1e-4. The total true gradient norm is 1.32, against 0.079 analytic. Most of the difference is on the bcc and CrNi2 terms (VV0008–VV0013). The FD gradient is the same at steps 1e-3 and 1e-4.
-- **Cu–Zr H1, s1 endpoint (spark1).** ZPFResidual: |diff| = 0.31, against |FD| = 8.69. The hinge, fixed-configuration and other terms agree to 3e-10. The total is 0.15 by FD against 0.43 analytic, because the ZPF and hinge gradients nearly cancel. The result is the same at FD steps 1e-4 and 1e-5.
+- **Cr–Ni step 3b, s1 endpoint (DGX Spark).** ActivityResidual: |analytic − FD| = 1.35, against |FD| = 3.48. Every other term agrees to < 1e-4. The total true gradient norm is 1.32, against 0.079 analytic. Most of the difference is on the bcc and CrNi2 terms (VV0008–VV0013). The FD gradient is the same at steps 1e-3 and 1e-4.
+- **Cu–Zr H1, s1 endpoint (DGX Spark).** ZPFResidual: |diff| = 0.31, against |FD| = 8.69. The hinge, fixed-configuration and other terms agree to 3e-10. The total is 0.15 by FD against 0.43 analytic, because the ZPF and hinge gradients nearly cancel. The result is the same at FD steps 1e-4 and 1e-5.
 - **What this explains.** L-BFGS-B is driven by the wrong gradient. Its line search stalls at points that are not stationary for the objective (a continuation with the analytic gradient alone stalled after about 50 evaluations on every Cr–Ni 3b start), and where it stops depends on rounding. Hence the machine-dependent endpoints of Q36 and Q37.
 - **What the protocol does now.**
   - check_gradients is repeated at the endpoints of every fit step.
@@ -233,9 +233,23 @@ Is this the intended reading?
 ### Q40
 > **Status 7 Nov: RESOLVED, pending PI approval of crni-paper-fit-step4c-b@1.0.3.** Cause: a write/read race on the shared cache file `data/cache/step3b_thermo_crni2free_pick_noCRNI2.tdb` (`model2.no_crni2_tdb`, `Path.write_text`) read by 4 spawned workers; an empty read silently dropped the 12 `zpf_susp` records (`reproduce/crni-paper-fit-step4c-b-1.0.2-spark1/q40/README.md`). Answers: (1) s1 alone and repeated is deterministic and equals the multistart value; (2) a fresh process per start is not needed (no carry-over); (3) yes, a mismatch is now a failure of the check (`check10a_ms2.py`, > 1e-6, exit 3). Fix in new versions only (`addendum-1.0.3`: `model3.py` builds the database in memory and fails closed on any lost record; `fit3.py`, `laplace3.py`, `run_global_crni2.py`, `check10a_ms2.py`); objective bit-identical to `model2` at all 8 endpoints on both machines; race probe 0 bad reads. Proof and rerun: `reproduce/crni-paper-fit-step4c-b-1.0.3-spark1/README.md`.
 
-**The 10a re-evaluation at a fixed θ is not deterministic (crni-paper-fit-step4c-b@1.0.2 rerun on spark1, 7 Nov 2026).** The multistart endpoint of start s1 was bit-identical to the 1.0.1 rerun (logpost −5657.288636863667). `check10a_ms.py` (4 worker processes) re-evaluated it at −5657.288636863667 in 1.0.1, but at −5517.680257 with \|g\| 0.119 in 1.0.2: the same θ, the same machine, the same code, no failed equilibria, and the same 8 on-boundary points. s1 was therefore classed `not_stationary`, and the rule picked s2 of the same mode A, so the verdict (predictions) is still PASS. A plausible cause, not tested, is state carried by a worker from one start to the next (the start order differed: s1 took 453 s here and 1275 s in 1.0.1). Open questions:
+**The 10a re-evaluation at a fixed θ is not deterministic (crni-paper-fit-step4c-b@1.0.2 rerun on DGX Spark, 7 Nov 2026).** The multistart endpoint of start s1 was bit-identical to the 1.0.1 rerun (logpost −5657.288636863667). `check10a_ms.py` (4 worker processes) re-evaluated it at −5657.288636863667 in 1.0.1, but at −5517.680257 with \|g\| 0.119 in 1.0.2: the same θ, the same machine, the same code, no failed equilibria, and the same 8 on-boundary points. s1 was therefore classed `not_stationary`, and the rule picked s2 of the same mode A, so the verdict (predictions) is still PASS. A plausible cause, not tested, is state carried by a worker from one start to the next (the start order differed: s1 took 453 s here and 1275 s in 1.0.1). Open questions:
 - Re-evaluate s1 alone, and twice in one worker, to confirm or rule out the cause.
 - Should 10a evaluate each start in a fresh process?
 - Should the multistart's own objective be cross-checked against the 10a re-evaluation (a mismatch would be a failure, not an ineligible start)?
 
 See `reproduce/crni-paper-fit-step4c-b-1.0.2-spark1/README.md`.
+
+## 30 November 2026 fit-rule integration: conflicts retained for review
+
+The new review drafts carry the approved rules in the governing steps and prose sections. Historical files and commands remain unchanged; their settings do not silently become new defaults. The following differences need explicit coordinator disposition before execution.
+
+- **Uncertainty and priors.** The earlier CALPHAD parameters include fixed sigma_mlip, ESPEI scales, a 0.1 kJ one-shot floor and approximate energy plausibility ranges. The MQM history includes finite compound anchors and provisional covariance. The new rules require schema-derived uncertainty and source/stratum DFT calibration. Which historical parameter and command bindings implement the new rules, and which must remain reproduction-only? No unapproved replacement value is supplied.
+- **Measurement propagation and hinges.** Earlier text uses derivatives from the previous accepted step, tier floors on ZPF and a converted-error hinge floor. The new objective re-evaluates measured-coordinate derivatives at current parameters and separates tier hinges from covariance. Confirm the executable treatment of the older hinge floor without absorbing it into measurement variance.
+- **Exclusion applicability.** Earlier blanket every-state wording and option-C sigma/confidence settings coexist with the new record-specific applicability and historical diagram-assumed tier. The latter is stated explicitly in the new step. Confirm the corresponding inherited parameter and gate disposition; property records without an absence claim must not acquire an exclusion from the old command.
+- **Joint-series offset.** The shared Gaussian offset is analytically marginalized, whereas the multiple-citation decision says the joint series receives its own fitted offset. Does fitted mean an inferred posterior offset under the marginalized model, or a newly explicit nuisance parameter? Do not silently add an offset parameter; carry the joint membership and schema-total covariance split while this wording remains open.
+- **Global budgets.** Earlier global_search text and commands contain a single-seed historical recipe and evaluation-budget examples; section 12.D allows authorized extension. The new rule requires both global methods, analytic local gradients, multiple-seed comparison and a fixed predeclared time or hop/iteration budget that is never extended after results. Historical commands are not certified to enforce that rule.
+- **Persistence and plateaus.** Older generic equilibrium-readiness wording does not establish a continuous stability domain from persistence or an uncertainty for plateau bounds. Preserve only the approved observed-state within-tier statements and extracted plateau states; the remaining claims stay open.
+- **No fabricated completion.** The new Bi–Na binding text has no new artifact or replay. A fresh assessment must be resolved before modify_protocol can create the specific draft; earlier run cards cannot be relabelled as executions of the new objective.
+
+Decision provenance for this review: <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision>, <decision> and <decision>.

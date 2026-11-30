@@ -1,0 +1,1332 @@
+"type": "specific_protocol"
+"schema_version": "orchid-assessment-schema@1.0.0-draft.2"
+"id": "bina-mqm-fit"
+"version": "0.1.0-draft"
+"title": "Bi-Na refinement of the Cao 2014 MQM liquid"
+"status": "draft"
+"status_note": "Historical experimental result documented for review. The separate fresh MCP registration bina-mqm-fit@0.3.0 holds 15 run cards and agent interpretations; reproduction planning remains blocked. No new fit was run."
+"purpose": "Instantiate the MQM refinement method for the retained Bi-Na run, preserving its observations, scoped solver evidence, selected liquid-only result and less plausible compound alternatives."
+"licence": "CC-BY-4.0"
+"created": "2026-11-29"
+"maintainers":
+  -
+    "name": "Raymundo Arróyave"
+    "role": "PI"
+"system": "BI-NA"
+"instantiates":
+  -
+    "protocol": "orchid-mqm-liquid-fit@0.1.0-draft"
+    "file":
+      "path": "protocols/general/orchid-mqm-liquid-fit@0.1.0-draft.yaml"
+      "sha256": "529c033b5bb46becfbc4b9580e3975c32fc1b42ba0f1abc94edfced2805f841d"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+"rationale_document":
+  "path": "docs/mqm-liquid-fit.md"
+  "sha256": "caaec26ae499f685b8f36deee0ddefb509adccb57de4f8fd51d81a31f693db9b"
+  "storage_class": "public"
+  "role": ""
+  "note": "Repository file."
+"artifact":
+  "kind": "ChemSage DAT"
+  "file":
+    "path": "../external-inputs/sha256/d856d44eb011d9db57ff87aa161d49c86d625e801557cf5b649055bba64ca544/refined-Bi-Na.dat"
+    "sha256": "d856d44eb011d9db57ff87aa161d49c86d625e801557cf5b649055bba64ca544"
+    "storage_class": "restricted"
+    "role": "Selected full native DAT"
+    "note": "outside this public copy (pinned by sha256 only)"
+  "produced_by": "bina-mqm-fit@0.1.0-draft"
+"inputs":
+  -
+    "id": "base_protocol"
+    "name": "Referenced base method"
+    "kind": "artifact"
+    "files":
+      -
+        "path": "protocols/general/orchid-calphad-fit@2.1.2.yaml"
+        "sha256": "7e782887b184ecbfa6d7d67961dca9e0f4d1abeb5ec7b6dc751f7e9a11144179"
+        "storage_class": "public"
+        "role": "Referenced base protocol; unchanged"
+        "note": "Repository file."
+  -
+    "id": "source_model"
+    "name": "Cao 2014 native source"
+    "kind": "model_input"
+    "files":
+      -
+        "path": "../external-inputs/sha256/1a3765b217a3764c230ee28351514fd4b4fdddc3ef5cc664ad34695153abec77/published.dat"
+        "sha256": "1a3765b217a3764c230ee28351514fd4b4fdddc3ef5cc664ad34695153abec77"
+        "storage_class": "restricted"
+        "role": "Original Cao 2014 source DAT; licence not established for redistribution"
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "orchid_evidence"
+    "name": "150 preserved observations and readiness overlay"
+    "kind": "orchid_evidence"
+    "files":
+      -
+        "path": "../external-inputs/sha256/225a8225e7e51fa33dee7d3099995fc541c3ccbe6ff207a708eb4d4396ef16f3/observations-original.json"
+        "sha256": "225a8225e7e51fa33dee7d3099995fc541c3ccbe6ff207a708eb4d4396ef16f3"
+        "storage_class": "restricted"
+        "role": "data file read by the objective"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/717abb23ef59e328fe8d7e281b2df137e98c9b7fd1f8aa442cc85f1b40e06ec6/readiness-overlay.json"
+        "sha256": "717abb23ef59e328fe8d7e281b2df137e98c9b7fd1f8aa442cc85f1b40e06ec6"
+        "storage_class": "restricted"
+        "role": "data file read by the objective"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/7f0b1b11a05b47daa6f417f6d157ce4bffe0a4c29578a763107ea93cc5a2a6d2/frozen-scales.json"
+        "sha256": "7f0b1b11a05b47daa6f417f6d157ce4bffe0a4c29578a763107ea93cc5a2a6d2"
+        "storage_class": "restricted"
+        "role": "data file read by the objective"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/032087f3d174d1ec21cf8782b6f42d93a8d1dd3a85d566ee37be38e1db3f1f79/manifest.json"
+        "sha256": "032087f3d174d1ec21cf8782b6f42d93a8d1dd3a85d566ee37be38e1db3f1f79"
+        "storage_class": "restricted"
+        "role": "Retained campaign manifest"
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "unaries"
+    "name": "Native Bi and Na unary expressions in the source DAT"
+    "kind": "unary_tdb"
+    "files":
+      -
+        "path": "../external-inputs/sha256/1a3765b217a3764c230ee28351514fd4b4fdddc3ef5cc664ad34695153abec77/published.dat"
+        "sha256": "1a3765b217a3764c230ee28351514fd4b4fdddc3ef5cc664ad34695153abec77"
+        "storage_class": "restricted"
+        "role": "Original Cao 2014 source DAT; licence not established for redistribution"
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "implementation"
+    "name": "Historical code, patches, plans and retained results"
+    "kind": "artifact"
+    "files":
+      -
+        "path": "../external-inputs/sha256/0a72352fb03a381633c59b96213313227a6d3bc159e134bcf3d2c049d5cc3e60/espei-9039ea2-model-dispatch.patch"
+        "sha256": "0a72352fb03a381633c59b96213313227a6d3bc159e134bcf3d2c049d5cc3e60"
+        "storage_class": "local"
+        "role": "Local patch; upstream status not established offline"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5b84f6d941f54e5859202623715e2e5521b0d771a9ff87d44ab4413b1a682200/phaseforgeplus-main-mqm-objective.patch"
+        "sha256": "5b84f6d941f54e5859202623715e2e5521b0d771a9ff87d44ab4413b1a682200"
+        "storage_class": "local"
+        "role": "Local patch; upstream status not established offline"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5df631b3a789e320b63d0d6cc47966cac974239ea096e05b84ae200a5fbd7735/schema3-pinned-engine-admission.patch"
+        "sha256": "5df631b3a789e320b63d0d6cc47966cac974239ea096e05b84ae200a5fbd7735"
+        "storage_class": "local"
+        "role": "Local patch; upstream status not established offline"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/16c347de916ce3d34bc987afc5b6cbbab36d22081a6c0153c38183a77a0654d3/compound-anchor-high-plan.json"
+        "sha256": "16c347de916ce3d34bc987afc5b6cbbab36d22081a6c0153c38183a77a0654d3"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/02efd8ae7e3c6924e5405670dcc3c272c22a778088e4a6e145cafa0c04c94aa5/compound-anchor-low-plan.json"
+        "sha256": "02efd8ae7e3c6924e5405670dcc3c272c22a778088e4a6e145cafa0c04c94aa5"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/f0634ebd835ffa991d33f9934c20532dfc7dddf8453587da28354f60f203019f/compound-anneal-plan.json"
+        "sha256": "f0634ebd835ffa991d33f9934c20532dfc7dddf8453587da28354f60f203019f"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/f0634ebd835ffa991d33f9934c20532dfc7dddf8453587da28354f60f203019f/compound-basin-plan.json"
+        "sha256": "f0634ebd835ffa991d33f9934c20532dfc7dddf8453587da28354f60f203019f"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5a1f7c0035ec18fc1f496553b85106a14e2b506e11c2036492c23fb6a8c7df46/compound-corr-high-plan.json"
+        "sha256": "5a1f7c0035ec18fc1f496553b85106a14e2b506e11c2036492c23fb6a8c7df46"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/db7670e21c8c6fc4feb38786e15a1ff41605a622af09ef200ff48ff12fee9afd/compound-corr-low-plan.json"
+        "sha256": "db7670e21c8c6fc4feb38786e15a1ff41605a622af09ef200ff48ff12fee9afd"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/c28945dbfc30688ea1b398b4301d567f1517d085e7a3e83f43e882ee79a34f46/compound-fit-plan.json"
+        "sha256": "c28945dbfc30688ea1b398b4301d567f1517d085e7a3e83f43e882ee79a34f46"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/e754c01d194c36b51e78ece455b0d52a66549d8237e9bdbdc8f0aba21a9e78eb/compound-polish-plan.json"
+        "sha256": "e754c01d194c36b51e78ece455b0d52a66549d8237e9bdbdc8f0aba21a9e78eb"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/d8a6263ae6f7080828f97c0144f8fd0af0e16a9c63a876bca2c1139983849ab7/fit-anneal-plan.json"
+        "sha256": "d8a6263ae6f7080828f97c0144f8fd0af0e16a9c63a876bca2c1139983849ab7"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/11d19905e0021662989f3994fa6dc142d64b5ce7131885d3bd60f026cae56778/fit-anneal-seed7331-plan.json"
+        "sha256": "11d19905e0021662989f3994fa6dc142d64b5ce7131885d3bd60f026cae56778"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/4c1d55e71d4e1e2ab5603e572d440c3e9cb5b705a0169fac6a5048e534c56e56/fit-basin-plan.json"
+        "sha256": "4c1d55e71d4e1e2ab5603e572d440c3e9cb5b705a0169fac6a5048e534c56e56"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/11d19905e0021662989f3994fa6dc142d64b5ce7131885d3bd60f026cae56778/fit-basin-seed7331-plan.json"
+        "sha256": "11d19905e0021662989f3994fa6dc142d64b5ce7131885d3bd60f026cae56778"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/1ddca78def517a102db79a88270355c3c4e7c2afe31358c62dd85c4e82b93556/fit-local0-plan.json"
+        "sha256": "1ddca78def517a102db79a88270355c3c4e7c2afe31358c62dd85c4e82b93556"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/1ddca78def517a102db79a88270355c3c4e7c2afe31358c62dd85c4e82b93556/fit-local1-plan.json"
+        "sha256": "1ddca78def517a102db79a88270355c3c4e7c2afe31358c62dd85c4e82b93556"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/4c1d55e71d4e1e2ab5603e572d440c3e9cb5b705a0169fac6a5048e534c56e56/fit-local2-plan.json"
+        "sha256": "4c1d55e71d4e1e2ab5603e572d440c3e9cb5b705a0169fac6a5048e534c56e56"
+        "storage_class": "local"
+        "role": "Predeclared historical plan"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/65e93962b6ffe104fdc3b83a20cb568726983c4e4124196c2ee1d2056ba99fbc/fit-basin-liquid-schema3.json"
+        "sha256": "65e93962b6ffe104fdc3b83a20cb568726983c4e4124196c2ee1d2056ba99fbc"
+        "storage_class": "restricted"
+        "role": "Recorded result"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/f1ac55ba8b506102e718ff084804439f1c264f999408dfdb27f6593eba07260b/fit-basin-BINA_L10-schema3.json"
+        "sha256": "f1ac55ba8b506102e718ff084804439f1c264f999408dfdb27f6593eba07260b"
+        "storage_class": "restricted"
+        "role": "Recorded result"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/610b69d70186984b427fd630eb381b216b8fc4faa4ba77cb15cb7cf98a9b499f/fit-basin-BINA3_D018-schema3.json"
+        "sha256": "610b69d70186984b427fd630eb381b216b8fc4faa4ba77cb15cb7cf98a9b499f"
+        "storage_class": "restricted"
+        "role": "Recorded result"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/ff9fd340fa32ad1e5be5d0cc59f96ecb80de3f949c253854d48908e5f8871fe9/rank-published.json"
+        "sha256": "ff9fd340fa32ad1e5be5d0cc59f96ecb80de3f949c253854d48908e5f8871fe9"
+        "storage_class": "restricted"
+        "role": "Recorded result"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/8f8d881027693bde6e58ffda425fbb650837f4a8f58c489a0a486c20c11ff9f5/all-fit-ranking-inventory.json"
+        "sha256": "8f8d881027693bde6e58ffda425fbb650837f4a8f58c489a0a486c20c11ff9f5"
+        "storage_class": "restricted"
+        "role": "Recorded result"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5cb2cf4628ae10c960556dcba9175d5fa6ab809b7d1649e07d791000e47641e9/shared-liquidus-comparison.json"
+        "sha256": "5cb2cf4628ae10c960556dcba9175d5fa6ab809b7d1649e07d791000e47641e9"
+        "storage_class": "restricted"
+        "role": "Recorded result"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/bef7e12e212c81970d03ea364c1ee4d1c459db95e55d275c835c341ee0c3d14d/whole-map-comparison.json"
+        "sha256": "bef7e12e212c81970d03ea364c1ee4d1c459db95e55d275c835c341ee0c3d14d"
+        "storage_class": "restricted"
+        "role": "Recorded result"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/eb486a918ef6d2cb7d33da6f2d6c43c31d23984846c5429150b63cc9e6aade4c/baseline-model-checks.json"
+        "sha256": "eb486a918ef6d2cb7d33da6f2d6c43c31d23984846c5429150b63cc9e6aade4c"
+        "storage_class": "restricted"
+        "role": "Verification and retained limitation"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/d3d74ec38a503541d7bc647a1d3dec79169f45c1600eb4f2757c7eac3236c04b/selected-reloaded-diagram.json"
+        "sha256": "d3d74ec38a503541d7bc647a1d3dec79169f45c1600eb4f2757c7eac3236c04b"
+        "storage_class": "restricted"
+        "role": "Verification and retained limitation"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/59cac34b7fc6a699f13b7bf4f8d67b106d17afb37577f17e3e65ed74c3792ef3/fit-basin-reload.json"
+        "sha256": "59cac34b7fc6a699f13b7bf4f8d67b106d17afb37577f17e3e65ed74c3792ef3"
+        "storage_class": "restricted"
+        "role": "Verification and retained limitation"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/2b48d12606fe30c2fd228e2d7e5a7aaa5801940205268f4e3c5ca5f556effa13/phase-domain-audit.json"
+        "sha256": "2b48d12606fe30c2fd228e2d7e5a7aaa5801940205268f4e3c5ca5f556effa13"
+        "storage_class": "restricted"
+        "role": "Verification and retained limitation"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/f07c0fa8f12a228fea9664e5cd8689c0ad107dc2bc5d58891efbd66d35161ee4/exclusion-onset-correction.json"
+        "sha256": "f07c0fa8f12a228fea9664e5cd8689c0ad107dc2bc5d58891efbd66d35161ee4"
+        "storage_class": "restricted"
+        "role": "Verification and retained limitation"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/13c4319feaa8f7ca6599393948b382cbb221055928f1423709311518f0e179bc/low-temperature-mixture-witness.json"
+        "sha256": "13c4319feaa8f7ca6599393948b382cbb221055928f1423709311518f0e179bc"
+        "storage_class": "restricted"
+        "role": "Verification and retained limitation"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/333b5479d8837fabcf62d3f6f76d0abec026a2a0e23370d0960ff23bfd56e3a1/final-environment.json"
+        "sha256": "333b5479d8837fabcf62d3f6f76d0abec026a2a0e23370d0960ff23bfd56e3a1"
+        "storage_class": "restricted"
+        "role": "Verification and retained limitation"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/032087f3d174d1ec21cf8782b6f42d93a8d1dd3a85d566ee37be38e1db3f1f79/manifest.json"
+        "sha256": "032087f3d174d1ec21cf8782b6f42d93a8d1dd3a85d566ee37be38e1db3f1f79"
+        "storage_class": "restricted"
+        "role": "Verification and retained limitation"
+        "note": "outside this public copy (pinned by sha256 only)"
+"code":
+  -
+    "id": "espei_grad"
+    "kind": "git"
+    "repository": "https://github.com/cjkunselman18/ESPEI"
+    "commit": "9039ea215c8946ff6761528071db9e519f37dfb1"
+    "note": "Task-local source copy plus phase_models patch; final environment records actual import."
+  -
+    "id": "bina_implementation"
+    "kind": "file_set"
+    "files":
+      -
+        "path": "../external-inputs/sha256/d74251085205746f1fece9dfc119831ca8e614fef7650136d5e946c5c370602b/baseline.py"
+        "sha256": "d74251085205746f1fece9dfc119831ca8e614fef7650136d5e946c5c370602b"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/857cb0d11d85b97c3211baeb59befcd18e22d7ed950b9d5e29a55328b0c10187/check_objective.py"
+        "sha256": "857cb0d11d85b97c3211baeb59befcd18e22d7ed950b9d5e29a55328b0c10187"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/02e38433d7429a33bf28d895ff04251f59fe3c04499d77ad10c5f1347f3eaefb/compare_figures.py"
+        "sha256": "02e38433d7429a33bf28d895ff04251f59fe3c04499d77ad10c5f1347f3eaefb"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/86613c98d169c0a99c18d8fd97732067c4d9efc1f04919050eff90e46021c8e3/compound_fit.py"
+        "sha256": "86613c98d169c0a99c18d8fd97732067c4d9efc1f04919050eff90e46021c8e3"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/53e9f82fd37a7e3fb1e83d90bd76c316d43555b04fbdf8f95bd4548a7d477a91/compound_more.py"
+        "sha256": "53e9f82fd37a7e3fb1e83d90bd76c316d43555b04fbdf8f95bd4548a7d477a91"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/4bf388dac78de32c6160604fb864e45c54c1438c26ede41ebce1e47f8e601ee9/debug_engine.py"
+        "sha256": "4bf388dac78de32c6160604fb864e45c54c1438c26ede41ebce1e47f8e601ee9"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/6e8fb67a9a55d5644e8888a8e97df04dc60f1a8e7e9cc14aa8f1d737eb4ef493/debug_gradient.py"
+        "sha256": "6e8fb67a9a55d5644e8888a8e97df04dc60f1a8e7e9cc14aa8f1d737eb4ef493"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5427d11c10b188dcf58c66b804a2b8e9839846efca0b5c576e0c0b40e5ae903a/engine.py"
+        "sha256": "5427d11c10b188dcf58c66b804a2b8e9839846efca0b5c576e0c0b40e5ae903a"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/505cdda71edff64e7f3fe16ca1de7d428e94b79f6500776bdb88993f2f514a61/__init__.py"
+        "sha256": "505cdda71edff64e7f3fe16ca1de7d428e94b79f6500776bdb88993f2f514a61"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/e6362770413a3954fcb993ece21f719d9b2ce53ba910a5ecdea04253bd87e79b/__init__.py"
+        "sha256": "e6362770413a3954fcb993ece21f719d9b2ce53ba910a5ecdea04253bd87e79b"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/2e93dc780657849558594eeddb3102d3e00c7e85897139cdac49579f779f5083/_parameter_sensitivities.py"
+        "sha256": "2e93dc780657849558594eeddb3102d3e00c7e85897139cdac49579f779f5083"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/e08a8e0300be00fd4a7f8e883af3d76c76a41de81729cb5da182a153dba7ec02/analysis.py"
+        "sha256": "e08a8e0300be00fd4a7f8e883af3d76c76a41de81729cb5da182a153dba7ec02"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/a0506cae90f83ab38c8ed1de538b114abe4e15eb443f736a42a968ddcb72c977/citing.py"
+        "sha256": "a0506cae90f83ab38c8ed1de538b114abe4e15eb443f736a42a968ddcb72c977"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/8652bad8aba80467fe6778c398ac8978264f753128f01ba471a3f4996db7b120/core_utils.py"
+        "sha256": "8652bad8aba80467fe6778c398ac8978264f753128f01ba471a3f4996db7b120"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/66a63bde0b84efca8ce07ae2c1e5b05537772a2dc3a1cde680c7ff18d88ef16e/database_utils.py"
+        "sha256": "66a63bde0b84efca8ce07ae2c1e5b05537772a2dc3a1cde680c7ff18d88ef16e"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/fec4665da3f58465a34eeefeb7a52589e2cbd56ef806cf83d3c5e1282dc7c49d/datasets.py"
+        "sha256": "fec4665da3f58465a34eeefeb7a52589e2cbd56ef806cf83d3c5e1282dc7c49d"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/f999ba7081404d6082d38762eb08b76d9b9d71d977576a9fb4ed8c080cae787c/__init__.py"
+        "sha256": "f999ba7081404d6082d38762eb08b76d9b9d71d977576a9fb4ed8c080cae787c"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/514ef396ea00ec7da527843b9009b829fe50ca0c43956b4f4c150d29a891f91f/activity_error.py"
+        "sha256": "514ef396ea00ec7da527843b9009b829fe50ca0c43956b4f4c150d29a891f91f"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/b5ded45f8e2a0e68eb2c8f0a7140886a1e6c3e4680f404f414840e96c6ca0846/context.py"
+        "sha256": "b5ded45f8e2a0e68eb2c8f0a7140886a1e6c3e4680f404f414840e96c6ca0846"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/a985a94ea873704dd1782f6bb3cfc07ddb4663742ce9695237f0437f265fbdcb/equilibrium_thermochemical_error.py"
+        "sha256": "a985a94ea873704dd1782f6bb3cfc07ddb4663742ce9695237f0437f265fbdcb"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/9ac38a82a0e57e6be15861e16233eeec0891b9eb51c2d235f3bb92ebb1c6ce83/non_equilibrium_thermochemical_error.py"
+        "sha256": "9ac38a82a0e57e6be15861e16233eeec0891b9eb51c2d235f3bb92ebb1c6ce83"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/eca584dbfacc3f5eebd7a04e3f4ed1fbe3d6a41073215a08f6056dddcfa1cd76/residual_base.py"
+        "sha256": "eca584dbfacc3f5eebd7a04e3f4ed1fbe3d6a41073215a08f6056dddcfa1cd76"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/b7568305afdf940e4151f0f27a8d33c4c96ae4b2fc530cfe05430c7c1486ba26/zpf_error.py"
+        "sha256": "b7568305afdf940e4151f0f27a8d33c4c96ae4b2fc530cfe05430c7c1486ba26"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/cecb48cf26c39a979906b723c98d6e24bf75f7e43e442138cb72d6c375a15bc7/espei_script.py"
+        "sha256": "cecb48cf26c39a979906b723c98d6e24bf75f7e43e442138cb72d6c375a15bc7"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/26890dc61e7de7a7abecbe54b35c9f02bdca8f11c1a5dbb0868b1fee112c3aeb/logger.py"
+        "sha256": "26890dc61e7de7a7abecbe54b35c9f02bdca8f11c1a5dbb0868b1fee112c3aeb"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/c602a07eb0347d2cdff044a752c62d101cc29a00e46e6a84800a005261d531b3/__init__.py"
+        "sha256": "c602a07eb0347d2cdff044a752c62d101cc29a00e46e6a84800a005261d531b3"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/dd33bde9a55900e5376969c3d3d65feed08d095f54095393899bce831221e7f7/opt_base.py"
+        "sha256": "dd33bde9a55900e5376969c3d3d65feed08d095f54095393899bce831221e7f7"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/c79e9a663194fc1b2383e3baea5fbf6194b4a2c4a8fabec14529d656dfc8553b/opt_mcmc.py"
+        "sha256": "c79e9a663194fc1b2383e3baea5fbf6194b4a2c4a8fabec14529d656dfc8553b"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/388fd0024c5d61bfa0dc44e8929ec30977b75337f1dbaa9f03b1d05b8bc32514/opt_scipy.py"
+        "sha256": "388fd0024c5d61bfa0dc44e8929ec30977b75337f1dbaa9f03b1d05b8bc32514"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/80ac4a2b9470ebb95c290b216c87e9dc9811ec65e7bd44d11bd9c2fbc0a60b39/utils.py"
+        "sha256": "80ac4a2b9470ebb95c290b216c87e9dc9811ec65e7bd44d11bd9c2fbc0a60b39"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/__init__.py"
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/f267a66c1067a718c9d9d9c261f8dcbafadb5603d6519d488f020010597b8eb6/fitting_descriptions.py"
+        "sha256": "f267a66c1067a718c9d9d9c261f8dcbafadb5603d6519d488f020010597b8eb6"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/ff3c606e84fafaa5a98ac0ca28aaa1061ce9ceaaf13cddc41daf98f7cdaa15ad/fitting_steps.py"
+        "sha256": "ff3c606e84fafaa5a98ac0ca28aaa1061ce9ceaaf13cddc41daf98f7cdaa15ad"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/18482993f3773a475b17e5ba75ca78516c0989fc34bb928fee77fe24d1e25078/model_building.py"
+        "sha256": "18482993f3773a475b17e5ba75ca78516c0989fc34bb928fee77fe24d1e25078"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/dee51a7f083b63dc5c9c9ba233b976c0c485955a9ad06a0f9fb03651e41011d0/redlich_kister.py"
+        "sha256": "dee51a7f083b63dc5c9c9ba233b976c0c485955a9ad06a0f9fb03651e41011d0"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/9363b2f5848a9e9e9f6d4f3b0c34687b458407c3fcb54b98372211011d0fee2a/selection.py"
+        "sha256": "9363b2f5848a9e9e9f6d4f3b0c34687b458407c3fcb54b98372211011d0fee2a"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/a18986088c40074e9b7f139141dc121a1b49b922e814838dd498a968aa61c324/paramselect.py"
+        "sha256": "a18986088c40074e9b7f139141dc121a1b49b922e814838dd498a968aa61c324"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/174605a63ec12290faa05d859fc99b2ddd06519662b12eb90928e480cb533c31/phase_models.py"
+        "sha256": "174605a63ec12290faa05d859fc99b2ddd06519662b12eb90928e480cb533c31"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/c497b4d795971b96391bd23a65445157a06b9441edfaa0b7483e36302fb8387d/plot.py"
+        "sha256": "c497b4d795971b96391bd23a65445157a06b9441edfaa0b7483e36302fb8387d"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/af1118e8f4bb77f09f2a39982a9de88f1520df28539b841af069e809186393f9/priors.py"
+        "sha256": "af1118e8f4bb77f09f2a39982a9de88f1520df28539b841af069e809186393f9"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/020d6b07f9e66ca06aad85c6cceed066d8724525389ff6b56a8e13fb4586abbb/refdata.py"
+        "sha256": "020d6b07f9e66ca06aad85c6cceed066d8724525389ff6b56a8e13fb4586abbb"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/de8eea7e5509c5b2dae7ade3c6d0c144955b9b64d7f123bb42a12456e1b91826/rstate.py"
+        "sha256": "de8eea7e5509c5b2dae7ade3c6d0c144955b9b64d7f123bb42a12456e1b91826"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/8becf5c2b3ec48d16280e4f7947f1acabd96e014dff5be08d8c49379681a6e5f/shadow_functions.py"
+        "sha256": "8becf5c2b3ec48d16280e4f7947f1acabd96e014dff5be08d8c49379681a6e5f"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/9f9177d9290f1fb62e1afc6d0b6e5981282744b0e8c1d608b982898c9ccadb34/sublattice_tools.py"
+        "sha256": "9f9177d9290f1fb62e1afc6d0b6e5981282744b0e8c1d608b982898c9ccadb34"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/43ebd7816f0c7cc2e7466ff697c49fe064001640db679c8eeb194465935bd266/typing.py"
+        "sha256": "43ebd7816f0c7cc2e7466ff697c49fe064001640db679c8eeb194465935bd266"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/49233225f65144043fc8e2cc635dce877d6cf6e74e358d45159ac701d64252b3/utils.py"
+        "sha256": "49233225f65144043fc8e2cc635dce877d6cf6e74e358d45159ac701d64252b3"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/cbcca1723962dd4c86db477c002d1892b6e6b31c847d226f20b17d3cf3c9570a/validation.py"
+        "sha256": "cbcca1723962dd4c86db477c002d1892b6e6b31c847d226f20b17d3cf3c9570a"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/62ba5b23104e13f1236832dff698fcc65c05a4c7b928f9007a4a85a37009016d/evaluate.py"
+        "sha256": "62ba5b23104e13f1236832dff698fcc65c05a4c7b928f9007a4a85a37009016d"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/d4cc19e8b06be2fb5acdc1bc0ddb453a7c13be66905954e659f8c05c69fe2172/export_model.py"
+        "sha256": "d4cc19e8b06be2fb5acdc1bc0ddb453a7c13be66905954e659f8c05c69fe2172"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/2a8e413debce49b131ca9f419e71fc14889eb761c249a3c1095ef7b4786402b3/final_checks.py"
+        "sha256": "2a8e413debce49b131ca9f419e71fc14889eb761c249a3c1095ef7b4786402b3"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/f9233b2a22f7303a45f089ae98213b5ec4d62bdd9eedeb01f9f781e6a318fa69/finalize_evidence.py"
+        "sha256": "f9233b2a22f7303a45f089ae98213b5ec4d62bdd9eedeb01f9f781e6a318fa69"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/742504580e4e475580d894984b7b4bef2b8cfa05abb028dd8bf2bb699a66cf4b/fit.py"
+        "sha256": "742504580e4e475580d894984b7b4bef2b8cfa05abb028dd8bf2bb699a66cf4b"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/b5723bc4f5c8ecb5a01282e5c2464077d3eb617662d02d08343278923f5838b4/inspect_model.py"
+        "sha256": "b5723bc4f5c8ecb5a01282e5c2464077d3eb617662d02d08343278923f5838b4"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5be73fa5bac6f358f7953607e09b030d14f49f53ec92c3fc7429dadf59ffd2a5/map_probe.py"
+        "sha256": "5be73fa5bac6f358f7953607e09b030d14f49f53ec92c3fc7429dadf59ffd2a5"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/d02810f6027804802ea6201c33bd517e88a2e9266bd0b056a4e50edbcccafec4/maps.py"
+        "sha256": "d02810f6027804802ea6201c33bd517e88a2e9266bd0b056a4e50edbcccafec4"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/1a47228e4fb9117300f5985f8fddd5fc1daa5d51c36346642ccab5508c081c50/mqm_dat.py"
+        "sha256": "1a47228e4fb9117300f5985f8fddd5fc1daa5d51c36346642ccab5508c081c50"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5a4611252b9321d162932bb1312575b83936924e426ddfa76b3057fa6e1f5de5/objective.py"
+        "sha256": "5a4611252b9321d162932bb1312575b83936924e426ddfa76b3057fa6e1f5de5"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/a66a16a05fcd2f53f46f4af4b1e30b0fe336166bf4b54cfe712aa4e4a50a0f82/package_metrics.py"
+        "sha256": "a66a16a05fcd2f53f46f4af4b1e30b0fe336166bf4b54cfe712aa4e4a50a0f82"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/83fa23461cdc1d84ed033804ead122eef7285c19d31e27c305d90ea4d1a60542/parameter_routes.py"
+        "sha256": "83fa23461cdc1d84ed033804ead122eef7285c19d31e27c305d90ea4d1a60542"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/b9551f30f947b55fe1deddbee6b383b9393c4cd0534880ddd53db33661bd3ec2/__init__.py"
+        "sha256": "b9551f30f947b55fe1deddbee6b383b9393c4cd0534880ddd53db33661bd3ec2"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5d1d5cb8ef283a48fdf54fc7e69910c21eeafecec85fad2fb3edd51b800aa437/__init__.py"
+        "sha256": "5d1d5cb8ef283a48fdf54fc7e69910c21eeafecec85fad2fb3edd51b800aa437"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/d048778572a552dde11910e7ec6ca1e5275d97a7a5f67badd6fe2b45fa8c285c/loaders.py"
+        "sha256": "d048778572a552dde11910e7ec6ca1e5275d97a7a5f67badd6fe2b45fa8c285c"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/50ddb1038f8c629b07d3e5fc7c2e0fc669a63096b4508971de8ec80d3e056cb8/main.py"
+        "sha256": "50ddb1038f8c629b07d3e5fc7c2e0fc669a63096b4508971de8ec80d3e056cb8"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/391655c11170bfbf6e61d05cb5102adb3243fa89d44e4e6d805fef13b4061d7a/__init__.py"
+        "sha256": "391655c11170bfbf6e61d05cb5102adb3243fa89d44e4e6d805fef13b4061d7a"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/77633bfdf662de910d003a3164f70631a290380f7ff1e99c34fd57de608d3968/integration.py"
+        "sha256": "77633bfdf662de910d003a3164f70631a290380f7ff1e99c34fd57de608d3968"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/c2c9ab3f98fc345530ce0c8c8a9d285f3cb1c676993a260dc1a93988d804b923/laplace.py"
+        "sha256": "c2c9ab3f98fc345530ce0c8c8a9d285f3cb1c676993a260dc1a93988d804b923"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/252d690e9d82d72fddc9ca4ca5fbef7fc4e73dfccefda9419d0476211f5112d7/map.py"
+        "sha256": "252d690e9d82d72fddc9ca4ca5fbef7fc4e73dfccefda9419d0476211f5112d7"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5e0173698a42f33d335fafc5be99ef6c77c1fa32b9d41a7daecb7b73db77a2cd/orchid.py"
+        "sha256": "5e0173698a42f33d335fafc5be99ef6c77c1fa32b9d41a7daecb7b73db77a2cd"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/8b754f8e76d0f6a1ff5f5e0038d09597a7a9cbce69dd95b3230a6d8d783c99ee/posterior.py"
+        "sha256": "8b754f8e76d0f6a1ff5f5e0038d09597a7a9cbce69dd95b3230a6d8d783c99ee"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5c2843253f4d433c00d9934c64409295640aa68c3881507559b0cfedf005e229/__init__.py"
+        "sha256": "5c2843253f4d433c00d9934c64409295640aa68c3881507559b0cfedf005e229"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/8c4ea5e796f17cfb54dee700d522d97e18e8ead8e0a381441cd6d64c81c6d989/equilibrium_objective.py"
+        "sha256": "8c4ea5e796f17cfb54dee700d522d97e18e8ead8e0a381441cd6d64c81c6d989"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/a4f00a2ce35dd6255c374236ab1417d7753cb5a98fa2a321b2594a2c9676042d/helpers.py"
+        "sha256": "a4f00a2ce35dd6255c374236ab1417d7753cb5a98fa2a321b2594a2c9676042d"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/4a36398a81d531d468f9093039af49b0fc91d7b994f7c9a94dd36905371f1193/hinge.py"
+        "sha256": "4a36398a81d531d468f9093039af49b0fc91d7b994f7c9a94dd36905371f1193"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/79ce2f08294ecfcbc24aa1ffe5f8b2968827680a2d0a27b746a9e1738f2b024b/objective.py"
+        "sha256": "79ce2f08294ecfcbc24aa1ffe5f8b2968827680a2d0a27b746a9e1738f2b024b"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/af2910b4b77e6d962395a6b93a7ce49f452a0a66f56281ad0341750e3c3b7942/presence.py"
+        "sha256": "af2910b4b77e6d962395a6b93a7ce49f452a0a66f56281ad0341750e3c3b7942"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/fb4308f7afcc502c267d9bcd4905a2cdeed44c3870d4802dfa3ae0929f965fb5/plot_map.py"
+        "sha256": "fb4308f7afcc502c267d9bcd4905a2cdeed44c3870d4802dfa3ae0929f965fb5"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/78c9d436c62c6c1afd5f84be9560dd48c27d620644b4a13d6954aea5746c312e/prepare.py"
+        "sha256": "78c9d436c62c6c1afd5f84be9560dd48c27d620644b4a13d6954aea5746c312e"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/2cb0d648e14b0d165b0c845a718ffbfc700747526767fae5d33a34e1eb5274c5/prepare_schema3.py"
+        "sha256": "2cb0d648e14b0d165b0c845a718ffbfc700747526767fae5d33a34e1eb5274c5"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/43ffdc0ffe39b1a032aa6688359cd965acaa17742f88bd57bc4e415d488a62bf/rank.py"
+        "sha256": "43ffdc0ffe39b1a032aa6688359cd965acaa17742f88bd57bc4e415d488a62bf"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/8c1271f980ce777b94e9cc65f8719771ed8d214e4520b4dbd52aee7f128067cd/reload_diagram.py"
+        "sha256": "8c1271f980ce777b94e9cc65f8719771ed8d214e4520b4dbd52aee7f128067cd"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/34b491ea2995347b843470048fb5a7383e4d3344b07719d7e2949e9cedcd1958/run.sh"
+        "sha256": "34b491ea2995347b843470048fb5a7383e4d3344b07719d7e2949e9cedcd1958"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/2cc3b6f53bfecf728ec0950716f31aceb104600607499502b2e77a91db081a6e/sitecustomize.py"
+        "sha256": "2cc3b6f53bfecf728ec0950716f31aceb104600607499502b2e77a91db081a6e"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/922b2e56a1c5aadcbf8f349344b7b8a398f972143859a21c058612079c5b2945/validate_parameter_records.py"
+        "sha256": "922b2e56a1c5aadcbf8f349344b7b8a398f972143859a21c058612079c5b2945"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/0a0473465aae22be78b1738e9d61fc3efbb64646d5c75f8d776170e0a3e801a4/write_reports.py"
+        "sha256": "0a0473465aae22be78b1738e9d61fc3efbb64646d5c75f8d776170e0a3e801a4"
+        "storage_class": "local"
+        "role": "Historical implementation source"
+        "note": "outside this public copy (pinned by sha256 only)"
+    "entry_points":
+      - "code/fit.py"
+      - "code/compound_fit.py"
+      - "code/compound_more.py"
+      - "code/export_model.py"
+    "note": "Specialized binary logarithmic constitutive minimization; hash-only source inventory, not a general SUBQ implementation."
+"environment":
+  -
+    "id": "fit_env"
+    "kind": "venv"
+    "python": "3.12.14"
+    "packages":
+      "numpy": "2.5.4"
+      "scipy": "1.18.1"
+      "pycalphad": "0.11.3.dev35+g9a6939dd2"
+      "symengine": "0.13.0"
+      "matplotlib": "3.11.2"
+      "sympy": "1.14.0"
+      "espei": "0.8.11.dev82+g9039ea215"
+    "lockfile":
+      "path": "../external-inputs/sha256/333b5479d8837fabcf62d3f6f76d0abec026a2a0e23370d0960ff23bfd56e3a1/final-environment.json"
+      "sha256": "333b5479d8837fabcf62d3f6f76d0abec026a2a0e23370d0960ff23bfd56e3a1"
+      "storage_class": "restricted"
+      "role": "Actual imported environment"
+      "note": "outside this public copy (pinned by sha256 only)"
+    "note": "ModelMQMQA from pycalphad 0.11.3.dev35+g9a6939dd2; the alternative MQM fork was not substituted."
+"overrides":
+  -
+    "parameter": "fit_sequence"
+    "value": "All 150 observations enter one combined liquid objective; then conditional compound alternatives."
+    "general_default": "Staged liquidus, thermochemistry and solid-state refinement"
+    "conforms": false
+    "kind": "reorder_step"
+    "general_step": "local_mqm"
+    "reason": "Retrospective record of the actual experimental run; no staged fit is invented."
+    "source": "Pinned plans and REPORT."
+  -
+    "parameter": "global_budget"
+    "value": "Liquid basin hopping 6 hops; compound 3 hops. Liquid annealing maxiter 12 with maxfun 120; evaluation caps stopped explorations."
+    "conforms": false
+    "kind": "parameter"
+    "general_step": "global_mqm"
+    "reason": "Short historical exploration, not a full production fixed-time/hops campaign; spent hop counts were not separately logged."
+    "source": "Pinned plans, code and endpoints."
+  -
+    "parameter": "compound_scope"
+    "value": "Six liquid parameters in the selected branch; separate ten-parameter compound branches with finite anchors."
+    "conforms": true
+    "kind": "parameter"
+    "general_step": "compound_scope"
+    "reason": "Compound variants improve residuals but destabilize BiNa at low T; the liquid-only alternative retains its source solids without declaring them certain."
+    "source": "Pinned compound plan and balanced-mixture witness."
+"evidence_selection":
+  "orchid":
+    "repository": "orchid-calphad/orchid-data"
+    "commit": "4712aec254cde031823194f201acce62a60e6bf2"
+    "release": "unreleased"
+    "query": "BI-NA experimental and invariant observations retained by the historical refinement"
+  "manifest":
+    "path": "../external-inputs/sha256/032087f3d174d1ec21cf8782b6f42d93a8d1dd3a85d566ee37be38e1db3f1f79/manifest.json"
+    "sha256": "032087f3d174d1ec21cf8782b6f42d93a8d1dd3a85d566ee37be38e1db3f1f79"
+    "storage_class": "restricted"
+    "role": "Retained campaign manifest"
+    "note": "outside this public copy (pinned by sha256 only)"
+  "data_files":
+    -
+      "path": "../external-inputs/sha256/225a8225e7e51fa33dee7d3099995fc541c3ccbe6ff207a708eb4d4396ef16f3/observations-original.json"
+      "sha256": "225a8225e7e51fa33dee7d3099995fc541c3ccbe6ff207a708eb4d4396ef16f3"
+      "storage_class": "restricted"
+      "role": "data file read by the objective"
+      "note": "outside this public copy (pinned by sha256 only)"
+    -
+      "path": "../external-inputs/sha256/717abb23ef59e328fe8d7e281b2df137e98c9b7fd1f8aa442cc85f1b40e06ec6/readiness-overlay.json"
+      "sha256": "717abb23ef59e328fe8d7e281b2df137e98c9b7fd1f8aa442cc85f1b40e06ec6"
+      "storage_class": "restricted"
+      "role": "data file read by the objective"
+      "note": "outside this public copy (pinned by sha256 only)"
+    -
+      "path": "../external-inputs/sha256/7f0b1b11a05b47daa6f417f6d157ce4bffe0a4c29578a763107ea93cc5a2a6d2/frozen-scales.json"
+      "sha256": "7f0b1b11a05b47daa6f417f6d157ce4bffe0a4c29578a763107ea93cc5a2a6d2"
+      "storage_class": "restricted"
+      "role": "data file read by the objective"
+      "note": "outside this public copy (pinned by sha256 only)"
+  "result_sha256": "8d354bf2d4ca6474ffd3e5bae049f4a960d88ff0e2c4fefd224e9a59acd5f771"
+  "exclusions": []
+  "interpretations":
+    -
+      "what": "Saturated sodium activities"
+      "label": "Coexisting chemical potentials with BiNa3; bulk composition remains unspecified; ambiguous branch retained."
+      "source": "Readiness overlay and objective code."
+    -
+      "what": "Pressure and phase readiness"
+      "label": "101325 Pa assumed_default_1_atm_not_printed; 438 exclusion rows at all observed states, including diagram assumptions at confidence 0.5 and 100 J/mol-atom."
+      "source": "Readiness overlay."
+    -
+      "what": "Two incomplete invariant assemblages"
+      "label": "Na restored by source-supported overlay; originals unchanged."
+      "source": "Readiness overlay."
+    -
+      "what": "Normalization and covariance"
+      "label": "Absolute liquid HM minus unchanged pure references; source/kind/phase common-offset covariance with tau 0.25 times the minimum sigma, sensitivities 0.125 and 0.5."
+      "source": "Frozen scales, objective and plans."
+  "single_reader_flags":
+    -
+      "what": "All source-readiness interpretations"
+      "note": "Single-reader flags and unresolved source dependence remain. Generic espei_ready false is not silently changed; this run uses a custom residual."
+  "note": "66 ZPF records in 65 stored states; 14 HM_MIX in 14; 44 activities in 40; 26 invariants in 16. These class counts do not establish independent measurement counts."
+  "digest_source":
+    "path": "protocols/run_cards/bina-fit-basin.json"
+    "sha256": "e17dcbaa8f7fca6dcfe716c491fd0dc3977b2e96334a73311f666449156cabd5"
+    "storage_class": "public"
+    "role": "Run card whose objective data inputs define the digest"
+    "note": "Repository file."
+"run_sequence":
+  -
+    "run_id": "bina-fit-local0"
+    "step": "local_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-fit-local0.json"
+      "sha256": "18937d5f4c4fb3aa680646efe3667300704005cc85261ce0b40f23ee78499ec1"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-fit-local1"
+    "step": "local_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-fit-local1.json"
+      "sha256": "19dc48b77146673c3547e3cad8cbd883df5fab809af0443855920f1cdb53e59c"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-fit-local2"
+    "step": "local_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-fit-local2.json"
+      "sha256": "7236d1070c82d876bb16ee233d11b19c8834d178df101d60ad8cc8c9e886f44b"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-fit-basin"
+    "step": "global_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-fit-basin.json"
+      "sha256": "e17dcbaa8f7fca6dcfe716c491fd0dc3977b2e96334a73311f666449156cabd5"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; selected liquid-only branch"
+  -
+    "run_id": "bina-fit-anneal"
+    "step": "global_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-fit-anneal.json"
+      "sha256": "84b1b3c1e0a48e8a5549ed5c039a58a74858af0226700e7b34d02c18d2f55772"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-fit-basin-seed7331"
+    "step": "global_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-fit-basin-seed7331.json"
+      "sha256": "21e0f05eea64dd68df8e11cc515a055d584b16353da8353f660efd49ec82e20b"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-fit-anneal-seed7331"
+    "step": "global_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-fit-anneal-seed7331.json"
+      "sha256": "d781c363ae029d7ff2651c98bd4e4a96013c360dc93d837d396ea3f792e67460"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-compound"
+    "step": "local_mqm"
+    "status": "superseded"
+    "run_card":
+      "path": "protocols/run_cards/bina-compound.json"
+      "sha256": "405f54806b108ec2fd5e482423595ea4ad5eee3f040500c206f36095b097915a"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-compound-polish"
+    "step": "local_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-compound-polish.json"
+      "sha256": "688094c5954e2f71febb0e9a7c30ba4ff4007bc0b2ed136ec7d4703474f52467"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-compound-basin"
+    "step": "global_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-compound-basin.json"
+      "sha256": "b500e7601c08605a064d3ea57c81cd6dced239f9a42f2af55ed3e35ca09515aa"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-compound-anneal"
+    "step": "global_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-compound-anneal.json"
+      "sha256": "4fd53e1e8c1da6ac6d263c33e2a5e0f11b577cb79ff8453c23f4c76297cd50fa"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-compound-corr-low"
+    "step": "local_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-compound-corr-low.json"
+      "sha256": "3c2ef7d50c327165a507b3e6b6516a2b8a5a060ee28dd90ac7e2030ff98e4aa8"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-compound-corr-high"
+    "step": "local_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-compound-corr-high.json"
+      "sha256": "87fd548283a3c1c4f5ab8245dcdd8abe3fdd302c7a074eabd9ec7ec238ecbf2a"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-compound-anchor-low"
+    "step": "local_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-compound-anchor-low.json"
+      "sha256": "9395c0d3487b3bc6d5bff2382285bcd1fc14552691ef4308b06b2fae5f25b3d9"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+  -
+    "run_id": "bina-compound-anchor-high"
+    "step": "local_mqm"
+    "status": "accepted"
+    "run_card":
+      "path": "protocols/run_cards/bina-compound-anchor-high.json"
+      "sha256": "aacc78a96996f86cf266d102096266b9341541f79cbae3e2770ab94e68cacdd9"
+      "storage_class": "public"
+      "role": ""
+      "note": "Repository file."
+    "summary": "Recorded endpoint only; retained comparison, not a scientific pass"
+"acceptance_target":
+  "text": "Reproduction targets describe the retained provisional candidate, not scientific fit gates. Preserve expected source-model disagreements, misses and extrapolations. The selected peritectic is 709.97104 K against observed 717-719 K; one very dilute liquidus record has no stable match."
+  "tolerances":
+    -
+      "quantity": "Reloaded liquid GM and HM"
+      "rule": "absolute"
+      "value": 3.0e-05
+      "unit": "J/mol atoms"
+    -
+      "quantity": "Native full-DAT vs robust envelope at 28 sampled states"
+      "rule": "absolute"
+      "value": 0.001
+      "unit": "J/mol atoms"
+    -
+      "quantity": "Pure liquid function change"
+      "rule": "absolute"
+      "value": 5.0e-11
+      "unit": "J/mol atoms"
+  "reference_values":
+    "observations": 150
+    "objective_published": 140.6864
+    "objective_selected": 121.05032471121801
+    "liquidus_shared_matches": 65
+    "liquidus_median_published_K": 17.9615
+    "liquidus_median_selected_K": 15.4669
+    "map_cells": 5050
+    "native_equilibrium_solved": 28
+    "native_exact_phase_lists": 26
+"reproduce":
+  "command": "Consult the pinned REPRODUCE.md and bind hash-verified external inputs before execution. SAGE plan_reproduction was attempted for the fresh registration and failed to resolve it; no executable MCP replay plan is claimed."
+  "byte_identical_expected":
+    - "Pinned input files, source observations and original unaries"
+  "not_reproducible":
+    - "Original exact process timestamps and spent global hop counts were not separately recorded."
+    - "No portable staged MCP replay has been validated; the original wrapper names its local interpreter and dependency fallback."
+    - "The final objective has a documented tier-onset correction after the stored trajectories; replay of the final code is a corrected-objective rerun."
+    - "Independent machine rerun and general MQM global-minimum certification remain pending."
+  "independent_rerun":
+    "status": "pending"
+    "reason": "This task documents the existing run; no assessment is executed."
+  "reports":
+    -
+      "path": "../external-inputs/sha256/98feb0479da835c46a191dfa193c863541aeece02fb15452abf0d7fa3c5d7d03/REPRODUCE.md"
+      "sha256": "98feb0479da835c46a191dfa193c863541aeece02fb15452abf0d7fa3c5d7d03"
+      "storage_class": "restricted"
+      "role": "Historical reproduction recipe"
+      "note": "outside this public copy (pinned by sha256 only)"
+    -
+      "path": "../external-inputs/sha256/0cf31e7f33343b3d3e5b949ea71d3a3be0985e66089d1f11eeccc56607e68f92/REPORT.md"
+      "sha256": "0cf31e7f33343b3d3e5b949ea71d3a3be0985e66089d1f11eeccc56607e68f92"
+      "storage_class": "restricted"
+      "role": "Historical assessment report"
+      "note": "outside this public copy (pinned by sha256 only)"
+"decisions":
+  -
+    "id": "source"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Use Cao 2014 Bi-Na native SUBG model with LIQUID, BI(S1), BINA(S), BINA3(S), NA(S1)."
+    "why": "It covers the observed physical phases; coarse native screening solves 28/28 states."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "screen_mqm"
+      - "pin_mqm"
+    "evidence":
+      -
+        "path": "../external-inputs/sha256/1a3765b217a3764c230ee28351514fd4b4fdddc3ef5cc664ad34695153abec77/published.dat"
+        "sha256": "1a3765b217a3764c230ee28351514fd4b4fdddc3ef5cc664ad34695153abec77"
+        "storage_class": "restricted"
+        "role": "Original Cao 2014 source DAT; licence not established for redistribution"
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "domain"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Retain the 50 by 101 comparison grid from 300 to 1180 K and the documented BiNa continuation above 800 K."
+    "why": "The native parser continues the terminal source branch; suspension would change the historical model."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "reproduce_mqm"
+      - "rank_mqm"
+    "evidence":
+      -
+        "path": "../external-inputs/sha256/2b48d12606fe30c2fd228e2d7e5a7aaa5801940205268f4e3c5ca5f556effa13/phase-domain-audit.json"
+        "sha256": "2b48d12606fe30c2fd228e2d7e5a7aaa5801940205268f4e3c5ca5f556effa13"
+        "storage_class": "local"
+        "role": ""
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "readiness"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Retain all 150 records, uncertainty and IDs through the overlay; use chemical-potential constraints for saturated activity."
+    "why": "This preserves the thermodynamic degrees of freedom without inventing a bulk composition."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "ready_mqm"
+    "evidence":
+      -
+        "path": "../external-inputs/sha256/225a8225e7e51fa33dee7d3099995fc541c3ccbe6ff207a708eb4d4396ef16f3/observations-original.json"
+        "sha256": "225a8225e7e51fa33dee7d3099995fc541c3ccbe6ff207a708eb4d4396ef16f3"
+        "storage_class": "restricted"
+        "role": "data file read by the objective"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/717abb23ef59e328fe8d7e281b2df137e98c9b7fd1f8aa442cc85f1b40e06ec6/readiness-overlay.json"
+        "sha256": "717abb23ef59e328fe8d7e281b2df137e98c9b7fd1f8aa442cc85f1b40e06ec6"
+        "storage_class": "restricted"
+        "role": "data file read by the objective"
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/7f0b1b11a05b47daa6f417f6d157ce4bffe0a4c29578a763107ea93cc5a2a6d2/frozen-scales.json"
+        "sha256": "7f0b1b11a05b47daa6f417f6d157ce4bffe0a4c29578a763107ea93cc5a2a6d2"
+        "storage_class": "restricted"
+        "role": "data file read by the objective"
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "objective"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Use the specialized logarithmic binary minimum and analytic envelope/implicit derivatives."
+    "why": "Earlier internal-coordinate attempts corrupted dilute potentials despite plausible energies."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "objective_mqm"
+    "evidence":
+      -
+        "path": "../external-inputs/sha256/5427d11c10b188dcf58c66b804a2b8e9839846efca0b5c576e0c0b40e5ae903a/engine.py"
+        "sha256": "5427d11c10b188dcf58c66b804a2b8e9839846efca0b5c576e0c0b40e5ae903a"
+        "storage_class": "local"
+        "role": ""
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/5a4611252b9321d162932bb1312575b83936924e426ddfa76b3057fa6e1f5de5/objective.py"
+        "sha256": "5a4611252b9321d162932bb1312575b83936924e426ddfa76b3057fa6e1f5de5"
+        "storage_class": "local"
+        "role": ""
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "scope"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Test finite compound anchors of 1000 J/mol atoms and 1 J/mol atoms/K, with factors 0.5 and 2."
+    "why": "The liquid-only branch worsened the peritectic/activity residuals; the conditional compound freedom was tested explicitly."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "compound_scope"
+    "evidence":
+      -
+        "path": "../external-inputs/sha256/c28945dbfc30688ea1b398b4301d567f1517d085e7a3e83f43e882ee79a34f46/compound-fit-plan.json"
+        "sha256": "c28945dbfc30688ea1b398b4301d567f1517d085e7a3e83f43e882ee79a34f46"
+        "storage_class": "local"
+        "role": ""
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "pick"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Select fit-basin provisionally, retaining the source model and all compound alternatives."
+    "why": "Compound polish lowers the objective to 74.0856 but produces unsupported Bi + BiNa3 at 300-440 K; the balanced mixture undercuts BiNa by 1719.04 J/mol atoms at 298.15 K."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "rank_mqm"
+    "evidence":
+      -
+        "path": "../external-inputs/sha256/ff9fd340fa32ad1e5be5d0cc59f96ecb80de3f949c253854d48908e5f8871fe9/rank-published.json"
+        "sha256": "ff9fd340fa32ad1e5be5d0cc59f96ecb80de3f949c253854d48908e5f8871fe9"
+        "storage_class": "local"
+        "role": ""
+        "note": "outside this public copy (pinned by sha256 only)"
+      -
+        "path": "../external-inputs/sha256/13c4319feaa8f7ca6599393948b382cbb221055928f1423709311518f0e179bc/low-temperature-mixture-witness.json"
+        "sha256": "13c4319feaa8f7ca6599393948b382cbb221055928f1423709311518f0e179bc"
+        "storage_class": "local"
+        "role": ""
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "limits"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Report PHYS-PD as incompatible and the global search as exploratory."
+    "why": "Encoded constituents abort PHYS-PD; short budgets and two-seed basin agreement cannot prove global convergence."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "global_mqm"
+      - "rank_mqm"
+    "evidence":
+      -
+        "path": "../external-inputs/sha256/0cf31e7f33343b3d3e5b949ea71d3a3be0985e66089d1f11eeccc56607e68f92/REPORT.md"
+        "sha256": "0cf31e7f33343b3d3e5b949ea71d3a3be0985e66089d1f11eeccc56607e68f92"
+        "storage_class": "restricted"
+        "role": ""
+        "note": "outside this public copy (pinned by sha256 only)"
+  -
+    "id": "mcp_pending"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Do not claim SAGE registration, issued IDs or an executed reproduction plan."
+    "why": "The required tool calls were denied before server access."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to": []
+    "evidence": []
+  -
+    "id": "mcp_continuation"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review; not PI approval)"
+    "decision": "Supersede the initial mcp_pending access limitation: register the fresh Bi-Na draft, source interpretations and 15 historical run cards through MCP; retain general-family and reproduction-planning findings."
+    "why": "Access now succeeds, but the server cannot create the new general identity and its reproduction resolver does not resolve the fresh assessment."
+    "source": "docs/mqm-sage-findings.md and docs/mqm-sage-receipts.json"
+    "applies_to": []
+    "evidence":
+      -
+        "path": "docs/mqm-sage-findings.md"
+        "sha256": "2f84efbeef8f278bf31045229be2d5c218c6441a8704216baae50037b375f352"
+        "storage_class": "public"
+        "role": "Tested MCP outcomes and capability findings"
+"limitations":
+  - "General-to-general inheritance is represented by a pinned reference, not executable expansion."
+  - "MQM global-minimum initialization is unresolved beyond tested scopes."
+  - "PHYS-PD may fail on encoded MQM constituents; scoped substitutes do not claim a PHYS-PD pass."
+  - "ESPEI model forwarding and PhaseForgePlus equilibrium objective remain local patches; upstream merge status is unverified offline."
+  - "uTDB is not parsed by pycalphad."
+  - "The Bi-Na binary constitutive reduction is not established for arbitrary SUBG/SUBQ multicomponent models."
+  - "The general MQM family is not registered; a separate fresh Bi-Na registration validates but cannot yet be planned for reproduction."
+  - "All 150 observations are preserved, but exact cross-source repetition is unresolved and the covariance is a provisional modelling choice."
+  - "Model domains and the two trace adjacent-phase fractions of 1.47e-8 remain qualifications; 28 solved states do not imply 28 identical phase lists."
+  - "Saturated activity residuals use an approximate chemical-potential energy likelihood, not an exact Gaussian activity posterior."
+  - "All 150 original ORC observation IDs recompute through SAGE. Existing state IDs remain unchanged and were not reissued."
+"citations":
+  - "Cao et al. (2014), CALPHAD 46, DOI 10.1016/j.calphad.2014.04.001"
+  - "ESPEI gradient update: https://github.com/PhasesResearchLab/ESPEI/pull/268"
+  - "PhaseForgePlus issue named by the preparation brief: https://github.com/dogusariturk/PhaseForgePlus/issues/168 (status unverified offline)"
+  - "Liu et al. (2013), DOI 10.1016/j.tca.2013.01.029"

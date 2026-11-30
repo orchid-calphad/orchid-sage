@@ -9,7 +9,9 @@ from pathlib import Path, PureWindowsPath
 from unittest.mock import Mock, patch
 
 from sage_mcp import runner
+from sage_mcp import fresh, state
 from sage_mcp.repo import tools_dir
+from sage_mcp.tests.helpers import SageTestCase
 sys.path.insert(0,str(tools_dir()))
 import validate
 import yamlmini
@@ -66,3 +68,22 @@ class Portability(unittest.TestCase):
         result=subprocess.run(['git','check-attr','text','--','protocols/general/orchid-calphad-fit@2.1.2.yaml',
                                'assessments/crni-paper-fit-step4-s1/evidence/states.json'],cwd=repo,capture_output=True,text=True,check=True)
         self.assertEqual(result.stdout.count(': text: unset'),2)
+
+
+class FreshStatePortability(SageTestCase):
+    def test_unicode_version_resolution_under_ascii_default(self):
+        root = self.tmp / 'alcu-b'
+        fresh.new_assessment('AL-CU', 'alcu-b', str(root), title='Arróyave ΔG')
+        saved = fresh.load_state(root)
+        saved['events'][0]['reason'] = 'Arróyave ΔG'
+        fresh.save_state(root, saved)
+        original = Path.read_text
+
+        def legacy_read(path, *args, **kwargs):
+            kwargs.setdefault('encoding', 'ascii')
+            return original(path, *args, **kwargs)
+
+        with patch.object(Path, 'read_text', legacy_read):
+            selected = state.protocol('alcu-b@0.1.0')
+            self.assertEqual(selected[1]['title'], 'Arróyave ΔG')
+            self.assertEqual(state.resolve('alcu-b'), root)

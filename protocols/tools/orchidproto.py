@@ -20,10 +20,9 @@ SCHEMA_VERSION = "orchid-assessment-schema@1.0.0-draft.2"
 
 
 def expand(p):
-    """A path as written in a record: '<orchid-sage>/...', '<home>/...' (or a user's '~') through localpaths.expand (this
-    checkout for the repository's own paths, the record home otherwise); a relative path is relative to the repository
-    root (the directory that holds protocols/)."""
-    if str(p).startswith(("~", "<")):
+    """A path as written in a record: '<home>/...' through localpaths.expand (this checkout for the repository's own paths, the
+    record home otherwise); a relative path is relative to the repository root (the directory that holds protocols/)."""
+    if str(p).startswith(("~", "<")):                      # the tilde or a placeholder (<home>, <orchid-sage>)
         return localpaths.expand(p)
     q = Path(str(p))
     if q.is_absolute() or q.exists():
@@ -64,12 +63,12 @@ def evidence_digest(refs):
 
 
 def tilde(p):
-    """Write a path with <orchid-sage> for this checkout and <home> for the home directory (no user name in documents)."""
+    """Write a path with ~ for the home directory (no user name in documents)."""
     s = str(p)
     if s.startswith(str(localpaths.REPO) + os.sep):          # this checkout, wherever it is, as the records name it
         return localpaths.REPO_ALIASES[0] + s[len(str(localpaths.REPO)):]
     h = str(localpaths.record_home())
-    return localpaths.RECORD_HOME + s[len(h):] if s.startswith(h) else s
+    return "~" + s[len(h):] if s.startswith(h) else s
 
 
 # ----------------------------------------------------------------------------------------------------------------

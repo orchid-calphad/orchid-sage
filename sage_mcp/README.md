@@ -199,3 +199,56 @@ runs a fit, a GPU step or a remote job.
 ## Licence
 
 The code is MIT; protocols, schema, docs and data are CC BY 4.0 (see `LICENSES.md`).
+
+## Propose a new general family
+
+`propose_general_change` also accepts `change.type="create_family"`. Pass `change.document` as a complete
+`general_protocol` object with its new `id` and explicit `version`, plus the existing `base`, `who`, and `why`
+arguments. Optional `change.id` and `change.version` must match the document. Optional `change.base_sha256`
+must match the resolved base file. Do not pass `bump` for a new family.
+
+For example, a client can parse its local YAML document and send:
+
+```python
+propose_general_change(
+    change={"type": "create_family", "document": general_document},
+    base="orchid-calphad-fit@2.1.2",
+    who="agent preparing the proposal",
+    why="A distinct method requires a separately reviewed family.",
+)
+```
+
+The document is schema-validated before any write. The server pins the resolved base in the existing
+`inputs[].files` representation and records the proposer and reason in `decisions`. It writes a new file under
+`SAGE_MCP_STATE_DIR/general/`, which must be outside the checkout for this operation. An existing family id or
+file is refused. The saved status is always `draft`, even when the submitted document says `approved`.
+This operation records a proposal; approval remains a separate PI act. It never merges a proposal into the
+repository. Existing version-change operations retain their behavior.
+
+Use the returned `proposed` reference as `new_assessment(..., general=...)` to register an instance of the draft.
+A family without the CALPHAD `read_established_practice` step opens requests for its own declared judgement steps.
+The instance remains a draft and its registration does not approve the family or certify executable replay.
+The current fresh builder still creates a pending TDB artifact; it does not import a completed historical assessment.
+
+## Plan fresh assessments by id or version
+
+`plan_reproduction`, protocol reads and validation resolve a registered fresh assessment by its bare id (current
+version), exact `id@version`, run-root path or registered protocol-file path. Exact historical versions remain
+readable and never silently select the current version. State-changing tools accept only the current version.
+Unknown ids and unknown versions return explicit errors. External specific-protocol paths are retained through
+plan construction instead of being looked up again in the repository.
+
+Fresh drafts can lack `reproduce.stage`, `reproduce.environment_check` and `reproduce.plan`. For these documents,
+planning lists `missing_replay_bindings` and returns only declared items, without a synthetic stage or empty
+environment command. `nothing_was_run` remains true. Use `next_step` for the ongoing assessment; obtaining a
+reproduction plan does not establish complete inputs or a successful reproduction.
+
+## Dependencies between protocols and databases
+
+The dependency prototype exposes seven additional read-only tools:
+`get_dependencies`, `get_dependents`, `check_closure`, `find_stale`,
+`impact_of_change`, `check_dependency_cycles`, and `export_dependencies`.
+They derive a graph from versioned protocols/run cards and can import a separate,
+qualified literature layer. Impact produces proposed refit requests, never a fit,
+board write or automatic replacement. Configuration, identity and closure limits
+are documented in [dependencies.md](../docs/dependencies.md).
