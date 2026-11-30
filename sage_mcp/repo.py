@@ -70,10 +70,9 @@ def localpaths():
 
 
 def expand(p: str | Path) -> Path:
-    """A record or user path: '<orchid-sage>/...', '<home>/...' or a user's '~' through localpaths.expand; a relative path
-    is relative to the repository root."""
+    """A record or user path: '<home>/...' through localpaths.expand; a relative path is relative to the repository root."""
     s = str(p)
-    if s.startswith(("~", "<")):
+    if s.startswith(("~", "<")):                     # the tilde or a placeholder (<home>, <orchid-sage>)
         return localpaths().expand(s)
     q = Path(s)
     return q if q.is_absolute() else repo_root() / q
@@ -85,7 +84,7 @@ def tilde(p: str | Path) -> str:
     if s.startswith(r + os.sep):                     # this checkout, as the records name it
         return localpaths().REPO_ALIASES[0] + s[len(r):]
     h = str(localpaths().record_home())
-    return localpaths().RECORD_HOME + s[len(h):] if s.startswith(h + os.sep) or s == h else s
+    return "~" + s[len(h):] if s.startswith(h + os.sep) or s == h else s
 
 
 def sha256_file(p: str | Path) -> str:
@@ -160,7 +159,12 @@ def general_protocols() -> dict[str, tuple[Path, dict]]:
 
 
 def find_protocol(ref: str) -> tuple[Path, dict]:
-    """Resolve 'id@version', bare 'id' (only one version) or a path to a protocol document."""
+    """Resolve repository protocols and fresh state (bare fresh ids select current)."""
+    from . import state
+
+    selected = state.protocol(ref)
+    if selected:
+        return selected[:2]
     allp = {**repo_protocols(), **general_protocols()}
     if ref in allp:
         return allp[ref]
@@ -172,7 +176,7 @@ def find_protocol(ref: str) -> tuple[Path, dict]:
     p = Path(os.path.expanduser(ref))
     if p.is_file():
         return p, load(p)
-    raise SageError(f"unknown protocol {ref!r}; known: {sorted(allp)}")
+    raise SageError(f"unknown protocol {ref!r}; known: {sorted(allp)}; fresh assessments: {sorted(state.registry())}")
 
 
 def general_of(spec: dict) -> tuple[Path, dict]:

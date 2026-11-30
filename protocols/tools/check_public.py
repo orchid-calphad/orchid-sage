@@ -53,7 +53,7 @@ PATTERNS = [
     # home-relative paths: in code, configs, CI and docs no path may depend on the machine's home layout
     # (Path.home(), expanduser("~..."), $HOME, a tilde-slash path); expanding a path a user or a config gives is fine; the
     # public records name such locations by placeholder (<home>, <orchid-sage>, <fit-python>, <fit-env>: public_sanitize.py)
-    ("home_relative", r"Path\.home\(\)|expanduser\(\s*[\"']~|\$\{?HOME\b|os\.environ(?:\.get)?\(?\[?[\"']HOME[\"']|(?<![\w/.~-])~/[A-Za-z0-9._-]+"),
+    ("home_relative", r"Path\.home\(\)|expanduser\(\s*[\"']~|\$\{?HOME\b|os\.environ(?:\.get)?\(?\[?[\"']HOME[\"']|(?<![\w/.~-])~(?=/)/[A-Za-z0-9._-]+"),   # '~(?=/)' so that public_sanitize.py leaves the pattern as it is
     ("credential", r"sk-ant-[A-Za-z0-9_-]{10,}|\bgh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|\bAKIA[0-9A-Z]{16}\b"
                    r"|xox[abpr]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
                    r"|(?i:(?:api[_-]?key|apikey|x-els-apikey|access[_-]?token|secret|passwd|password)[\"']?\s*[:=]\s*[\"']?[A-Za-z0-9_\-]{16,})"),

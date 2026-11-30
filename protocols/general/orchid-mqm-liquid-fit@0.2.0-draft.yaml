@@ -1,0 +1,647 @@
+"type": "general_protocol"
+"schema_version": "orchid-assessment-schema@1.0.0-draft.2"
+"id": "orchid-mqm-liquid-fit"
+"version": "0.2.0-draft"
+"title": "ORCHID refinement of modified quasichemical liquids"
+"status": "draft"
+"status_note": "Review draft for the approved fit rules of 29–30 November. The MCP global-refinement proposal is retained separately. Dependency and rationale assembly is local for coordinator integration; no fresh assessment or reproduction is claimed."
+"purpose": "Refine a source MQM liquid with uncertainty-aware equilibrium residuals, fixed pure unaries and thermodynamic ranking, then reproduce its schema-3 and native DAT artifacts."
+"licence": "CC-BY-4.0"
+"created": "2026-11-29"
+"maintainers":
+  -
+    "name": "Raymundo Arróyave"
+    "role": "PI"
+"rationale_document":
+  "path": "docs/mqm-liquid-fit@0.2.0-draft.md"
+  "sha256": "cca82a3e211e051cd86bad9c01235a73d7d42abfa684aa822df6daa65edc8f93"
+  "storage_class": "public"
+  "role": "MQM rules for the review draft"
+"inputs":
+  -
+    "id": "base_protocol"
+    "name": "Applicable steps of orchid-calphad-fit@2.3.0"
+    "kind": "artifact"
+    "files":
+      -
+        "path": "protocols/general/orchid-calphad-fit@2.3.0.yaml"
+        "sha256": "1e9db70ead08f86c627ee9121324dc158155c300a0f038902c132b2f3681c233"
+        "storage_class": "public"
+        "role": "Applicable CALPHAD rules; general-to-general reference is not executable expansion"
+  -
+    "id": "source_model"
+    "name": "Published DAT or reviewed schema-3 model with providers"
+    "kind": "model_input"
+    "required_hashes":
+      - "SHA-256 of every model and provider"
+  -
+    "id": "orchid_evidence"
+    "name": "Source records, constraints and readiness overlay"
+    "kind": "orchid_evidence"
+    "required_hashes":
+      - "SHA-256 of all source and objective inputs"
+  -
+    "id": "unaries"
+    "name": "Unchanged pure-element references"
+    "kind": "unary_tdb"
+    "required_hashes":
+      - "SHA-256 of the provider"
+  -
+    "id": "implementation"
+    "name": "Pinned engine, serializer and objective patches"
+    "kind": "artifact"
+    "required_hashes":
+      - "SHA-256 of engine/model code, patches and objective"
+"code":
+  -
+    "id": "espei_grad"
+    "kind": "git"
+    "repository": "https://github.com/cjkunselman18/ESPEI"
+    "commit": "9039ea215c8946ff6761528071db9e519f37dfb1"
+    "note": "Gradient-based_update; actual imported source plus phase_models forwarding patch must be pinned."
+"environment":
+  -
+    "id": "fit_env"
+    "kind": "venv"
+    "path": "<fit-env>"
+    "packages":
+      "espei": "0.8.11.dev82+g9039ea215"
+    "note": "Use the gradient ESPEI build corresponding to espei-pr268; the environment name alone is not a version check."
+"parameters":
+  "global_budget":
+    "default": null
+    "text": "Required per-run primary wall-time or hop/iteration budget declared before execution; evaluation caps recorded separately."
+  "global_seeds":
+    "default": null
+    "text": "Declare and compare more than one seed before describing a best basin."
+"sections":
+  -
+    "id": "mqm"
+    "name": "MQM additions to the referenced CALPHAD protocol"
+    "steps":
+      -
+        "id": "screen_mqm"
+        "name": "Screen phase coverage and numerical readiness"
+        "text": "Inventory published MQM pair or quadruplet models and their ChemSage SUBG/SUBQ route. Resolve physical phase identities, including excluded phases and composition-set multiplicity, against every observed state. Record point-temperature liquidus and liquid-thermochemistry coverage separately from observation counts. Check model construction and equilibria on a declared coarse grid; test returned Gibbs energies against independently balanced phase mixtures. Rank preparation choices and record scoped gaps without discarding uncertain evidence. Record the system, complete phase set, T-x domain and chosen source."
+        "kind": "judgement"
+        "supply":
+          - "input:base_protocol"
+          - "input:source_model"
+          - "input:orchid_evidence"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Screen phase coverage and numerical readiness evidence"
+            "checks":
+              - "Full observed present/excluded phase inventory"
+              - "Point-temperature data coverage"
+              - "Coarse-grid solved/unresolved counts and balanced-mixture witnesses"
+        "rationale": "orchid-calphad-fit@2.3.0: read_established_practice, write_plan, reproduce_reference"
+        "decision_rule": "Record the selected interpretation, alternatives, reasons, uncertainty and evidence hashes; unresolved evidence remains visible."
+        "decided_by": "Assessment scientist; PI for reserved scientific changes"
+      -
+        "id": "pin_mqm"
+        "name": "Pin the model route and engine"
+        "text": "Bind the original DAT or reviewed schema-3 records and all providers by SHA-256. Preserve coordination numbers, constituent order, interpolation, model class, molar normalization, source branches and extrapolation domains. Pin the imported pycalphad build, version and ModelMQMQA implementation, gradient ESPEI baseline, both local patches, serializer and all custom objective code. Compare source semantics before admitting a different engine, including the MQM fork. Keep licence status and original-file hashes separate from a re-serialization. Record the route and engine decision."
+        "kind": "deterministic"
+        "supply":
+          - "screen_mqm.record"
+          - "input:source_model"
+          - "input:unaries"
+          - "input:implementation"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Pin the model route and engine evidence"
+            "checks":
+              - "Every consumed file hashed"
+              - "Actual imported module paths and versions recorded privately"
+              - "No unreviewed CEF/RK conversion"
+              - "Source licence/notice and domain retained"
+        "rationale": "orchid-calphad-fit@2.3.0: verify_build, evidence_ledger"
+      -
+        "id": "reproduce_mqm"
+        "name": "Reproduce the published MQM model"
+        "text": "Before fitting, reproduce source thermochemical and equilibrium checkpoints with declared reading tolerances. Check pure liquid limits, unary functions, stable pure-element phase sequences and melting points. Inspect dilute chemical potentials, interior states and high-temperature branches as well as energies. Compare native equilibrium with an independently minimized or balanced-mixture witness on the declared grid. Record mismatches and their domains; parser success and plausible Gibbs energies alone do not certify derivatives or global equilibrium."
+        "kind": "numerical"
+        "supply":
+          - "pin_mqm.record"
+          - "input:source_model"
+          - "input:unaries"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Reproduce the published MQM model evidence"
+            "checks":
+              - "Source checkpoint comparison"
+              - "Mandatory pure-element check"
+              - "Dilute derivative and balanced-mixture checks"
+              - "Failures and source extrapolations recorded"
+        "rationale": "orchid-calphad-fit@2.3.0: reproduce_reference, physics_checks"
+        "tolerances":
+          -
+            "quantity": "Declared source and numerical comparisons"
+            "rule": "absolute"
+            "value": null
+            "note": "Freeze quantity-specific units and tolerances in the assessment before calculation; no universal fit acceptance cutoff."
+      -
+        "id": "ready_mqm"
+        "name": "Prepare uncertainty and phase constraints"
+        "text": "Preserve source values, record identifiers, saturated-activity constraints and unknown bulk compositions. Retain overlay reasons, original values and unresolved alternatives. Use only values, uncertainties, allowances, defaults, weights, thresholds, fields, identifiers, citations, quotations and facts established by the evidence, an approved decision or the brief. Do not fill a missing item. Record the question in NEEDS_COORDINATOR.md and continue the fit with what is established. Keep the open item as a recorded question or a separate sensitivity run where it can be represented without inventing information. Define a measurement series by primary source in measured_in, table or figure, and method. For a replot or re-tabulation with a printed primary-source citation, record the measured_in correction with its reason, locator and original value preserved as history; use that primary source's series. Without a printed citation, use the reporting table or figure. A row citing more than one original belongs to its own joint series and retains all printed citations; never choose a single attribution that the source does not establish. The joint series is treated like any other series: its offset is handled by the series model (integrated, not an extra free parameter) and its shared fraction follows the value-type rule. Retain source-disputed records as extracted, with both contradictory readings and their locators in existing applicable flag fields; release them with that flag, but exclude them from fits until resolved. Do not infer that an ordinary model disagreement makes a source disputed. An assumed 1 atm background pressure does not change state identity. Retain the existing assumed-default pressure class as unknown and preserve the state identifiers. Keep the assumed pressure and its existing provenance on the record; an unprinted assumption never reissues an identifier. Fit a repeated quotation or a linked text restatement of the same measurement only once. Retain its provenance link and verify equivalence using the printed divisor; do not treat both representations as independent observations. Admit sodiation-plateau evidence only after extraction as ORCHID records. Phase-presence states retain their printed conditions; voltages enter only when the source establishes equilibrium open-circuit values and uncertainty. Do not replace missing voltage uncertainty with a bound. Pending plateau evidence belongs to a subsequent lineage version. Determine exclusion applicability from the record. A record claiming an equilibrium phase assemblage excludes every other phase of the system at that observed state. For inherited terms without record-level tiers, retain the historical map's diagram-assumed tier of 100 J/mol-atom. A record explicitly making no phase-absence claim, including a property measurement with no preserved assemblage, gets no exclusion. Keep the approved per-phase hyperplane-distance tiers of 10, 50 or 100 J/mol-atom, their basis and smooth hinge onset sigma/5. An unsupported distance is not permitted. Keep these hinges separate from the measured-coordinate covariance; record conflicts with older hinge-floor and option-C prescriptions instead of silently resolving their scope. Use source-qualified persistence evidence only at its observed states and with its approved within-tier hull statement. Persistence with partial decomposition does not establish equilibrated competition, a positive Gibbs gap, or a continuous temperature-domain constraint."
+        "kind": "judgement"
+        "supply":
+          - "reproduce_mqm.record"
+          - "input:orchid_evidence"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Prepare uncertainty and phase constraints evidence"
+            "checks":
+              - "Every observation accounted for"
+              - "Exclusion applicability follows the record"
+              - "Pressure basis recorded"
+              - "No invented bulk composition"
+              - "Overlay reasons and lineage retained"
+        "rationale": "orchid-calphad-fit@2.3.0: build_datasets, partial_tielines, exclusions_every_state, classify_certainty, weights_from_sigma, data_consistency, evidence_ledger"
+        "decision_rule": "Record the selected interpretation, alternatives, reasons, uncertainty and evidence hashes; unresolved evidence remains visible."
+        "decided_by": "Assessment scientist; PI for reserved scientific changes"
+      -
+        "id": "objective_mqm"
+        "name": "Bind and check the equilibrium objective"
+        "text": "Use gradient ESPEI through the pinned phase_models forwarding patch and persistent PhaseForgePlus equilibrium objective. Relax the MQM internal degrees of freedom: fixed CEF site occupancies do not represent equilibrium pair fractions. Where ModelMQMQA lacks mixing references, evaluate absolute HM/SM and explicitly transform observations or predictions using unchanged pure references. Preserve likelihood units, source uncertainty, covariance and normalization. Check analytic gradients against central finite differences at starts and endpoints, with step-size sensitivity away from phase switches; label nonsmooth cases. Freeze scaling, bounds and component accounting. Record any binary reduction as a scoped implementation, never as a universal MQM solver. Take observation uncertainties from uncertainty_budget.sigma_effective and its sigma_rule in literature/UNCERTAINTY_CALIBRATION.md. Take model-calculated anchor floors from model_calculated in that calibration, and DFT uncertainties by source and stratum from espei/dft/CALIBRATION.json and its documented leave-system-out calibration. Pin and cite the consumed files and stratum. The approximate DFT error is a description of that calibration, never a separate fixed sigma. Propagate the uncertainties through the actual combination; do not assume unestablished error cancellation. If the schema supplies no uncertainty for a quantity, leave that quantity open and ask. No hand-set multipliers or independent rule-of-thumb scales are permitted. Use a Gaussian shared series offset and integrate it out analytically, retaining analytic gradients. Preserve each record's schema sigma_effective as its marginal standard deviation: covariance within a series is sigma_i squared on the diagonal and rho times sigma_i times sigma_j off the diagonal, with zero covariance across series. Estimate rho in the fit, one per value type, bounded in [0, 1), and report its uncertainty. This shared/independent split amends the earlier fixed method-offset split; it must not add a second method scatter to the schema total. Report insufficient series to determine rho without filling a value. State the limitations: no cross-paper correlation beyond shared provenance, and calibrated method scatter includes within-study random error. The wording about a fitted joint-series offset versus analytical marginalization is recorded as an open question; do not introduce an extra offset parameter to resolve it silently. Keep phase-equilibrium measurement errors in T and x with their schema sigma_effective and shared/independent series split. Propagate them into the driving-force residual by the model derivatives with respect to T and x at the current parameters, re-evaluating the derivatives each iteration. Keep excluded-phase hyperplane-distance hinges and their tiers separate from this covariance. Thermochemical residuals in measured units, including activity, enthalpy and EMF, use the series covariance directly. For the approved joint MP/OQMD stability-margin prior, combine the sources as one GLS observation using their source- and stratum-specific schema uncertainties and the measured cross-source error correlation in the DFT calibration's cross_source block. Read the correlation, paired count and subset from that block; the fit must neither calculate nor set them. Keep per-stratum correlations as sensitivities. Naive averaging and assumed independence remain forbidden. Do not extend this measured treatment to an unsupported source combination."
+        "kind": "numerical"
+        "supply":
+          - "ready_mqm.record"
+          - "pin_mqm.record"
+          - "input:implementation"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Bind and check the equilibrium objective evidence"
+            "checks":
+              - "Model metadata reaches setup_context"
+              - "Absolute/mixing reference equivalence"
+              - "Termwise finite-difference checks"
+              - "No lost observations or exclusions"
+              - "Objective and patches pinned"
+        "rationale": "orchid-calphad-fit@2.3.0: check_gradients, weights_from_sigma"
+        "tolerances":
+          -
+            "quantity": "Declared source and numerical comparisons"
+            "rule": "absolute"
+            "value": null
+            "note": "Freeze quantity-specific units and tolerances in the assessment before calculation; no universal fit acceptance cutoff."
+      -
+        "id": "compound_scope"
+        "name": "Record conditional compound freedom"
+        "text": "Start from the declared liquid-refinement scope. Refine compounds only when the evidence requires that additional scope, using shifts sigma-anchored to the published values with a documented finite uncertainty and sensitivity check. Held compounds in that branch remain variable, never fixed. Keep pure-element end-members outside all fitted vectors and copied from the source unaries. Preserve liquid-only and compound-variable alternatives with their separate model scopes and rankings. Take observation uncertainties from uncertainty_budget.sigma_effective and its sigma_rule in literature/UNCERTAINTY_CALIBRATION.md. Take model-calculated anchor floors from model_calculated in that calibration, and DFT uncertainties by source and stratum from espei/dft/CALIBRATION.json and its documented leave-system-out calibration. Pin and cite the consumed files and stratum. The approximate DFT error is a description of that calibration, never a separate fixed sigma. Propagate the uncertainties through the actual combination; do not assume unestablished error cancellation. If the schema supplies no uncertainty for a quantity, leave that quantity open and ask. No hand-set multipliers or independent rule-of-thumb scales are permitted. Use source-qualified persistence evidence only at its observed states and with its approved within-tier hull statement. Persistence with partial decomposition does not establish equilibrated competition, a positive Gibbs gap, or a continuous temperature-domain constraint."
+        "kind": "judgement"
+        "supply":
+          - "objective_mqm.record"
+          - "input:unaries"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Record conditional compound freedom evidence"
+            "checks":
+              - "Reason to vary compounds"
+              - "Finite anchors and units declared"
+              - "Pure parameters excluded"
+              - "Alternatives retained"
+        "rationale": "orchid-calphad-fit@2.3.0: topology_moves, ambiguous_structures"
+        "decision_rule": "Record the selected interpretation, alternatives, reasons, uncertainty and evidence hashes; unresolved evidence remains visible."
+        "decided_by": "Assessment scientist; PI for reserved scientific changes"
+      -
+        "id": "local_mqm"
+        "name": "Run local analytic-gradient fits"
+        "text": "Follow the referenced liquidus, thermochemistry and solid-state sequence where applicable, with the MQM objective and several declared starts. Any combined-data historical or new variant needs an explicit deviation and its reason. Use Brandon Bocklund's fast implementation of Courtney Kunselman's gradient method in the pinned ESPEI build. Keep every start, endpoint, objective component, parameter vector and termination; check gradients and pure elements at every endpoint. Polish under the declared budget without silently extending it. No MCMC or HMC fit is permitted."
+        "kind": "numerical"
+        "supply":
+          - "compound_scope.record"
+          - "objective_mqm.record"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Run local analytic-gradient fits evidence"
+            "checks":
+              - "Several starts"
+              - "Analytic gradients at both ends"
+              - "Per-evaluation trajectories"
+              - "Mandatory pure-element check"
+              - "Budget/termination and all candidates retained"
+        "rationale": "orchid-calphad-fit@2.3.0: fit_liquidus, fit_thermo, fit_solid, polish_starts, record_trajectory"
+        "tolerances":
+          -
+            "quantity": "Declared source and numerical comparisons"
+            "rule": "absolute"
+            "value": null
+            "note": "Freeze quantity-specific units and tolerances in the assessment before calculation; no universal fit acceptance cutoff."
+      -
+        "id": "global_mqm"
+        "name": "Refine with basin hopping and dual annealing"
+        "text": "After the local analytic-gradient fits from several starts, refine the best result with both basin hopping and dual annealing, using analytic gradients in their local steps. Declare each run's fixed primary budget before it starts: wall-clock time or hops for basin hopping, and wall-clock time or iterations for dual annealing. Stop at the declared budget, record the budget used and spent, and never extend it after seeing results. Record seeds, evaluation and iteration limits, step size, temperature, distinct minima and their objective values. Compare more than one seed before describing a basin as best. These methods are optimizers, not posterior samplers; MCMC and HMC fits remain forbidden. Rank candidates thermodynamically rather than applying a numerical fit pass/fail gate."
+        "kind": "numerical"
+        "supply":
+          - "local_mqm.record"
+          - "param:global_budget"
+          - "param:global_seeds"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Refine with basin hopping and dual annealing evidence"
+            "checks":
+              - "Both global methods"
+              - "Multiple seeds compared"
+              - "Budget declared and spent recorded"
+              - "Distinct minima by declared parameter/prediction separation"
+              - "No posterior or exhaustive-global claim"
+        "rationale": "orchid-calphad-fit@2.3.0: global_search, record_trajectory"
+        "tolerances":
+          -
+            "quantity": "Declared source and numerical comparisons"
+            "rule": "absolute"
+            "value": null
+            "note": "Freeze quantity-specific units and tolerances in the assessment before calculation; no universal fit acceptance cutoff."
+      -
+        "id": "rank_mqm"
+        "name": "Rank complete thermodynamic descriptions"
+        "text": "Rank candidates rather than apply scientific pass/fail cutoffs. Report residuals by kind on common populations, whole-diagram phase fields, invariants, excluded-phase violations, spurious phases by temperature and their physical severity, pure-element checks and solver health. Inspect diagrams and balanced-mixture witnesses; preserve unresolved cells and unmatched records. Attempt PHYS-PD on the native model; if encoded constituents prevent execution, retain its failure and state the exact domain and limits of the substitute checks. Prefer a reasonable complete diagram over an objective improvement that destabilizes a supported compound. Record the pick, alternatives and remaining misses."
+        "kind": "judgement"
+        "supply":
+          - "global_mqm.record"
+          - "reproduce_mqm.record"
+          - "ready_mqm.record"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Rank complete thermodynamic descriptions evidence"
+            "checks":
+              - "Whole map inspected"
+              - "Residual denominators and misses retained"
+              - "Spurious phases by temperature"
+              - "Mandatory pure-element and solver checks"
+              - "PHYS-PD outcome or scoped substitute"
+        "rationale": "orchid-calphad-fit@2.3.0: pick_liquidus, pick_thermo, pick_solid, physics_checks"
+        "decision_rule": "Record the selected interpretation, alternatives, reasons, uncertainty and evidence hashes; unresolved evidence remains visible."
+        "decided_by": "Assessment scientist; PI for reserved scientific changes"
+      -
+        "id": "writeback_mqm"
+        "name": "Write schema-3 records and DAT, then reload"
+        "text": "Write the refined schema-3 parameter records and native ChemSage DAT with source citation, parameter provenance, unchanged unaries and source domains. Use the pinned orchid-extract parameter route or the explicitly pinned precursor used by the historical run. Reload the full multiphase DAT and schema-3 emission, reproduce pure limits, properties and equilibrium checkpoints, and retain serialized differences with units and tolerances. Write the specific protocol and run cards from actual records; pin every file, retain failed runs and prepare intake with existing ORCHID identifiers. Keep restricted originals outside the public copy. Independent reproduction and any release remain separate recorded steps. Treat a TDB as a living lineage defined by its system and SAGE protocol family. Never overwrite a version. Pin the observation and state identifiers and evidence-snapshot hash, protocol version, code and environment hashes and run cards for every version. New or corrected evidence, a protocol change or a reviewer correction creates a board refit request; the refit follows the protocol and yields the next version. Missing papers are pending inputs and trigger the next version when available, rather than blocking the current version. Ship a change report against the preceding version covering parameters, phase diagram and invariants, residuals by kind, and the evidence responsible for changes. Releases are dated snapshots of the current version, with earlier versions available and citable. The lineage has no final version or planned end."
+        "kind": "numerical"
+        "supply":
+          - "rank_mqm.record"
+          - "input:implementation"
+        "tool":
+          "name": "Assessment-bound MQM implementation or recorded scientific review"
+          "note": "Bind the executable and its hashes in the specific protocol before execution."
+        "result":
+          -
+            "id": "record"
+            "name": "Write schema-3 records and DAT, then reload evidence"
+            "checks":
+              - "Schema-3/native DAT reload"
+              - "Pure unaries unchanged"
+              - "Property and equilibrium comparison"
+              - "Every run and file hash recorded"
+              - "Restricted content excluded"
+        "rationale": "orchid-calphad-fit@2.3.0: tdb_header, specific_protocol, dashboard, crate, independent_rerun, orchid_intake"
+        "tolerances":
+          -
+            "quantity": "Declared source and numerical comparisons"
+            "rule": "absolute"
+            "value": null
+            "note": "Freeze quantity-specific units and tolerances in the assessment before calculation; no universal fit acceptance cutoff."
+"gates":
+  -
+    "id": "identity"
+    "text": "Hash and build identity, complete record accounting and unchanged pure unaries are process checks; no residual or topology score is a fit pass/fail gate."
+    "kind": "gate"
+"ranking_criteria":
+  -
+    "id": "thermodynamics"
+    "text": "Plausible energies, whole-diagram topology and spurious-phase severity by temperature, then quantitative residuals on common populations."
+    "kind": "ranking"
+"outputs":
+  -
+    "id": "schema3"
+    "name": "Refined schema-3 parameter records"
+    "required": true
+  -
+    "id": "dat"
+    "name": "Full native ChemSage DAT"
+    "required": true
+  -
+    "id": "run_cards"
+    "name": "Hashed specific protocol, run cards and reload evidence"
+    "required": true
+"tolerances":
+  -
+    "quantity": "Pure-element provider bytes"
+    "rule": "byte_identical"
+    "note": "Compare emitted energy functions numerically as well; bind units and thresholds in the assessment."
+"compute":
+  "class": "cpu"
+  "note": "Estimate and declare cost before running; this draft launches no fit."
+"limitations":
+  - "General-to-general inheritance is represented by a pinned reference, not executable expansion."
+  - "MQM global-minimum initialization is unresolved beyond tested scopes."
+  - "PHYS-PD may fail on encoded MQM constituents; scoped substitutes do not claim a PHYS-PD pass."
+  - "ESPEI model forwarding and PhaseForgePlus equilibrium objective remain local patches; upstream merge status is unverified offline."
+  - "uTDB is not parsed by pycalphad."
+  - "The Bi-Na binary constitutive reduction is not established for arbitrary SUBG/SUBQ multicomponent models."
+  - "This review draft has not been migrated into a fresh assessment. Historical code and run cards do not establish implementation of the new objective."
+"citations":
+  - "Cao et al. (2014), CALPHAD 46, DOI 10.1016/j.calphad.2014.04.001"
+  - "ESPEI gradient update: https://github.com/PhasesResearchLab/ESPEI/pull/268"
+  - "PhaseForgePlus issue named by the preparation brief: https://github.com/dogusariturk/PhaseForgePlus/issues/168 (status unverified offline)"
+"standards":
+  "base_protocol": "orchid-calphad-fit@2.1.2 (pinned in inputs)"
+  "schema_reuse": "Existing fields only; see docs/mqm-liquid-fit.md."
+"supersedes":
+  -
+    "path": "protocols/general/orchid-mqm-liquid-fit@0.1.0-draft.yaml"
+    "sha256": "529c033b5bb46becfbc4b9580e3975c32fc1b42ba0f1abc94edfced2805f841d"
+    "storage_class": "public"
+    "relation": "previous version; not overwritten"
+"decisions":
+  -
+    "id": "scope"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Reference the applicable base steps and use a published MQM model in place of one-shot construction."
+    "why": "This task refines an existing source model; it does not generate an MLIP one-shot."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "screen_mqm"
+      - "pin_mqm"
+      - "reproduce_mqm"
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+      - "local_mqm"
+      - "global_mqm"
+      - "rank_mqm"
+      - "writeback_mqm"
+    "evidence": []
+  -
+    "id": "ranking"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Keep thermodynamic ranking and scoped numerical checks distinct."
+    "why": "The Bi-Na compound alternatives improve the objective while producing unsupported low-temperature fields."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to":
+      - "rank_mqm"
+    "evidence": []
+  -
+    "id": "mcp_pending"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review)"
+    "decision": "Leave required SAGE registration pending."
+    "why": "The tool layer rejected the initial read calls; no direct server invocation substitutes for them."
+    "source": "Assessment records and protocol preparation brief of 29 November 2026"
+    "applies_to": []
+    "evidence": []
+  -
+    "id": "mcp_continuation"
+    "date": "2026-11-29"
+    "who": "agent (documented interpretation for review; not PI approval)"
+    "decision": "Supersede the initial mcp_pending access limitation: register the fresh Bi-Na draft, source interpretations and 15 historical run cards through MCP; retain general-family and reproduction-planning findings."
+    "why": "Access now succeeds, but the server cannot create the new general identity and its reproduction resolver does not resolve the fresh assessment."
+    "source": "docs/mqm-sage-findings.md and docs/mqm-sage-receipts.json"
+    "applies_to": []
+    "evidence":
+      -
+        "path": "docs/mqm-sage-findings.md"
+        "sha256": "2f84efbeef8f278bf31045229be2d5c218c6441a8704216baae50037b375f352"
+        "storage_class": "public"
+        "role": "Tested MCP outcomes and capability findings"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "global_mqm"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "global_mqm"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "writeback_mqm"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "writeback_mqm"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-29"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-30"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-30"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-30"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-30"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"
+  -
+    "id": "<decision>"
+    "date": "2026-11-30"
+    "who": "PI; implemented as a review draft"
+    "decision": "Apply the approved rule where relevant to MQM refinement."
+    "why": "The protocol brief requests inheritance of these rules."
+    "source": "ORCHID board DECISIONS.md, <decision>"
+    "applies_to":
+      - "ready_mqm"
+      - "objective_mqm"
+      - "compound_scope"

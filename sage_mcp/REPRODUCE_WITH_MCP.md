@@ -72,3 +72,21 @@ The items listed in `not_run` were not reproduced.
     when it has none. `get_evidence_manifest` reads the newest bundle version and returns `orchid_link` with each file.
 
 See `sage_mcp/README.md` for installation and the safety model.
+
+## Fresh assessments and proposed families
+
+A fresh assessment can now be planned by its registered id or exact version, as well as by its run root or
+protocol-file path. A bare id selects the current version; an exact version selects that saved document.
+Historical versions are readable but cannot be used to mutate the current assessment. Unknown versions return
+an error rather than a plan for a different version.
+
+For a new method, first call `propose_general_change` with `change.type="create_family"`, a complete schema-valid
+`change.document`, a resolvable `base`, and `who`/`why`. The server records the base hash and provenance using the
+existing protocol fields, writes only external server state, and forces the proposal status to `draft`.
+PI approval remains separate. Register an instance through `new_assessment` using the returned family reference,
+then call `get_protocol`, `validate`, `verify_inputs` and `plan_reproduction` on that instance.
+
+A newly registered instance generally has no replay recipe. Its plan reports `missing_replay_bindings` for absent
+staging, environment and run definitions, and does not invent commands or expected outputs. An empty item list
+means no executable replay items have been supplied. Registration and successful planning therefore do not
+establish reproduction of an earlier fit or complete historical evidence coverage.

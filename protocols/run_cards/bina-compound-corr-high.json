@@ -1,0 +1,200 @@
+{
+  "type": "run_card",
+  "schema_version": "orchid-assessment-schema@1.0.0-draft.2",
+  "id": "bina-compound-corr-high",
+  "version": "0.1.0-draft",
+  "title": "Bi-Na historical compound-corr-high",
+  "status": "complete",
+  "status_note": "Retrospective conversion of retained records; not registered through SAGE MCP. Numerical completion is not scientific acceptance.",
+  "run_id": "bina-compound-corr-high",
+  "executes": {
+    "specific_protocol": "bina-mqm-fit@0.1.0-draft",
+    "general_protocol": "orchid-mqm-liquid-fit@0.1.0-draft",
+    "step": "local_mqm"
+  },
+  "host": "mac-studio",
+  "hardware_class": "arm64 macOS CPU",
+  "started": "2026-11-29",
+  "finished": {
+    "status": "pending",
+    "reason": "Exact end timestamp was not recorded in the endpoint file."
+  },
+  "interpreter": "<fit-python>",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pycalphad": "0.11.3.dev35+g9a6939dd2",
+    "symengine": "0.13.0",
+    "matplotlib": "3.11.2",
+    "sympy": "1.14.0",
+    "espei": "0.8.11.dev82+g9039ea215"
+  },
+  "command": "zsh code/run.sh code/compound_more.py corr-high .5",
+  "threads": "OMP_NUM_THREADS=1; OPENBLAS_NUM_THREADS=1; MKL_NUM_THREADS=1",
+  "config": {
+    "start": [
+      -63114.49204834943,
+      24.186135026815965,
+      -4595.492684819135,
+      941.8099409075384,
+      8.58892781815138,
+      -1349.354031276905,
+      3468.6937393964326,
+      0.16173376119727942,
+      1485.9435892224612,
+      4.027598637358748
+    ],
+    "correlation_fraction": 0.5,
+    "compound_anchor_factor": 1.0,
+    "method": "BFGS analytic gradient ESPEI",
+    "maxiter": 300,
+    "gtol": 1e-05,
+    "global_seed": 7201,
+    "global_reduced_budget": "3 basin hops or120 annealing function calls; local maxiter100",
+    "scope": "same six liquid coefficients plus four sigma-anchored compound shifts; no pure parameters"
+  },
+  "seeds": {
+    "starts": "Deterministic offsets in the pinned plan; no random local start seed."
+  },
+  "inputs": [
+    {
+      "path": "../external-inputs/sha256/1a3765b217a3764c230ee28351514fd4b4fdddc3ef5cc664ad34695153abec77/published.dat",
+      "sha256": "1a3765b217a3764c230ee28351514fd4b4fdddc3ef5cc664ad34695153abec77",
+      "storage_class": "restricted",
+      "role": "Original Cao 2014 source DAT; licence not established for redistribution",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/225a8225e7e51fa33dee7d3099995fc541c3ccbe6ff207a708eb4d4396ef16f3/observations-original.json",
+      "sha256": "225a8225e7e51fa33dee7d3099995fc541c3ccbe6ff207a708eb4d4396ef16f3",
+      "storage_class": "restricted",
+      "role": "data file read by the objective",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/717abb23ef59e328fe8d7e281b2df137e98c9b7fd1f8aa442cc85f1b40e06ec6/readiness-overlay.json",
+      "sha256": "717abb23ef59e328fe8d7e281b2df137e98c9b7fd1f8aa442cc85f1b40e06ec6",
+      "storage_class": "restricted",
+      "role": "data file read by the objective",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/7f0b1b11a05b47daa6f417f6d157ce4bffe0a4c29578a763107ea93cc5a2a6d2/frozen-scales.json",
+      "sha256": "7f0b1b11a05b47daa6f417f6d157ce4bffe0a4c29578a763107ea93cc5a2a6d2",
+      "storage_class": "restricted",
+      "role": "data file read by the objective",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/5a1f7c0035ec18fc1f496553b85106a14e2b506e11c2036492c23fb6a8c7df46/compound-corr-high-plan.json",
+      "sha256": "5a1f7c0035ec18fc1f496553b85106a14e2b506e11c2036492c23fb6a8c7df46",
+      "storage_class": "local",
+      "role": "Historical predeclared settings",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/9acd1895de81ff4ab049a84dfb515591d8ebedcaf055c2f52ef372f528f6849c/objective-before-tier-onset.py",
+      "sha256": "9acd1895de81ff4ab049a84dfb515591d8ebedcaf055c2f52ef372f528f6849c",
+      "storage_class": "local",
+      "role": "Objective bytes used before the later exclusion-onset correction",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/0a72352fb03a381633c59b96213313227a6d3bc159e134bcf3d2c049d5cc3e60/espei-9039ea2-model-dispatch.patch",
+      "sha256": "0a72352fb03a381633c59b96213313227a6d3bc159e134bcf3d2c049d5cc3e60",
+      "storage_class": "local",
+      "role": "Local patch; upstream status not established offline",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/5b84f6d941f54e5859202623715e2e5521b0d771a9ff87d44ab4413b1a682200/phaseforgeplus-main-mqm-objective.patch",
+      "sha256": "5b84f6d941f54e5859202623715e2e5521b0d771a9ff87d44ab4413b1a682200",
+      "storage_class": "local",
+      "role": "Local patch; upstream status not established offline",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/5df631b3a789e320b63d0d6cc47966cac974239ea096e05b84ae200a5fbd7735/schema3-pinned-engine-admission.patch",
+      "sha256": "5df631b3a789e320b63d0d6cc47966cac974239ea096e05b84ae200a5fbd7735",
+      "storage_class": "local",
+      "role": "Local patch; upstream status not established offline",
+      "note": "outside this public copy (pinned by sha256 only)"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "../external-inputs/sha256/9447222595696e2179edb92e0520e5dd8156255e8fa5fbf88980a9170ee95b2e/compound-corr-high-endpoints.json",
+      "sha256": "9447222595696e2179edb92e0520e5dd8156255e8fa5fbf88980a9170ee95b2e",
+      "storage_class": "local",
+      "role": "Recorded endpoint",
+      "note": "outside this public copy (pinned by sha256 only)"
+    }
+  ],
+  "results": {
+    "endpoints": [
+      {
+        "parameters": [
+          -62797.414313256486,
+          23.88354094105516,
+          -4882.633695214946,
+          153.8961732659042,
+          9.147318597876694,
+          -1206.7179649752125,
+          3449.821346261888,
+          0.15245778620441727,
+          1562.738078090053,
+          3.925722463758818
+        ],
+        "objective": 74.80478356243644,
+        "gradient_norm_scaled": 1.8040304494856192e-05,
+        "message": "Optimization terminated successfully.",
+        "success": true,
+        "nit": 23,
+        "correlation_fraction": 0.5,
+        "anchor_factor": 1.0
+      }
+    ],
+    "classification": "Historical result; see ranking and limitations in the specific protocol.",
+    "trace_accounting": {
+      "entries": 28,
+      "last_elapsed_s": 15.733921766281128,
+      "meaning": "Recorded wrapper value/gradient calls, including endpoint checks; not the optimizer nfev or independent global hops."
+    }
+  },
+  "trajectory": {
+    "path": "../external-inputs/sha256/bb0feb7c1b7ff1b3e2ae14467c50bfd3d4a7a70f9d6f07b35f40a76c5561692e/compound-corr-high-trace.json",
+    "sha256": "bb0feb7c1b7ff1b3e2ae14467c50bfd3d4a7a70f9d6f07b35f40a76c5561692e",
+    "storage_class": "local",
+    "role": "Recorded objective trace",
+    "note": "outside this public copy (pinned by sha256 only)"
+  },
+  "converted_from": [
+    {
+      "path": "../external-inputs/sha256/5a1f7c0035ec18fc1f496553b85106a14e2b506e11c2036492c23fb6a8c7df46/compound-corr-high-plan.json",
+      "sha256": "5a1f7c0035ec18fc1f496553b85106a14e2b506e11c2036492c23fb6a8c7df46",
+      "storage_class": "local",
+      "role": "Original plan",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/9447222595696e2179edb92e0520e5dd8156255e8fa5fbf88980a9170ee95b2e/compound-corr-high-endpoints.json",
+      "sha256": "9447222595696e2179edb92e0520e5dd8156255e8fa5fbf88980a9170ee95b2e",
+      "storage_class": "local",
+      "role": "Original endpoint",
+      "note": "outside this public copy (pinned by sha256 only)"
+    },
+    {
+      "path": "../external-inputs/sha256/333b5479d8837fabcf62d3f6f76d0abec026a2a0e23370d0960ff23bfd56e3a1/final-environment.json",
+      "sha256": "333b5479d8837fabcf62d3f6f76d0abec026a2a0e23370d0960ff23bfd56e3a1",
+      "storage_class": "restricted",
+      "role": "Final environment record",
+      "note": "outside this public copy (pinned by sha256 only)"
+    }
+  ],
+  "notes": [
+    "Command uses the documented wrapper and mode from the recorded plan; no historical process command line or exact start time is asserted. The recorded calendar date is retained.",
+    "The final environment record and final code inventory postdate execution. Historical plan code hashes remain in the pinned original plan; final objective bytes include a later tier-onset correction.",
+    "The correction changes evaluated objectives by at most 1.02e-10; it is not a rerun of these optimization trajectories.",
+    "Bound expansion, capped runs and conditional compound variants remain historical evidence, not compliance with an unlimited search."
+  ]
+}

@@ -886,9 +886,45 @@
             "tdb_provenance": {
               "type": "object",
               "description": "fields of phases/tdb_provenance.schema.json (orchid-data-next) where they apply: generation_method, potential, parents"
+            },
+            "lineage": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable system/protocol-family lineage; separate from protocol id and file identity."
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Immutable database version within lineage, independent of protocol document version."
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "lineage"
+                ]
+              },
+              "then": {
+                "required": [
+                  "version"
+                ]
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "version"
+                ]
+              },
+              "then": {
+                "required": [
+                  "lineage"
+                ]
+              }
+            }
+          ]
         },
         "overrides": {
           "type": "array",

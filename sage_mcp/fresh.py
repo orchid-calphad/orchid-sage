@@ -92,8 +92,10 @@ def _root_of(assessment: str) -> Path:
 
 
 def validate_assessment(assessment: str) -> dict:
-    root = _root_of(assessment)
-    p, spec = current_spec(root)
+    selected = state.protocol(assessment)
+    if selected is None:
+        raise SageError(f"unknown fresh assessment {assessment!r}")
+    p, spec, root = selected
     errs = schema_errors(spec)
     pending = []
     real = []
@@ -351,8 +353,16 @@ def new_assessment(system: str, assessment_id: str, run_root: str, phases: list[
     state.register(assessment_id, root)
     event(st, "created", general=gref, run_root=str(root))
     # open decisions (the server never decides them)
-    _request(st, "read_established_practice", _step_of(gen, "read_established_practice")["text"],
-             evidence=["docs/fit_protocol.md (Section 0.0b)"], blocks=["write_plan"])
+    gen_steps = {s["id"]: s for _, s in iter_steps(gen)}
+    if "read_established_practice" in gen_steps:
+        _request(st, "read_established_practice", gen_steps["read_established_practice"]["text"],
+                 evidence=["docs/fit_protocol.md (Section 0.0b)"], blocks=["write_plan"])
+    else:
+        # Other families declare their own judgement steps; do not invent CALPHAD steps.
+        for sid, step in gen_steps.items():
+            if step["kind"] == "judgement":
+                _request(st, sid, step["text"], evidence=[],
+                         blocks=[k for k, s in gen_steps.items() if sid in _supply_owners(s)])
     if not phases:
         _request(st, "model_phases", "Which phases and models enter the assessment (disordered unless evidence requires ordering; ask the PI before "
                  "adding phases or sublattices)? Answer with bindings={'phases': [...]}.", evidence=[], blocks=["write_plan", "exclusions_every_state"], step=None)
@@ -976,12 +986,74 @@ GENERAL_CHANGES = {"parameter_default": "minor", "add_parameter": "minor", "step
                    "step_text": "patch", "remove_step": "major", "step_kind": "major"}
 
 
+def _propose_family(change: dict, who: str, why: str, base: str, bump_kind: str | None) -> dict:
+    """A new family is a schema-valid draft with a pinned base and recorded proposer."""
+    if bump_kind is not None:
+        raise SageError("create_family takes the document's explicit version, not a bump")
+    if not isinstance(who, str) or not who.strip() or not isinstance(why, str) or not why.strip():
+        raise SageError("refused: undocumented family proposal (who and why are required)")
+    if who.strip().lower() in ("sage_mcp", "server", "mcp"):
+        raise SageError("refused: who must name the proposing person or agent, not the server")
+    doc = change.get("document")
+    if not isinstance(doc, dict) or doc.get("type") != "general_protocol":
+        raise SageError("create_family needs document: a complete general_protocol object")
+    errs = schema_errors(doc)
+    if errs:
+        raise SageError(f"refused: the family document is not schema-valid: {errs[:6]}")
+    ident, version = doc["id"], doc["version"]
+    if not ID_RE.fullmatch(ident):
+        raise SageError("refused: family id must match ^[a-z0-9][a-z0-9._-]*$")
+    if any(change.get(k, doc[k]) != doc[k] for k in ("id", "version")):
+        raise SageError("refused: change id/version must match the document")
+    if any(d["id"] == ident for _, d in general_protocols().values()):
+        raise SageError(f"refused: family {ident!r} exists; propose a version change instead")
+    bp, base_doc = find_protocol(base)
+    if base_doc.get("type") != "general_protocol":
+        raise SageError(f"{base} is not a general protocol")
+    base_ref, digest = f"{base_doc['id']}@{base_doc['version']}", sha256_file(bp)
+    if change.get("base_sha256", digest) != digest:
+        raise SageError("refused: base_sha256 does not match the resolved base protocol")
+    new = copy.deepcopy(doc)
+    new["status"] = "draft"
+    new["status_note"] = (f"PROPOSED {ident}@{version}, based on {base_ref}. Approval remains a PI act. "
+                          "Not approved or merged by the server. " + doc.get("status_note", ""))
+    # Reuse input/file_ref and decisions; no new protocol schema fields or status vocabulary.
+    base_input = next((i for i in new["inputs"] if i["id"] == "base_protocol"), None)
+    if base_input is None:
+        base_input = {"id": "base_protocol", "name": f"Base protocol {base_ref}", "kind": "artifact", "files": []}
+        new["inputs"].append(base_input)
+    pins = base_input.setdefault("files", [])
+    if any(f["sha256"] != digest for f in pins):
+        raise SageError("refused: base_protocol input disagrees with the resolved base sha256")
+    pins.append({"path": tilde(bp), "sha256": digest, "storage_class": "local", "role": f"Base protocol {base_ref}"})
+    new["decisions"].append({"date": today(), "who": who, "decision": f"Propose new family {ident}@{version} from {base_ref}",
+                             "why": why, "source": "sage_mcp propose_general_change create_family; proposal only, not PI approval"})
+    errs = schema_errors(new)
+    if errs:
+        raise SageError(f"refused: the proposed general protocol is not schema-valid: {errs[:6]}")
+    out = state.general_dir() / f"{ident}@{version}.json"
+    if out.resolve().is_relative_to(repo_root()):
+        raise SageError("refused: create_family requires SAGE_MCP_STATE_DIR outside the repository")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with out.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(new, indent=1, ensure_ascii=False))
+    except FileExistsError as exc:
+        raise SageError(f"refused: {out.name} exists; proposals are never overwritten") from exc
+    return {"proposed": f"{ident}@{version}", "path": str(out), "from": base_ref, "base_sha256": digest,
+            "changelog": new["decisions"][-1], "note": "Proposal only. PI approval is separate; new_assessment may instantiate this draft."}
+
+
 def propose_general_change(change: dict, who: str, why: str, bump_kind: str | None = None, base: str = DEFAULT_GENERAL) -> dict:
     if not who or not why:
         raise SageError("refused: undocumented change (who and why are required)")
-    t = (change or {}).get("type")
+    if not isinstance(change, dict):
+        raise SageError("refused: change must be an object")
+    t = change.get("type")
+    if t == "create_family":
+        return _propose_family(change, who, why, base, bump_kind)
     if t not in GENERAL_CHANGES:
-        raise SageError(f"refused: change.type must be one of {sorted(GENERAL_CHANGES)}")
+        raise SageError(f"refused: change.type must be one of {sorted([*GENERAL_CHANGES, 'create_family'])}")
     bp, g = find_protocol(base)
     if g.get("type") != "general_protocol":
         raise SageError(f"{base} is not a general protocol")

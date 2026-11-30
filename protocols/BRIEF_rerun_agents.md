@@ -20,7 +20,7 @@ Write `steps/<step>/run_card.json` (one per step; per start inside `results`) wi
 ## What else to record
 
 - **Trajectory file:** one JSON line per evaluation, holding the evaluation index, wall time, stage, objective, components (split thermochemistry / one-shot anchors / S_ex / ZPF / hinge / prior wherever the objective allows), the full parameter vector with names, and the topology class every N evaluations and at the end.
-- **MLIP containers:** add the image id (`docker image inspect --format '{{.Id}}'`; spark1's cuzr-phaseforge-grace-gpu:20261104 is `sha256:ac223e2cfa3e…`) and the sha256 of the model files.
+- **MLIP containers:** add the image id (`docker image inspect --format '{{.Id}}'`; DGX Spark's cuzr-phaseforge-grace-gpu:20261104 is `sha256:ac223e2cfa3e…`) and the sha256 of the model files.
 - **Code:** copy every script you run into `<run>/code_used/` at launch and record its sha256 in the card. Never edit a script in place after a run has used it: write a new file or version, because the 06:55 in-place edit of Cr–Ni `fit.py` and `model.py` lost the code of the step-4 pick.
 
 ## Certainty tiers (fit_protocol item 8, PI 6 Nov)
